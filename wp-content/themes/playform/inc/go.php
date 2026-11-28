@@ -3,7 +3,7 @@
  * Klik til butikkerne går gennem /go/ (12. nov. 2026, ejerens ønske):
  * - /go/ er lukket i robots.txt og markeret noindex, så Google, Bing, Ahrefs og andre pæne robotter ikke følger
  *   "Se pris"-knapperne. Robotklik fik konverteringen hos Partner-ads til at se dårligere ud, end den er.
- * - Robotter, der ignorerer robots.txt, men selv siger, de er robotter, sendes ikke videre (403).
+ * - Robotter og AI-agenter, der ignorerer robots.txt, sendes videre uden at blive talt (28. nov. 2026).
  * - Rigtige besøgende sendes videre med 302 til Partner-ads med samme uid/uid2. Referrer-Policy på svaret
  *   sørger for, at Partner-ads ser den præcise side, klikket kom fra (når browseren tillader det).
  * - Hvert klik tælles i tabellen wp_pf_clicks (dag, uid2, uid) – vises under Værktøjer → Klik til butikker.
@@ -45,8 +45,11 @@ add_action(
 			status_header( 404 );
 			exit;
 		}
+		// 28. nov. 2026 (ejerens valg): robotter og AI-agenter (fx Meta Muse, ChatGPT Agent, headless browsere) sendes
+		// også videre, så et køb via en agent aldrig går tabt – men de tælles ikke i vores klikstatistik.
 		if ( playform_go_is_bot() ) {
-			status_header( 403 );
+			header( 'Referrer-Policy: no-referrer-when-downgrade', true );
+			wp_redirect( $dest, 302, 'Playform' );
 			exit;
 		}
 		// Menneske-tjek (17. nov. 2026): sitets JavaScript sætter cookien pf_h, når en besøgende rører siden
