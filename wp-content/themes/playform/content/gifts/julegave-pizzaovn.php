@@ -30,5 +30,5 @@ return [
 		[ 'Kan jeg nå at få en pizzaovn inden jul?', 'Det afhænger af butikken og varen. Leveringstiden står ved hvert produkt hos butikken, og butikkernes sidste bestillingsdato før jul står på deres egne sider. Pizzaovne er store varer, så bestil i god tid.' ],
 		[ 'Kan en pizzaovn byttes efter jul?', 'Butikkernes bytteregler er forskellige, og de står hos den enkelte butik. Mange giver forlænget bytteret på julegaver. Gem ordrebekræftelsen og lad være med at tage emballagen væk, før modtageren har prøvet ovnen.' ],
 	],
-	'related'     => [ 'julegaver-til-pizzaelskeren', 'julegave-til-grillmanden', 'julegave-til-ejeren-af-pizzaovn', 'julegave-under-1000-kr' ],
+	'related'     => [ 'julegaveideer', 'julegave-til-grillmanden', 'julegave-til-ejeren-af-pizzaovn', 'julegave-under-1000-kr' ],
 ];

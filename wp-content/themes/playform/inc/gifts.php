@@ -370,3 +370,18 @@ function playform_gift_popularity(): array {
 	}
 	return $pop;
 }
+
+// Gamle adresser på gavesider ('aliases' => [ 'gammel-slug' ] i filen) sendes videre med 301.
+add_action(
+	'template_redirect',
+	static function () {
+		$path = trim( (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH ), '/' ); // phpcs:ignore
+		foreach ( playform_gifts() as $slug => $g ) {
+			if ( $path !== '' && in_array( $path, (array) ( $g['aliases'] ?? [] ), true ) ) {
+				wp_safe_redirect( playform_gift_url( $slug ), 301 );
+				exit;
+			}
+		}
+	},
+	1
+);

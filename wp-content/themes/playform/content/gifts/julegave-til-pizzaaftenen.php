@@ -29,5 +29,5 @@ return [
 		[ 'Kan jeg nå at få gaven inden jul?', 'Det afhænger af butikken. Leveringstiden står ved hvert produkt hos butikken, og butikkernes sidste bestillingsdato før jul står på deres egne sider. Bestil i god tid, hvis du er i tvivl.' ],
 		[ 'Kan julegaven byttes efter jul?', 'Butikkernes regler er forskellige, og vilkårene står hos den enkelte butik. Mange giver forlænget bytteret på julegaver. Gem ordrebekræftelsen, så modtageren kan bytte.' ],
 	],
-	'related'     => [ 'julegaver-til-pizzaelskeren', 'julegave-pizzaovn', 'julegave-under-300-kr' ],
+	'related'     => [ 'julegaveideer', 'julegave-pizzaovn', 'julegave-under-300-kr' ],
 ];

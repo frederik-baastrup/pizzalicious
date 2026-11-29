@@ -6,6 +6,7 @@ return [
 	'seo_title'   => 'Julegaveidéer til pizzaelskeren {year} → {n} gaver fra ovn til dejredskab',
 	'description' => 'Julegaveidéer til pizzaelskeren: pizzaovne, pizzasten, spader, hævekurve og små ting til pakkeleg. Sorteret efter budget og modtager, med dagens priser.',
 	'occasion'    => 'jul',
+	'aliases'     => [ 'julegaver-til-pizzaelskeren' ],
 	'hub'         => true,
 	'order'       => 0,
 	'intro'       => '<p>Leder du efter en julegave til en, der drømmer om pizza fra egen ovn? Her er idéerne samlet, fra den store gave med en pizzaovn til små ting som pizzaskærer og hævekurv. Vi viser varer fra de butikker, vi samarbejder med, og alt er på lager med dagens pris.</p><p>Vælg en modtager eller et budget i oversigten, eller bladr videre gennem sektionerne nedenfor.</p>',

@@ -29,5 +29,5 @@ return [
 		[ 'Kan jeg nå at få gaven inden jul?', 'Det afhænger af butikken. Leveringstiden står ved hvert produkt hos butikken, og butikkernes sidste bestillingsdato før jul står på deres egne sider. Bestil røremaskiner i god tid.' ],
 		[ 'Kan julegaven byttes efter jul?', 'Butikkernes regler er forskellige. Mange giver forlænget bytteret på julegaver, men vilkårene står hos den enkelte butik. Gem ordrebekræftelsen og bed om en byttebon, så modtageren kan bytte model eller farve.' ],
 	],
-	'related'     => [ 'julegaver-til-pizzaelskeren', 'julegave-under-300-kr', 'julegave-pizzaovn' ],
+	'related'     => [ 'julegaveideer', 'julegave-under-300-kr', 'julegave-pizzaovn' ],
 ];
