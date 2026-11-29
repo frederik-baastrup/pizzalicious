@@ -5,10 +5,10 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-/** SEO-/AI-crawlere, der ikke giver besøgende, men koster CPU. Søgemaskiner (Google, Bing, DuckDuckGo) er ikke med. */
+/** SEO-/AI-træningscrawlere, der ikke giver besøgende, men koster CPU. AI-søgning og -assistenter (OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, Claude-User, Claude-SearchBot) må gerne læse siderne (GEO, 29. nov. 2026). Søgemaskiner (Google, Bing, DuckDuckGo) er ikke med. */
 function playform_heavy_bot(): bool {
 	$ua = (string) ( $_SERVER['HTTP_USER_AGENT'] ?? '' );
-	return '' !== $ua && (bool) preg_match( '~AhrefsBot|SemrushBot|MJ12bot|DotBot|PetalBot|Bytespider|GPTBot|ChatGPT-User|ClaudeBot|anthropic-ai|CCBot|Amazonbot|meta-externalagent|FacebookBot|DataForSeoBot|BLEXBot|SeznamBot|serpstatbot|Barkrowler|ImagesiftBot|YandexBot|Baiduspider|Sogou|AwarioBot|MauiBot|Timpibot|omgili|Diffbot|PerplexityBot|YouBot|SiteAuditBot|ZoominfoBot~i', $ua );
+	return '' !== $ua && (bool) preg_match( '~AhrefsBot|SemrushBot|MJ12bot|DotBot|PetalBot|Bytespider|GPTBot|ClaudeBot|anthropic-ai|CCBot|Amazonbot|meta-externalagent|FacebookBot|DataForSeoBot|BLEXBot|SeznamBot|serpstatbot|Barkrowler|ImagesiftBot|YandexBot|Baiduspider|Sogou|AwarioBot|MauiBot|Timpibot|omgili|Diffbot|YouBot|SiteAuditBot|ZoominfoBot~i', $ua );
 }
 
 /** Robot på en adresse med parametre (filtre, sortering, søgning)? Alle sitets rigtige sider har rene adresser. */
