@@ -31,6 +31,7 @@ require_once __DIR__ . '/inc/links.php';
 require_once __DIR__ . '/inc/schema.php';
 require_once __DIR__ . '/inc/consent.php';
 require_once __DIR__ . '/inc/campaigns.php';
+require_once __DIR__ . '/inc/gifts.php';
 
 add_action(
 	'after_setup_theme',

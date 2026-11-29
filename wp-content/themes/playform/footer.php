@@ -24,6 +24,7 @@
 				<span class="foot__title">Viden</span>
 				<a href="<?php echo esc_url( playform_guide_url() ); ?>">Købsguides</a>
 				<a href="<?php echo esc_url( playform_campaign_url( 'black-friday' ) ); ?>">Black Friday</a>
+				<?php if ( function_exists( 'playform_gift_hub' ) && ( $pf_gh = playform_gift_hub( 'jul' ) ) ) : ?><a href="<?php echo esc_url( playform_gift_url( $pf_gh ) ); ?>"><?php echo esc_html( playform_gift_occasions()['jul']['eyebrow'] ); ?></a><?php endif; ?>
 				<a href="<?php echo esc_url( home_url( '/viden/' ) ); ?>">Nyheder</a>
 			</div>
 			<div class="foot__col">
