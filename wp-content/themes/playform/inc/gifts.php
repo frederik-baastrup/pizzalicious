@@ -32,7 +32,10 @@ function playform_gifts(): array {
 		foreach ( glob( get_template_directory() . '/content/gifts/*.php' ) ?: [] as $file ) {
 			$def = require $file;
 			if ( is_array( $def ) && ! empty( $def['title'] ) ) {
-				$all[ basename( $file, '.php' ) ] = $def + [ 'occasion' => 'jul', 'order' => 50, 'sections' => [], 'faq' => [], 'related' => [] ];
+				$slug         = basename( $file, '.php' );
+				$def         += [ 'occasion' => 'jul', 'order' => 50, 'sections' => [], 'faq' => [], 'related' => [] ];
+				$def['sections'] = playform_gift_tiers( $slug, $def );
+				$all[ $slug ] = $def;
 			}
 		}
 		uasort( $all, static fn( $a, $b ) => [ empty( $a['hub'] ), $a['order'] ] <=> [ empty( $b['hub'] ), $b['order'] ] );
@@ -119,7 +122,7 @@ function playform_gift_products( array $s ): array {
 			]
 		);
 	}
-	if ( count( $ids ) < $n && ! empty( $s['kategori'] ) ) {
+	if ( count( $ids ) < $n && ( ! empty( $s['kategori'] ) || ! empty( $s['parts'] ) ) ) {
 		$mq = $base;
 		if ( isset( $s['min'] ) || isset( $s['max'] ) ) {
 			$mq[] = [ 'key' => '_price', 'value' => [ (float) ( $s['min'] ?? 0 ), (float) ( $s['max'] ?? 1e7 ) ], 'type' => 'DECIMAL', 'compare' => 'BETWEEN' ];
@@ -128,28 +131,35 @@ function playform_gift_products( array $s ): array {
 		if ( $brands && ( $s['only_brands'] ?? true ) ) {
 			$mq[] = [ 'key' => '_pf_brand', 'value' => (array) $s['brands'], 'compare' => 'IN' ];
 		}
-		$pool = get_posts(
-			[
-				'post_type'      => 'product',
-				'post_status'    => 'publish',
-				'fields'         => 'ids',
-				'posts_per_page' => 300,
-				'post__not_in'   => $ids ?: [ 0 ],
-				'tax_query'      => [ [ 'taxonomy' => 'product_cat', 'field' => 'slug', 'terms' => array_map( 'trim', explode( ',', $s['kategori'] ) ), 'include_children' => true ] ],
-				'meta_query'     => $mq,
-				'orderby'        => 'rand',
-			]
-		);
 		// Ikke gaver: reservedele, filtre, rengøring, småting og opbevaring (+ afsnittets egen 'not').
 		$not = '~\b(reservedel\w*|erstatning\w*|refill|pakning\w*|afkalk\w*|rens\w*|filter|filtre|kaffefilter|ophæng|holder|stativ|krog\w*|pose[nr]?|poser|engangs\w*|pakke med|\d+\s?stk|tilbehørssæt|adapter|ledning|dæksel|låg til|pære)\b~iu';
-		$own = ! empty( $s['not'] ) ? '~' . $s['not'] . '~iu' : '';
+		// Hver del (fra filens oprindelige afsnit) har sine egne kategorier og sit eget 'not'.
+		$pool  = [];
+		$parts = $s['parts'] ?? [ [ 'kategori' => $s['kategori'], 'not' => $s['not'] ?? '' ] ];
+		foreach ( $parts as $part ) {
+			$own  = ! empty( $part['not'] ) ? '~' . $part['not'] . '~iu' : '';
+			$cand = get_posts(
+				[
+					'post_type'      => 'product',
+					'post_status'    => 'publish',
+					'fields'         => 'ids',
+					'posts_per_page' => count( $parts ) > 1 ? 80 : 300,
+					'post__not_in'   => $ids ?: [ 0 ],
+					'tax_query'      => [ [ 'taxonomy' => 'product_cat', 'field' => 'slug', 'terms' => array_map( 'trim', explode( ',', (string) $part['kategori'] ) ), 'include_children' => true ] ],
+					'meta_query'     => $mq,
+					'orderby'        => 'rand',
+				]
+			);
+			foreach ( $cand as $pid ) {
+				$name = get_the_title( $pid );
+				if ( ! preg_match( $not, $name ) && ! ( $own && preg_match( $own, $name ) ) ) {
+					$pool[ $pid ] = $pid;
+				}
+			}
+		}
 		$pop    = playform_gift_popularity();
 		$scored = [];
 		foreach ( $pool as $pid ) {
-			$name = get_the_title( $pid );
-			if ( preg_match( $not, $name ) || ( $own && preg_match( $own, $name ) ) ) {
-				continue;
-			}
 			$brand = mb_strtolower( (string) get_post_meta( $pid, '_pf_brand', true ) );
 			$bi    = $brands ? array_search( $brand, $brands, true ) : false;
 			$score = ( false !== $bi ? 100 - $bi : 0 )                                   // ønskede mærker først (i listens rækkefølge)
@@ -260,7 +270,7 @@ add_shortcode(
 				$items[] = [ '@type' => 'ListItem', 'position' => count( $items ) + 1, 'url' => get_permalink( $id ), 'name' => $p->get_name() ];
 			}
 			echo '</div>';
-			if ( ! empty( $s['kategori'] ) ) {
+			if ( ! empty( $s['kategori'] ) && empty( $s['parts'] ) ) {
 				$term = get_term_by( 'slug', trim( explode( ',', $s['kategori'] )[0] ), 'product_cat' );
 				if ( $term ) {
 					echo '<p class="guide-products__more"><a href="' . esc_url( get_term_link( $term ) ) . '">Se alle ' . esc_html( mb_strtolower( $term->name ) ) . ' →</a></p>';
@@ -370,3 +380,42 @@ add_action(
 	},
 	1
 );
+
+/**
+ * Inddeling efter budget (ejerens valg 30. nov. 2026): alle sider undtagen budgetsiderne selv ("…-under-…")
+ * viser afsnittene som prisniveauer. Kategorier, mærker og 'not' samles fra filens afsnit.
+ */
+function playform_gift_tiers( string $slug, array $g ): array {
+	if ( ! empty( $g['keep_sections'] ) || false !== strpos( $slug, 'under-' ) || ! $g['sections'] ) {
+		return $g['sections'];
+	}
+	$cats   = [];
+	$brands = [];
+	$not    = [];
+	foreach ( $g['sections'] as $s ) {
+		$cats   = array_merge( $cats, array_map( 'trim', explode( ',', (string) ( $s['kategori'] ?? '' ) ) ) );
+		$brands = array_merge( $brands, (array) ( $s['brands'] ?? [] ) );
+		$not[] = [ 'kategori' => (string) ( $s['kategori'] ?? '' ), 'not' => (string) ( $s['not'] ?? '' ) ];
+	}
+	$base = [
+		'kategori'    => implode( ',', array_unique( array_filter( $cats ) ) ),
+		'brands'      => array_values( array_unique( $brands ) ),
+		'only_brands' => false,
+		'parts'       => $not,
+	];
+	$tiers = playform_gift_tier_labels();
+	$out   = [];
+	foreach ( $tiers as [ $min, $max, $h, $text ] ) {
+		$out[] = $base + [ 'h' => $h, 'text' => '<p>' . $text . '</p>', 'min' => $min, 'max' => $max ];
+	}
+	return $out;
+}
+
+function playform_gift_tier_labels(): array {
+	return [
+		[ 50, 200, 'Gaveidéer under 200 kr', 'Små gaver, der bliver brugt – oplagte til pakkeleg, kalendergaver eller som en ekstra lille pakke.' ],
+		[ 200, 500, 'Gaveidéer fra 200 til 500 kr', 'Det klassiske julegavebudget: gaver, der føles som noget, uden at budgettet sprænges.' ],
+		[ 500, 1000, 'Gaveidéer fra 500 til 1.000 kr', 'Til den nærmeste familie og kæresten – gaver af en kvalitet, der holder i mange år.' ],
+		[ 1000, 50000, 'Den store gave – over 1.000 kr', 'Skal det være den helt store julegave, er her udstyr, der virkelig gør en forskel i hverdagen.' ],
+	];
+}
