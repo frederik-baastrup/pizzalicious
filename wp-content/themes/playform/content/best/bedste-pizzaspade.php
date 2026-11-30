@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
 return [
 	'slug'     => 'bedste-pizzaspade',
 	'title'    => 'Pizzaspade: Vores bud på de 5 bedste i træ og metal',
-	'excerpt'  => 'Pizzaspaden er det vigtigste stykke værktøj ved pizzaovnen. Her er vores bud på de 5 bedste pizzaspader i bambus og aluminium fra de butikker, vi samarbejder med.',
+	'excerpt'  => 'Pizzaspaden er det vigtigste stykke værktøj ved pizzaovnen. Her er vores bud på de 5 bedste pizzaspader i træ og metal fra de butikker, vi samarbejder med.',
 	'more_cat' => 'pizzaspader',
 	'intro'    => <<<'HTML'
 <p>Uden en pizzaspade kommer pizzaen ikke ind i ovnen – i hvert fald ikke i ét stykke. Spaden bruges til at flytte den rå pizza over på den varme sten og til at tage den ud igen. Der findes spader i træ og bambus, som dejen hænger mindre fast i, og spader i aluminium, der er tynde og glider let ind under den færdige pizza.</p>
@@ -29,32 +29,32 @@ HTML,
 			'less'    => [ 'Små 12" ovne' ],
 		],
 		[
-			'ean'     => '5060568344409',
-			'price'   => 255,
-			'name'    => 'Ooni Karu 16 pizzaspade i bambus',
-			'role'    => 'Bedst til at bygge pizzaen',
+			'ean'     => '5020403091448',
+			'price'   => 205,
+			'name'    => 'Genware pizzaspade i akacietræ 33 cm',
+			'role'    => 'Bedst i træ',
 			'reviews' => [],
-			'verdict' => 'Bambusspade fra Ooni med plads til pizzaer på op til 16" – rå dej slipper lettere fra træ end fra metal.',
+			'verdict' => 'Rund spade i massivt akacietræ, som du kan forme pizzaen på og bagefter sætte på bordet.',
 			'why'     => <<<'HTML'
-<p>Oonis bambusspade til Karu 16 er lavet til de store pizzaer: bladet er beregnet til pizzaer, der er op til 16" brede.</p>
-<p>Mange bygger pizzaen direkte på en træspade, fordi den rå dej hænger mindre fast i træ end i metal, og bruger en metalspade til at tage pizzaen ud. Når pizzaen er bagt, kan bambusspaden også gå med på bordet som serveringsbræt.</p>
+<p>Genwares spade er skåret i massivt akacietræ og har en diameter på 33 cm. Træ er det klassiske materiale til at bygge pizzaen på, fordi den rå dej ikke klistrer så let fast som på metal – især med et drys mel eller semolina.</p>
+<p>Spaden er lige så meget tænkt til bordet: Når pizzaen er bagt, kan den skæres ud og serveres direkte på træet. Til at hente pizzaen ud af en meget varm ovn er en tynd metalspade som regel lettere at få ind under bunden.</p>
 HTML,
-			'good'    => [ 'At bygge pizzaen på spaden', 'Store pizzaer', 'Servering' ],
+			'good'    => [ 'At bygge pizzaen på spaden', 'Servering ved bordet' ],
 			'less'    => [ 'At tage pizzaen ud af ovnen' ],
 		],
 		[
-			'ean'     => '5707582034304',
-			'price'   => 599,
-			'name'    => 'Witt pizzaspade 14" Soft Grip',
-			'role'    => 'Bedst til store pizzaer',
+			'ean'     => '5707582034281',
+			'price'   => 399,
+			'name'    => 'Witt pizzaspade 12" Soft Grip',
+			'role'    => 'Bedst til mindre ovne',
 			'reviews' => [],
-			'verdict' => 'Stabil, perforeret spade til store pizzaer med blødt greb.',
+			'verdict' => 'Perforeret metalspade med blødt greb, lavet til mindre pizzaer og brød.',
 			'why'     => <<<'HTML'
-<p>Witt Pizzaspade 14" Soft Grip er udviklet til sikker og kontrolleret håndtering af større pizzaer, og den perforerede overflade hjælper bunden med at holde sig sprød.</p>
-<p>Det bløde greb gør den behagelig at holde, når du står ved ovnen. Witt er dansk og laver også pizzaovne.</p>
+<p>Witts 12" Soft Grip er beregnet til de mindre pizzaer og til brød. Bladet er perforeret metal, så overskydende mel kan falde igennem i stedet for at ende på stenen, og det bløde greb sidder godt i hånden, mens du arbejder ved ovnen.</p>
+<p>En spade i denne størrelse er nem at manøvrere gennem åbningen på en kompakt ovn. Witt er dansk og laver også pizzaovne.</p>
 HTML,
-			'good'    => [ 'Store pizzaer', 'Witt-pizzaovne' ],
-			'less'    => [ 'Lavt budget' ],
+			'good'    => [ 'Kompakte 12–13" ovne', 'Dig, der også bager brød' ],
+			'less'    => [ 'Familiepizzaer i store ovne' ],
 		],
 		[
 			'ean'     => '6410416147987',

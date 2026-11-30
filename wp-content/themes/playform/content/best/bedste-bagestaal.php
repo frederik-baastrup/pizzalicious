@@ -6,69 +6,27 @@ defined( 'ABSPATH' ) || exit;
 
 return [
 	'slug'     => 'bedste-bagestaal',
-	'title'    => 'Bagestål: Vores bud på de 5 bedste til sprød pizza og brød',
-	'excerpt'  => 'Et bagestål fylder hele ovnristen og bager både pizza, brød og focaccia med en sprød bund. Her er vores bud på de 5 bedste bagestål fra de butikker, vi samarbejder med.',
+	'title'    => 'Bagestål: Vores bud på de 4 bedste til sprød pizza og brød',
+	'excerpt'  => 'Et bagestål fylder hele ovnristen og bager både pizza, brød og focaccia med en sprød bund. Her er vores bud på de 4 bedste bagestål fra de butikker, vi samarbejder med.',
 	'more_cat' => 'bagestaal',
 	'intro'    => <<<'HTML'
-<p>Et bagestål er en stor, firkantet stålplade, der ligger i ovnen som en ekstra bund. Det fungerer som en pizzasten, men leder varmen hurtigere og kan ikke knække. Fordi det fylder det meste af ovnristen, er det lige så godt til brød, focaccia og pizza på plade som til runde pizzaer.</p>
-<p>Herunder er vores bud på de 5 bedste bagestål hos de butikker, vi samarbejder med, lige nu. Er du mest til runde pizzaer, så se også vores guide til <a href="/bedste-pizzastaal/">pizzastål</a>.</p>
+<p>Et bagestål er en stor stålplade, typisk firkantet, der ligger i ovnen som en ekstra bund. Det fungerer som en pizzasten, men leder varmen hurtigere og kan ikke knække. Fordi det fylder det meste af ovnristen, er det lige så godt til brød, focaccia og pizza på plade som til runde pizzaer.</p>
+<p>Herunder er vores bud på de 4 bedste bagestål hos de butikker, vi samarbejder med, lige nu. Er du mest til runde pizzaer, så se også vores guide til <a href="/bedste-pizzastaal/">pizzastål</a>.</p>
 HTML,
 	'picks'    => [
 		[
-			'ean'     => '7350100570020',
-			'price'   => 629,
-			'name'    => 'Gourmetstål Classic',
+			'ean'     => '7350101311721',
+			'price'   => 439,
+			'name'    => 'Kockums Jernverk bage/pizzastål 35 cm',
 			'role'    => 'Bedst samlet',
 			'reviews' => [],
-			'verdict' => 'Klassisk bagestål på 9 kg, der ikke knækker ved store temperaturudsving.',
+			'verdict' => 'Svensk bagestål i 6 mm kulstofstål fra SSAB, der gemmer varmen til både brød og pizza.',
 			'why'     => <<<'HTML'
-<p>Gourmetstål Classic er det samme som en pizzasten, bare af stål. Forskellen er, at stålet ikke knækker ved store temperaturudsving, og at pladen vejer 9 kg.</p>
-<p>Vægten er en fordel: der er meget varme gemt i pladen, så du kan bage flere pizzaer eller et stort brød uden at stålet bliver koldt. Til gengæld skal du løfte 9 kg ind og ud af ovnen.</p>
+<p>Kockums Jernverk fremstiller stålet i Sverige, og pladen er 6 mm kulstofstål fra SSAB. Et stål i den tykkelse lagrer meget varme, og det er netop den varme, der giver brødet skorpe og en god krumme og pizzaen en sprød bund.</p>
+<p>Det er et alsidigt valg til den almindelige ovn, hvis du skifter mellem pizza fredag og brød i weekenden. Kulstofstål skal plejes med et tyndt lag olie efter brug, så det ikke ruster.</p>
 HTML,
-			'good'    => [ 'Flere pizzaer i træk', 'Brød og focaccia' ],
-			'less'    => [ 'Dig, der vil have noget let' ],
-		],
-		[
-			'ean'     => '7350100570037',
-			'price'   => 699,
-			'name'    => 'Gourmetstål Norrland',
-			'role'    => 'Bedst premium',
-			'reviews' => [],
-			'verdict' => 'Gourmetståls premium-model – til dig, der bager meget.',
-			'why'     => <<<'HTML'
-<p>Norrland er den ultimative premium-model i Gourmetståls kollektion. Som de andre stål fra mærket fungerer den som en pizzasten, men med mindre risiko for, at den flækker.</p>
-<p>Bager du ofte og vil have det bedste fra mærket, er det denne.</p>
-HTML,
-			'good'    => [ 'Dig, der bager hver uge' ],
-			'less'    => [ 'Lavt budget' ],
-		],
-		[
-			'ean'     => '7350100570013',
-			'price'   => 499,
-			'name'    => 'Gourmetstål Light',
-			'role'    => 'Bedst let',
-			'reviews' => [],
-			'verdict' => 'Lettere bagestål i varmevalset stål, der tåler store temperaturudsving.',
-			'why'     => <<<'HTML'
-<p>Light er den lette udgave fra Gourmetstål. Stålet er varmevalset og kan tåle store temperaturudsving, og det fungerer præcis som en pizzasten.</p>
-<p>Et lettere stål bliver hurtigere varmt og er nemmere at håndtere, men holder lidt mindre varme. Det er et godt valg til den almindelige ovn, hvor du bager én pizza ad gangen.</p>
-HTML,
-			'good'    => [ 'Dig, der skal løfte stålet ofte', 'Små ovne' ],
-			'less'    => [ 'Mange pizzaer i træk' ],
-		],
-		[
-			'ean'     => '7350101312131',
-			'price'   => 699,
-			'name'    => 'Kockums Jernverk bage/pizzastål opfoldet 37x32 cm',
-			'role'    => 'Bedst til grill og bål',
-			'reviews' => [],
-			'verdict' => 'Svensk bagestål med opfoldede kanter, der kan bruges i ovn, på grill, over bål og på kogepladen.',
-			'why'     => <<<'HTML'
-<p>Kockums Jernverk laver dette stål i Sverige af kulstofstål. Kanterne er foldet op, så det er 3 cm højt, 33 cm bredt og 37 cm langt, og det kan bruges i ovn, på grill, over åben ild og på alle typer kogeplader.</p>
-<p>De høje kanter gør det til en mellemting mellem et bagestål og en pande – godt til pizza på plade og til at stege direkte på stålet.</p>
-HTML,
-			'good'    => [ 'Grill og bål', 'Pizza på plade' ],
-			'less'    => [ 'Runde napolitanske pizzaer' ],
+			'good'    => [ 'Brød og pizza i samme ovn', 'Dig, der vil have et tykt stål' ],
+			'less'    => [ 'Dig, der vil undgå at pleje stålet' ],
 		],
 		[
 			'ean'     => '5700437334246',
@@ -84,6 +42,34 @@ HTML,
 HTML,
 			'good'    => [ 'Brød, boller og pizza i den almindelige ovn', 'Dig, der vil vælge en størrelse efter ovnen', 'Dig, der vil støtte et dansk produkt' ],
 			'less'    => [ 'Dig, der helst vil have et rundt stål til kuglegrillen' ],
+		],
+		[
+			'ean'     => '7350101312131',
+			'price'   => 599,
+			'name'    => 'Kockums Jernverk bage/pizzastål opfoldet 37x32 cm',
+			'role'    => 'Bedst til grill og bål',
+			'reviews' => [],
+			'verdict' => 'Svensk bagestål med opfoldede kanter, der kan bruges i ovn, på grill, over bål og på kogepladen.',
+			'why'     => <<<'HTML'
+<p>Kockums Jernverk laver dette stål i Sverige af kulstofstål. Kanterne er foldet op, så det er 3 cm højt, 33 cm bredt og 37 cm langt, og det kan bruges i ovn, på grill, over åben ild og på alle typer kogeplader.</p>
+<p>De høje kanter gør det til en mellemting mellem et bagestål og en pande – godt til pizza på plade og til at stege direkte på stålet.</p>
+HTML,
+			'good'    => [ 'Grill og bål', 'Pizza på plade' ],
+			'less'    => [ 'Runde napolitanske pizzaer' ],
+		],
+		[
+			'ean'     => '7350100570198',
+			'price'   => 555,
+			'name'    => 'Gourmetstål rundt pizzastål med greb 33 cm',
+			'role'    => 'Bedst rundt stål',
+			'reviews' => [],
+			'verdict' => 'Rundt stål med greb i varmvalset stål fra svenske Gourmetstål – til ovn og grill.',
+			'why'     => <<<'HTML'
+<p>Gourmetstål laver en rund pendant til den italienske pizzasten i varmvalset stål, der er robust og holdbart. Denne udgave er 33 cm i diameter og har greb, så den er lettere at løfte ind og ud, og den kan bruges i ovnen og på grillen.</p>
+<p>Et rundt stål udnytter ikke hele ovnristen som en firkantet plade, men det er nemt at have med ud til grillen. Stålet findes også i en større udgave på 49 cm.</p>
+HTML,
+			'good'    => [ 'Runde pizzaer på grillen', 'Dig, der vil have greb at løfte i' ],
+			'less'    => [ 'Brød og focaccia på hele risten' ],
 		],
 	],
 	'guide'    => <<<'HTML'

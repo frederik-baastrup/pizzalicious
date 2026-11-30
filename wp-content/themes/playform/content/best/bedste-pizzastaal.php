@@ -43,31 +43,32 @@ HTML,
 			'less'    => [ 'Meget store pizzaer' ],
 		],
 		[
-			'ean'     => '7350101114728',
-			'price'   => 199,
-			'name'    => 'Mareld pizzastål 37x33 cm',
-			'role'    => 'Bedst til prisen',
+			'ean'     => '7350100570174',
+			'price'   => 635,
+			'name'    => 'Gourmetstål rundt pizzastål med greb 49 cm',
+			'role'    => 'Bedst til store pizzaer',
 			'reviews' => [],
-			'verdict' => 'Kraftig, valset stålplade på 6 mm til ovnen og grillen – til en lav pris.',
+			'verdict' => 'Stort, rundt pizzastål i varmvalset stål med greb – til ovn og grill.',
 			'why'     => <<<'HTML'
-<p>Mareld pizzastål er en kraftig, valset plade på 6 millimeter, som du sætter i ovnen eller på grillen. Pladen giver en jævn og høj varme til pizzaen.</p>
-<p>Til prisen er det en billig måde at prøve pizzastål på. Den firkantede form udnytter pladsen i ovnen godt.</p>
+<p>Den store udgave af Gourmetståls runde stål måler 49 cm i diameter og har greb, så det er til at få fat i, når pladen skal ind og ud. Stålet er varmvalset og robust, og pladen kan bruges både i ovnen og på grillen.</p>
+<p>Diameteren giver plads til de største hjemmelavede pizzaer. Mål derfor din ovn eller grill, før du køber – et stål i den størrelse kræver en bred rist med lidt luft rundt om kanten.</p>
 HTML,
-			'good'    => [ 'Lavt budget', 'Firkantede pizzaer og brød' ],
-			'less'    => [ 'Runde kamadogrills' ],
+			'good'    => [ 'De største runde pizzaer', 'Dig, der vil have greb at løfte i' ],
+			'less'    => [ 'Smalle ovne' ],
 		],
 		[
-			'ean'     => '7392750587157',
-			'price'   => 329,
-			'name'    => 'Dorre bage-/pizzastål',
-			'role'    => 'Godt alternativ',
+			'ean'     => '7350101312131',
+			'price'   => 599,
+			'name'    => 'Kockums Jernverk bage/pizzastål opfoldet 37x32 cm',
+			'role'    => 'Bedst til pizza på plade',
 			'reviews' => [],
-			'verdict' => 'Bage- og pizzastål i kulstofstål, der giver en sprød skorpe som i Italien.',
+			'verdict' => 'Pizzastål i kulstofstål med 3 cm høje kanter – til ovn, grill, bål og kogeplade.',
 			'why'     => <<<'HTML'
-<p>Dorre bagestål er lavet til at bage sprøde pizzaer med en sprød skorpe, "ligesom du får dem i Italien", og det er lavet af kulstofstål. Det er et enkelt, billigt alternativ til de svenske mærker.</p>
+<p>Kockums Jernverks opfoldede stål er lavet i Sverige af kulstofstål. Kanterne er bukket op, så pladen er 3 cm høj, og den måler 33 x 37 cm. Du kan bruge den i ovnen, på grillen, over åben ild og på alle slags kogeplader.</p>
+<p>Med kanterne er den nærmest en flad pande i stål. Det gør den oplagt til firkantet pizza på plade, focaccia og til at stege direkte på stålet, mens en flad plade er nemmere at skubbe en rund pizza ind på.</p>
 HTML,
-			'good'    => [ 'Lavt budget', 'Pizza i almindelig ovn' ],
-			'less'    => [ 'Dig, der vil have det tykkeste stål' ],
+			'good'    => [ 'Pizza på plade og focaccia', 'Grill, bål og kogeplade' ],
+			'less'    => [ 'Runde pizzaer fra spaden' ],
 		],
 		[
 			'ean'     => '5700437334246',
