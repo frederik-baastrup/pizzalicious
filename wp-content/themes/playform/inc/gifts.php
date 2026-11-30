@@ -240,7 +240,7 @@ add_shortcode(
 		ob_start();
 		$top   = [];
 		$items = [];
-		echo '<p class="gift__meta"><span>Opdateret ' . esc_html( wp_date( 'j. F Y' ) ) . '</span> · <span>Priser og lager hver dag fra de butikker, vi samarbejder med</span> · <span class="gift__ad">Reklamelinks</span></p>';
+		echo '<div class="gift__meta"><span class="gift__chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><strong>Opdateret ' . esc_html( wp_date( 'j. F Y' ) ) . '</strong></span><span class="gift__chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Priser og lager opdateres hver dag fra de butikker, vi samarbejder med</span><span class="gift__chip gift__chip--ad" title="Køber du via vores links, får vi en lille provision – det koster ikke dig noget."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Reklamelinks</span></div>';
 		echo '<div class="gift__intro">' . wp_kses_post( $g['intro'] ?? '' ) . '</div>';
 		$nav = '';
 		foreach ( $g['sections'] as $i => $s ) {
@@ -342,7 +342,7 @@ function playform_gift_card( WC_Product $p, string $page ): void {
 	echo '<div class="gcard" data-price="' . esc_attr( (string) (float) $p->get_price() ) . '">';
 	playform_product_card( $p );
 	if ( $best && ! empty( $best['url'] ) ) {
-		echo '<a class="gcard__cta" href="' . esc_url( playform_aff_url( $best['url'], get_post_field( 'post_name', $p->get_id() ), 'gave-' . $page ) ) . '" rel="sponsored nofollow noopener" referrerpolicy="strict-origin-when-cross-origin" target="_blank">Se pris hos ' . esc_html( $best['shop'] ) . ' →</a>';
+		echo '<a class="gcard__cta" href="' . esc_url( playform_aff_url( $best['url'], get_post_field( 'post_name', $p->get_id() ), 'gave-' . $page ) ) . '" rel="sponsored nofollow noopener" referrerpolicy="strict-origin-when-cross-origin" target="_blank">Se pris hos ' . esc_html( $best['shop'] ) . ' →</a><span class="gcard__ad">Reklamelink</span>';
 	}
 	echo '</div>';
 }
