@@ -274,14 +274,6 @@ add_shortcode(
 			}
 		}
 
-		// Kort fortalt: ét forslag pr. afsnit med pris – det korte svar, Google og AI-assistenter kan citere.
-		if ( $top ) {
-			echo '<div class="gift__short"><h2>Kort fortalt</h2><ul>';
-			foreach ( $top as [ $h, $anchor, $p ] ) {
-				echo '<li><a href="#' . esc_attr( $anchor ) . '"><strong>' . esc_html( $h ) . ':</strong></a> <a href="' . esc_url( get_permalink( $p->get_id() ) ) . '">' . esc_html( function_exists( 'playform_clean_name' ) ? playform_clean_name( $p->get_name() ) : $p->get_name() ) . '</a> – ' . wp_kses_post( wc_price( (float) $p->get_price() ) ) . '</li>';
-			}
-			echo '</ul></div>';
-		}
 		echo $body; // phpcs:ignore
 
 		// Oversigt: kort til de andre sider for samme højtid.

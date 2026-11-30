@@ -14,8 +14,8 @@ while ( have_posts() ) :
 	}
 	$crumb[] = [ get_the_title(), '' ];
 	?>
-	<section class="camp-hero camp-hero--pattern gift-hero">
-		<?php get_template_part( 'template-parts/gift-pattern' ); ?>
+	<section class="camp-hero gift-hero">
+		<picture class="gift-hero__bg" aria-hidden="true"><source media="(max-width: 800px)" srcset="<?php echo esc_url( get_template_directory_uri() . '/assets/img/hero-jul-1200.jpg' ); ?>"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/hero-jul.jpg' ); ?>" alt="" width="2400" height="1600" fetchpriority="high"></picture>
 		<div class="camp-hero__inner">
 			<?php playform_breadcrumbs( $crumb ); ?>
 			<p class="camp-hero__when"><?php echo esc_html( $occ['eyebrow'] . ' ' . wp_date( 'Y' ) ); ?></p>
