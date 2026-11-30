@@ -1758,3 +1758,7 @@ ul.guide__facts { display: inline-flex; flex-wrap: wrap; align-items: center; ma
 .gift__qa { border-bottom: 1px solid rgba(0,0,0,.1); padding: 16px 0; }
 .gift__qa h3 { font-size: 18px; margin: 0 0 6px; }
 .gift__qa p { margin: 0; }
+
+.page-gift .gift__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 16px; }
+@media (max-width: 1100px) { .page-gift .gift__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) and (min-width: 721px) { .page-gift .gift__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

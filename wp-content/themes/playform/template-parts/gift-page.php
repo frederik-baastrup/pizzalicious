@@ -21,11 +21,6 @@ while ( have_posts() ) :
 			<p class="camp-hero__when"><?php echo esc_html( $occ['eyebrow'] . ' ' . wp_date( 'Y' ) ); ?></p>
 			<h1><span class="camp-hero__name"><?php echo esc_html( $g['hero'] ?? $occ['name'] ); ?></span><span class="screen-reader-text"> – </span><span class="camp-hero__sub"><?php the_title(); ?></span></h1>
 			<?php if ( ! empty( $g['description'] ) ) : ?><p class="camp-hero__intro"><?php echo esc_html( $g['description'] ); ?></p><?php endif; ?>
-			<div class="gift-hero__budget" role="group" aria-label="Vælg budget">
-				<button type="button" data-max="200">Under 200 kr</button>
-				<button type="button" data-max="500">Under 500 kr</button>
-				<button type="button" data-max="1000">Under 1.000 kr</button>
-			</div>
 			<a class="camp-hero__btn" href="#gaver">Se alle <?php echo (int) $count; ?> gaveidéer<?php echo playform_icon( 'chevron', 16, 1.8 ); // phpcs:ignore ?></a>
 			<p class="gift-hero__trust"><span>Priser opdateret i dag</span><span>Kun varer på lager</span><span>Fra de butikker, vi samarbejder med</span></p>
 		</div>
