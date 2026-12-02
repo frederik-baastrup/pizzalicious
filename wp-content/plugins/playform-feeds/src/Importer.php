@@ -352,9 +352,11 @@ final class Importer {
 		$rows    = $wpdb->get_results( "SELECT id, product_id, shop, name, brand, shop_category, price, category FROM $t", ARRAY_A );
 		$changed = [];
 		$moves   = [];
+		$shops   = Config::shops();
 		foreach ( $rows as $r ) {
 			$offer = [ 'shop' => (string) $r['shop'], 'name' => (string) $r['name'], 'brand' => (string) $r['brand'], 'shop_category' => (string) $r['shop_category'], 'price' => (float) $r['price'] ];
-			$cat   = Classifier::classify( $offer );
+			// Butikker, der er fjernet fra Config (fx lukkede programmer), ryddes væk (som Outdoorland).
+			$cat   = ! isset( $shops[ $r['shop'] ] ) ? 'exclude' : ( Classifier::classify( $offer ) );
 			if ( $cat === $r['category'] ) {
 				continue;
 			}
