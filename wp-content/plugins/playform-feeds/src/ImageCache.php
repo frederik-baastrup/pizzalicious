@@ -132,4 +132,38 @@ final class ImageCache {
 		update_option( 'playform_img_failed', $failed, false );
 		return $stats;
 	}
+
+	/**
+	 * Sletter cachede billeder, som ingen synlig vare bruger (3. dec. 2026, inode-kvoten hos SiteGround):
+	 * behold billeder for produkter, der er udgivet eller har et aktivt tilbud; alt andet i mappen – også
+	 * billeder af slettede produkter – fjernes, når filen er over 2 døgn gammel. Billederne hentes igen,
+	 * hvis varen kommer tilbage.
+	 */
+	public static function purge_inactive(): int {
+		global $wpdb;
+		$t    = Offers::table();
+		$keep = [];
+		foreach ( (array) $wpdb->get_col(
+			$wpdb->prepare(
+				"SELECT DISTINCT m.meta_value FROM {$wpdb->postmeta} m LEFT JOIN {$wpdb->posts} p ON p.ID = m.post_id
+				 WHERE m.meta_key = %s AND m.meta_value <> ''
+				 AND ( p.post_status = 'publish' OR EXISTS ( SELECT 1 FROM $t o WHERE o.product_id = m.post_id AND o.active = 1 ) )",
+				ProductSync::META_IMAGE
+			)
+		) as $r ) {
+			$keep[ self::name( (string) $r ) ] = true;
+		}
+		[ $dir ] = self::dir();
+		if ( count( $keep ) < 50 || ! is_dir( $dir ) ) {
+			return 0; // sikkerhed: tom/fejlende forespørgsel må aldrig tømme mappen
+		}
+		$old = time() - 2 * DAY_IN_SECONDS;
+		$n   = 0;
+		foreach ( (array) glob( $dir . '/*.jpg' ) as $file ) {
+			if ( ! isset( $keep[ basename( $file ) ] ) && filemtime( $file ) < $old && @unlink( $file ) ) { // phpcs:ignore
+				++$n;
+			}
+		}
+		return $n;
+	}
 }

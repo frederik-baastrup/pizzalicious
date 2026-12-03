@@ -168,6 +168,7 @@ final class ProductSync {
 		// Forældede transients: først værdierne (før blev kun timeout-rækkerne slettet, og værdierne blev liggende), så timeouts.
 		$gone += (int) $wpdb->query( "DELETE a FROM {$wpdb->options} a JOIN {$wpdb->options} t ON t.option_name = CONCAT('_transient_timeout_', SUBSTRING(a.option_name, 12)) WHERE a.option_name LIKE '\\_transient\\_%' AND a.option_name NOT LIKE '\\_transient\\_timeout\\_%' AND t.option_value < UNIX_TIMESTAMP()" );
 		$gone += (int) $wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_timeout\\_%' AND option_value < UNIX_TIMESTAMP()" );
+		update_option( 'playform_image_purge_last', [ 'time' => current_time( 'mysql' ), 'deleted' => ImageCache::purge_inactive() ], false );
 		if ( $gone > 50000 || '7' === current_time( 'N' ) ) {
 			foreach ( [ $h, $o, $wpdb->postmeta, $wpdb->options ] as $tbl ) {
 				$wpdb->query( "OPTIMIZE TABLE $tbl" );
