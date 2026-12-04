@@ -152,3 +152,9 @@ add_filter( 'site_transient_update_plugins', static function ( $t ) {
 } );
 add_filter( 'auto_update_theme', static fn( $u, $item ) => ( 'playform' === ( $item->theme ?? '' ) ) ? false : $u, 30, 2 );
 add_filter( 'auto_update_plugin', static fn( $u, $item ) => ( 'playform-feeds/playform-feeds.php' === ( $item->plugin ?? '' ) ) ? false : $u, 30, 2 );
+// Ingen mails om automatiske opdateringer (ejerens ønske 4. dec. 2026). Mails ved fejl, der gør sitet utilgængeligt (fatal error), kommer stadig.
+add_filter( 'auto_core_update_send_email', '__return_false' );
+add_filter( 'send_core_update_notification_email', '__return_false' );
+add_filter( 'auto_plugin_update_send_email', '__return_false' );
+add_filter( 'auto_theme_update_send_email', '__return_false' );
+add_filter( 'automatic_updates_send_debug_email', '__return_false' );
