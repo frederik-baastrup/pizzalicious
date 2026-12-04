@@ -108,3 +108,31 @@ add_filter(
 	'navigation_markup_template',
 	static fn() => '<nav class="navigation %1$s" aria-label="%4$s"><div class="nav-links">%3$s</div></nav>'
 );
+
+/*
+ * Ingen kommentarer (ejerens ønske 4. dec. 2026: kun spam). Formularen vises ikke, eksisterende
+ * kommentarer skjules, og wp-comments-post.php afviser alt – også robotter, der poster direkte.
+ */
+add_filter( 'comments_open', '__return_false', 20 );
+add_filter( 'pings_open', '__return_false', 20 );
+add_filter( 'comments_array', '__return_empty_array', 20 );
+add_filter( 'xmlrpc_enabled', '__return_false' );
+add_action( 'pre_comment_on_post', static function () {
+	wp_die( 'Kommentarer er slået fra.', '', [ 'response' => 403 ] );
+} );
+add_filter( 'wp_headers', static function ( array $h ): array {
+	unset( $h['X-Pingback'] );
+	return $h;
+} );
+
+/*
+ * Automatiske opdateringer (ejerens ønske 4. dec. 2026): WordPress (også større versioner), alle plugins,
+ * temaer og oversættelser. Kører via WP-cron (cronjobbet "wp cron event run --due-now" hvert 5. minut).
+ */
+add_filter( 'allow_major_auto_core_updates', '__return_true' );
+add_filter( 'allow_minor_auto_core_updates', '__return_true' );
+add_filter( 'auto_update_core', '__return_true' );
+add_filter( 'auto_update_plugin', '__return_true' );
+add_filter( 'auto_update_theme', '__return_true' );
+add_filter( 'auto_update_translation', '__return_true' );
+add_filter( 'automatic_updater_disabled', '__return_false', 99 );
