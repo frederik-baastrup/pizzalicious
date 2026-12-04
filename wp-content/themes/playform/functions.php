@@ -136,3 +136,19 @@ add_filter( 'auto_update_plugin', '__return_true' );
 add_filter( 'auto_update_theme', '__return_true' );
 add_filter( 'auto_update_translation', '__return_true' );
 add_filter( 'automatic_updater_disabled', '__return_false', 99 );
+// Vores eget tema og plugin ligger ikke på wordpress.org: tjek dem aldrig for opdateringer, så et fremmed
+// tema/plugin med samme navn aldrig kan overskrive dem (de udrulles kun fra GitHub).
+add_filter( 'site_transient_update_themes', static function ( $t ) {
+	if ( is_object( $t ) && isset( $t->response['playform'] ) ) {
+		unset( $t->response['playform'] );
+	}
+	return $t;
+} );
+add_filter( 'site_transient_update_plugins', static function ( $t ) {
+	if ( is_object( $t ) && isset( $t->response['playform-feeds/playform-feeds.php'] ) ) {
+		unset( $t->response['playform-feeds/playform-feeds.php'] );
+	}
+	return $t;
+} );
+add_filter( 'auto_update_theme', static fn( $u, $item ) => ( 'playform' === ( $item->theme ?? '' ) ) ? false : $u, 30, 2 );
+add_filter( 'auto_update_plugin', static fn( $u, $item ) => ( 'playform-feeds/playform-feeds.php' === ( $item->plugin ?? '' ) ) ? false : $u, 30, 2 );
