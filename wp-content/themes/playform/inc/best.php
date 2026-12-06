@@ -137,7 +137,8 @@ add_shortcode(
 				// Udgået (6. dec. 2026, ejerens ønske): modellens navn med en grå, ikke-klikbar "Udgået"-boks.
 				$out .= '<div class="tldr__item tldr__item--row is-gone"><span class="tldr__main"><span class="tldr__n">' . ( $i + 1 ) . '</span><span class="tldr__ph"></span>'
 					. '<span class="tldr__txt"><small>' . esc_html( (string) ( $pick['role'] ?? '' ) ) . '</small><b>' . esc_html( (string) ( $pick['name'] ?? '' ) ) . '</b></span></span>'
-					. '<span></span><span class="tldr__cta is-off">Udgået</span></div>';
+					. '<span class="tldr__price tldr__gone">Udgået</span>'
+					. ( playform_pick_alt_for( $i ) ? '<a class="tldr__cta" href="#valg-' . ( $i + 1 ) . '">Se alternativ</a>' : '<span></span>' ) . '</div>';
 				continue;
 			}
 			$d    = playform_card_data( $p );
