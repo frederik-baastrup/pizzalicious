@@ -151,16 +151,22 @@ add_shortcode(
 				continue;
 			}
 			$d    = playform_card_data( $p );
-			$out .= '<a class="tldr__item" href="#valg-' . ( $i + 1 ) . '">'
-				. '<span class="tldr__n">' . ( $i + 1 ) . '</span>'
+			// Overblikket (6. dec. 2026, ejerens ønske): lagerstatus og knap direkte til den billigste butik, nr. 1 fremhævet.
+			$offer = playform_pick_offer( $p->get_id() );
+			$out  .= '<div class="tldr__item tldr__item--row' . ( 0 === $i ? ' is-top' : '' ) . '">'
+				. ( 0 === $i ? '<span class="tldr__badge">Vores anbefaling</span>' : '' )
+				. '<a class="tldr__main" href="#valg-' . ( $i + 1 ) . '"><span class="tldr__n">' . ( $i + 1 ) . '</span>'
 				. ( $d['image'] ? '<img src="' . esc_url( $d['image'] ) . '" alt="" loading="lazy">' : '<span class="tldr__ph"></span>' )
-				. '<span class="tldr__txt"><small>' . esc_html( $pick['role'] ?? '' ) . '</small><b>' . esc_html( $d['name'] ) . '</b></span>'
-				. playform_tldr_price( $d ) . '</a>';
+				. '<span class="tldr__txt"><small>' . esc_html( $pick['role'] ?? '' ) . '</small><b>' . esc_html( $d['name'] ) . '</b>'
+				. '<span class="tldr__stock' . ( $offer ? ' is-in' : '' ) . '">' . ( $offer ? 'På lager' : 'Ikke på lager' ) . '</span></span></a>'
+				. playform_tldr_price( $d )
+				. ( $offer ? '<a class="tldr__cta" href="' . esc_url( playform_aff_url( $offer['url'], get_post_field( 'post_name', $p->get_id() ), get_post_field( 'post_name', get_the_ID() ) . '-overblik' ) ) . '" rel="sponsored nofollow noopener" referrerpolicy="strict-origin-when-cross-origin" target="_blank">Til ' . esc_html( $offer['shop'] ) . '</a>' : '' )
+				. '</div>';
 		}
 		$n = count( playform_picks() );
 		$kw = (string) get_post_meta( get_the_ID(), '_pf_keyword', true );
 		$t  = ( $n === 3 ? 'Top 3' : 'Vores valg' ) . ( $kw ? ' – bedste ' . playform_best_kw( $kw ) . ' i overblik' : ' i overblik' );
-		return $out ? '<div class="tldr"><span class="tldr__title">' . esc_html( $t ) . '</span>' . $out . '</div>' : '';
+		return $out ? '<div class="tldr"><span class="tldr__title">' . esc_html( $t ) . '</span>' . $out . '<span class="adnote tldr__ad"><b>Annonce</b>Vi får provision, hvis du køber</span></div>' : '';
 	}
 );
 
@@ -828,4 +834,59 @@ add_filter(
 		return implode( '', $parts );
 	},
 	12
+);
+
+
+/*
+ * Exit-popup i købsguides (6. dec. 2026, ejerens ønske): kun på computer, når musen forlader vinduet opad,
+ * højst én gang pr. sidevisning (intet gemmes i browseren) og kun når nr. 1 er på lager. Mærket som annonce.
+ */
+add_action(
+	'wp_footer',
+	static function (): void {
+		if ( ! is_singular( 'post' ) ) {
+			return;
+		}
+		$picks = playform_picks( (int) get_queried_object_id() );
+		$p     = $picks ? playform_pick_product( $picks[0] ) : null;
+		$o     = $p ? playform_pick_offer( $p->get_id() ) : null;
+		if ( ! $o ) {
+			return;
+		}
+		$d   = playform_card_data( $p );
+		$url = playform_aff_url( $o['url'], get_post_field( 'post_name', $p->get_id() ), get_post_field( 'post_name', get_queried_object_id() ) . '-exit' );
+		?>
+		<div class="exitpop" id="exitpop" role="dialog" aria-modal="true" aria-labelledby="exitpop-t" hidden>
+			<div class="exitpop__box">
+				<button type="button" class="exitpop__x" aria-label="Luk">&times;</button>
+				<div class="exitpop__head">
+					<?php if ( $d['image'] ) : ?><img src="<?php echo esc_url( $d['image'] ); ?>" alt="" loading="lazy"><?php endif; ?>
+					<p id="exitpop-t"><?php echo esc_html( 'Inden du går – se prisen på ' . $d['name'] ); ?></p>
+				</div>
+				<div class="exitpop__row">
+					<span class="exitpop__shop"><?php echo esc_html( 'Billigst hos ' . $o['shop'] ); ?></span>
+					<b class="exitpop__price"><?php echo esc_html( playform_kr( (float) $o['price'] ) ); ?></b>
+					<span class="tldr__stock is-in">På lager</span>
+					<a class="exitpop__cta" href="<?php echo esc_url( $url ); ?>" rel="sponsored nofollow noopener" referrerpolicy="strict-origin-when-cross-origin" target="_blank">Til butik</a>
+				</div>
+				<span class="adnote"><b>Annonce</b>Vi får provision, hvis du køber</span>
+			</div>
+		</div>
+		<script>
+		(function(){
+			var el=document.getElementById('exitpop');if(!el||!window.matchMedia('(hover:hover) and (pointer:fine) and (min-width:900px)').matches)return;
+			var shown=false,ready=false;setTimeout(function(){ready=true;},8000);
+			function close(){el.hidden=true;document.removeEventListener('keydown',key);}
+			function key(e){if(e.key==='Escape')close();}
+			document.addEventListener('mouseout',function(e){
+				if(shown||!ready||e.relatedTarget||e.clientY>10)return;
+				shown=true;el.hidden=false;document.addEventListener('keydown',key);el.querySelector('.exitpop__cta').focus();
+			});
+			el.addEventListener('click',function(e){if(e.target===el||e.target.classList.contains('exitpop__x'))close();});
+			el.querySelector('.exitpop__cta').addEventListener('click',function(){setTimeout(close,300);});
+		})();
+		</script>
+		<?php
+	},
+	30
 );
