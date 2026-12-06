@@ -1855,3 +1855,5 @@ html { scroll-behavior: smooth; }
 .tldr__cta.is-off { background: var(--soft, #F1F1EF) !important; color: var(--muted-2) !important; border-color: var(--line-2) !important; cursor: default; pointer-events: none; }
 .tldr__item.is-gone .tldr__txt b, .tldr__item.is-gone .tldr__n { color: var(--muted-2); }
 .tldr__gone { color: var(--muted-2) !important; font-weight: 500; }
+.pick__prices-head .pick__prices-ad { margin: 0 auto 0 10px; }
+.pick__prices-head .pick__prices-ad b { margin: 0; }
