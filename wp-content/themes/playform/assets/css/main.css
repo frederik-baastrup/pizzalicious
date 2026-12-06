@@ -1818,3 +1818,6 @@ ul.guide__facts { display: inline-flex; flex-wrap: wrap; align-items: center; ma
 .tldr__txt small { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .tldr__badge { position: static; display: inline-flex; align-items: center; gap: 4px; padding: 0; border-radius: 0; background: none !important; color: var(--ink) !important; font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; }
 .tldr__badge::before { content: "\2605"; font-size: 12px; }
+/* 6. dec. 2026: nr. 1 med grøn/accentfarvet kant og et tydeligere mærke */
+.tldr__item.is-top { box-shadow: inset 4px 0 0 var(--accent); }
+.tldr__badge { padding: 3px 8px 2px !important; border-radius: 4px !important; background: color-mix(in srgb, var(--accent) 22%, #fff) !important; color: var(--ink) !important; font-size: 11px; letter-spacing: .5px; }
