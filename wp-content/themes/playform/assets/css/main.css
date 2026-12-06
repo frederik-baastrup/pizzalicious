@@ -1810,3 +1810,11 @@ ul.guide__facts { display: inline-flex; flex-wrap: wrap; align-items: center; ma
 .exitpop__price { font-size: 20px; color: var(--ink); text-align: right; }
 .exitpop__cta { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; height: 50px; margin-top: 8px; border-radius: 999px; background: var(--accent); color: var(--on-accent, #fff) !important; font-weight: 600; text-decoration: none !important; }
 .exitpop .adnote { margin-top: 14px; }
+
+/* 6. dec. 2026: mindre sort knap, anbefaling som mærke i teksten (ikke som en knap) */
+.tldr__cta { min-width: 0; height: 36px; padding: 0 16px; font-size: 13px; background: var(--ink) !important; color: #fff !important; }
+.tldr__cta:hover { filter: none; opacity: .85; }
+.tldr__item.is-top { padding-top: 12px; box-shadow: inset 3px 0 0 var(--ink); }
+.tldr__txt small { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.tldr__badge { position: static; display: inline-flex; align-items: center; gap: 4px; padding: 0; border-radius: 0; background: none !important; color: var(--ink) !important; font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; }
+.tldr__badge::before { content: "\2605"; font-size: 12px; }
