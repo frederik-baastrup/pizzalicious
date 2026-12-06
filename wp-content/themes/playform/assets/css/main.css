@@ -1850,3 +1850,7 @@ html { scroll-behavior: smooth; }
 .tldr__cta--shop:hover { opacity: .85; }
 @media (max-width: 640px) { .tldr__item:not(.tldr__item--row) { grid-template-columns: 22px 48px minmax(0, 1fr) auto; } .tldr__item:not(.tldr__item--row) .tldr__cta { grid-column: 1 / -1; } }
 .tldr .tldr__ad { margin: 0; padding: 13px 20px; align-items: center; }
+
+/* Udgået/udsolgt i overblikket: grå, ikke-klikbar boks (6. dec. 2026) */
+.tldr__cta.is-off { background: var(--soft, #F1F1EF) !important; color: var(--muted-2) !important; border-color: var(--line-2) !important; cursor: default; pointer-events: none; }
+.tldr__item.is-gone .tldr__txt b, .tldr__item.is-gone .tldr__n { color: var(--muted-2); }

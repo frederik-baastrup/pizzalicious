@@ -134,20 +134,10 @@ add_shortcode(
 			if ( ! $p ) {
 				// Valget findes ikke (lige nu) hos butikkerne: overblikket skal stadig have alle numre, så vis det
 				// samme alternativ som valgets kort (fitbase_valg) – ellers modellens navn uden pris.
-				$alts = playform_pick_alt_for( $i );
-				if ( $alts ) {
-					$d    = playform_card_data( $alts[0] );
-					$out .= '<a class="tldr__item" href="#valg-' . ( $i + 1 ) . '">'
-						. '<span class="tldr__n">' . ( $i + 1 ) . '</span>'
-						. ( $d['image'] ? '<img src="' . esc_url( $d['image'] ) . '" alt="" loading="lazy">' : '<span class="tldr__ph"></span>' )
-						. '<span class="tldr__txt"><small>Alternativ til ' . esc_html( (string) ( $pick['name'] ?? '' ) ) . '</small><b>' . esc_html( $d['name'] ) . '</b></span>'
-						. '<span class="tldr__price">' . esc_html( playform_kr( $d['price'] ) ) . '</span><span class="tldr__cta">Se produkt</span></a>';
-				} else {
-					$out .= '<a class="tldr__item" href="#valg-' . ( $i + 1 ) . '">'
-						. '<span class="tldr__n">' . ( $i + 1 ) . '</span><span class="tldr__ph"></span>'
-						. '<span class="tldr__txt"><small>' . esc_html( (string) ( $pick['role'] ?? '' ) ) . '</small><b>' . esc_html( (string) ( $pick['name'] ?? '' ) ) . '</b></span>'
-						. '<span class="tldr__price">Ikke på lager</span><span class="tldr__cta">Se produkt</span></a>';
-				}
+				// Udgået (6. dec. 2026, ejerens ønske): modellens navn med en grå, ikke-klikbar "Udgået"-boks.
+				$out .= '<div class="tldr__item tldr__item--row is-gone"><span class="tldr__main"><span class="tldr__n">' . ( $i + 1 ) . '</span><span class="tldr__ph"></span>'
+					. '<span class="tldr__txt"><small>' . esc_html( (string) ( $pick['role'] ?? '' ) ) . '</small><b>' . esc_html( (string) ( $pick['name'] ?? '' ) ) . '</b></span></span>'
+					. '<span></span><span class="tldr__cta is-off">Udgået</span></div>';
 				continue;
 			}
 			$d    = playform_card_data( $p );
@@ -159,7 +149,7 @@ add_shortcode(
 				. '<span class="tldr__txt"><small>' . esc_html( $pick['role'] ?? '' ) . ( 0 === $i ? '<span class="tldr__badge">Vores anbefaling</span>' : '' ) . '</small><b>' . esc_html( $d['name'] ) . '</b>'
 				. '<span class="tldr__stock' . ( $offer ? ' is-in' : '' ) . '">' . ( $offer ? 'På lager' : 'Ikke på lager' ) . '</span></span></a>'
 				. playform_tldr_price( $d )
-				. ( $offer ? '<a class="tldr__cta tldr__cta--shop" href="' . esc_url( playform_aff_url( $offer['url'], get_post_field( 'post_name', $p->get_id() ), get_post_field( 'post_name', get_the_ID() ) . '-overblik' ) ) . '" rel="sponsored nofollow noopener" referrerpolicy="strict-origin-when-cross-origin" target="_blank">Gå til butik</a>' : '<a class="tldr__cta" href="#valg-' . ( $i + 1 ) . '">Se produkt</a>' )
+				. ( $offer ? '<a class="tldr__cta tldr__cta--shop" href="' . esc_url( playform_aff_url( $offer['url'], get_post_field( 'post_name', $p->get_id() ), get_post_field( 'post_name', get_the_ID() ) . '-overblik' ) ) . '" rel="sponsored nofollow noopener" referrerpolicy="strict-origin-when-cross-origin" target="_blank">Gå til butik</a>' : '<span class="tldr__cta is-off">Ikke på lager</span>' )
 				. '</div>';
 		}
 		$n = count( playform_picks() );
