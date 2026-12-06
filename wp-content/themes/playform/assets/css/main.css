@@ -1843,3 +1843,9 @@ html { scroll-behavior: smooth; }
 .pick, [id^="valg-"] { scroll-margin-top: 96px; }
 .tldr__cta { background: transparent !important; color: var(--ink) !important; border: 1.5px solid var(--ink); }
 .tldr__cta:hover { background: var(--ink) !important; color: #fff !important; opacity: 1; }
+
+/* Overblik: "Gå til butik" (sort) når varen kan købes, ellers "Se produkt" (kant) – 6. dec. 2026 */
+.tldr__item:not(.tldr__item--row) { grid-template-columns: 28px 56px minmax(0, 1fr) auto auto; }
+.tldr__cta--shop { background: var(--ink) !important; color: #fff !important; border-color: var(--ink); }
+.tldr__cta--shop:hover { opacity: .85; }
+@media (max-width: 640px) { .tldr__item:not(.tldr__item--row) { grid-template-columns: 22px 48px minmax(0, 1fr) auto; } .tldr__item:not(.tldr__item--row) .tldr__cta { grid-column: 1 / -1; } }
