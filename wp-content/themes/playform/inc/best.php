@@ -923,15 +923,15 @@ function playform_pick_alt_for( int $i ): array {
 }
 
 /**
- * Undertitlen må ikke gentage "bedste" (6. dec. 2026): ": Vores bud på de 5 bedste knivblokke" → ": Vores top 5",
- * ": Vores bud på de 5 bedste til hjemmet" → ": Vores top 5 til hjemmet".
+ * Undertitlen må ikke gentage søgeordet (ejerens valg 6. dec. 2026): ": Vores bud på de 5 bedste knivblokke" →
+ * ": Vores bud på de 5 bedste"; længere tilføjelser bliver (": Vores bud på de 5 bedste til hjemmet").
  */
 function playform_guide_subtitle( string $sub ): string {
 	return (string) preg_replace_callback(
 		'/vores bud på de (\d+) bedste(?: (.+))?$/iu',
 		static function ( $m ) {
 			$rest = trim( (string) ( $m[2] ?? '' ) );
-			return 'Vores top ' . $m[1] . ( $rest !== '' && str_contains( $rest, ' ' ) ? ' ' . $rest : '' );
+			return 'Vores bud på de ' . $m[1] . ' bedste' . ( $rest !== '' && str_contains( $rest, ' ' ) ? ' ' . $rest : '' );
 		},
 		$sub
 	);
@@ -957,4 +957,27 @@ add_action(
 		}
 	},
 	99
+);
+
+// Engangsrettelse 2: titler, der blev til "Vores top N" (v1), får "Vores bud på de N bedste" igen.
+add_action(
+	'init',
+	static function () {
+		if ( get_option( 'playform_title_fix_v2' ) ) {
+			return;
+		}
+		update_option( 'playform_title_fix_v2', 1, false );
+		global $wpdb;
+		$rows = $wpdb->get_results( "SELECT ID, post_title FROM {$wpdb->posts} WHERE post_type = 'post' AND ( post_title LIKE 'Bedste %: Vores top %' OR post_title LIKE 'Bedste %: Vores bud på de % bedste %' )" );
+		foreach ( (array) $rows as $r ) {
+			$pos = strpos( $r->post_title, ':' );
+			$sub = (string) preg_replace( '/: Vores top (\d+)/u', ': Vores bud på de $1 bedste', substr( $r->post_title, $pos ) );
+			$new = substr( $r->post_title, 0, $pos ) . playform_guide_subtitle( $sub );
+			if ( $new !== $r->post_title ) {
+				$wpdb->update( $wpdb->posts, [ 'post_title' => $new ], [ 'ID' => $r->ID ] );
+				clean_post_cache( (int) $r->ID );
+			}
+		}
+	},
+	100
 );
