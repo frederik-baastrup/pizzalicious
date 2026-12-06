@@ -134,7 +134,7 @@ add_shortcode(
 			if ( ! $p ) {
 				// Valget findes ikke (lige nu) hos butikkerne: overblikket skal stadig have alle numre, så vis det
 				// samme alternativ som valgets kort (fitbase_valg) – ellers modellens navn uden pris.
-				$alts = function_exists( 'playform_pick_alternatives' ) ? playform_pick_alternatives( playform_pick_category( null, get_the_ID() ), (float) ( $pick['price'] ?? 0 ), $used, 1 ) : [];
+				$alts = playform_pick_alt_for( $i );
 				if ( $alts ) {
 					$d    = playform_card_data( $alts[0] );
 					$out .= '<a class="tldr__item" href="#valg-' . ( $i + 1 ) . '">'
@@ -159,7 +159,7 @@ add_shortcode(
 				. '<span class="tldr__txt"><small>' . esc_html( $pick['role'] ?? '' ) . ( 0 === $i ? '<span class="tldr__badge">Vores anbefaling</span>' : '' ) . '</small><b>' . esc_html( $d['name'] ) . '</b>'
 				. '<span class="tldr__stock' . ( $offer ? ' is-in' : '' ) . '">' . ( $offer ? 'På lager' : 'Ikke på lager' ) . '</span></span></a>'
 				. playform_tldr_price( $d )
-				. ( $offer ? '<a class="tldr__cta" href="' . esc_url( playform_aff_url( $offer['url'], get_post_field( 'post_name', $p->get_id() ), get_post_field( 'post_name', get_the_ID() ) . '-overblik' ) ) . '" rel="sponsored nofollow noopener" referrerpolicy="strict-origin-when-cross-origin" target="_blank">Gå til butik</a>' : '' )
+				. '<a class="tldr__cta" href="#valg-' . ( $i + 1 ) . '">Se produkt</a>'
 				. '</div>';
 		}
 		$n = count( playform_picks() );
@@ -187,7 +187,7 @@ add_shortcode(
 		}
 		if ( ! $p || ! $offer ) {
 			$used = array_filter( array_map( static fn( $pk ) => ( $x = playform_pick_product( $pk ) ) ? $x->get_id() : 0, $picks ) );
-			$alts = function_exists( 'playform_pick_alternatives' ) ? playform_pick_alternatives( playform_pick_category( $p, get_the_ID() ), $p ? (float) $p->get_price() : (float) ( $pick['price'] ?? 0 ), $used, 1 ) : [];
+			$alts = playform_pick_alt_for( $n - 1 );
 			if ( $alts ) {
 				$a        = playform_card_data( $alts[0] );
 				$ao       = playform_pick_offer( $alts[0]->get_id() );
@@ -628,7 +628,7 @@ function playform_guide_title( array $a ): string {
 	if ( preg_match( '/^bedste\s/iu', $t ) || false === strpos( $t, ':' ) ) {
 		return $t;
 	}
-	return 'Bedste ' . playform_best_kw( playform_guide_keyword( $a ) ) . substr( $t, strpos( $t, ':' ) );
+	return 'Bedste ' . playform_best_kw( playform_guide_keyword( $a ) ) . playform_guide_subtitle( substr( $t, strpos( $t, ':' ) ) );
 }
 
 /**
@@ -887,4 +887,74 @@ add_action(
 		<?php
 	},
 	30
+);
+
+
+/**
+ * Alternativer til udgåede/udsolgte valg, regnet én gang pr. guide (6. dec. 2026): samme alternativ bruges aldrig
+ * til to valg, og overblikket og valgets kort viser det samme.
+ */
+function playform_pick_alt_for( int $i ): array {
+	static $cache = [];
+	$pid = (int) get_the_ID();
+	if ( ! isset( $cache[ $pid ] ) ) {
+		$picks = playform_picks( $pid );
+		$used  = [];
+		$res   = [];
+		foreach ( $picks as $pk ) {
+			if ( $x = playform_pick_product( $pk ) ) {
+				$used[] = $x->get_id();
+			}
+		}
+		foreach ( $picks as $k => $pk ) {
+			$x = playform_pick_product( $pk );
+			if ( ( $x && playform_pick_offer( $x->get_id() ) ) || ! function_exists( 'playform_pick_alternatives' ) ) {
+				continue;
+			}
+			$alts = playform_pick_alternatives( playform_pick_category( $x, $pid ), $x ? (float) $x->get_price() : (float) ( $pk['price'] ?? 0 ), $used, 1 );
+			if ( $alts ) {
+				$res[ $k ] = $alts;
+				$used[]    = $alts[0]->get_id();
+			}
+		}
+		$cache[ $pid ] = $res;
+	}
+	return $cache[ $pid ][ $i ] ?? [];
+}
+
+/**
+ * Undertitlen må ikke gentage "bedste" (6. dec. 2026): ": Vores bud på de 5 bedste knivblokke" → ": Vores top 5",
+ * ": Vores bud på de 5 bedste til hjemmet" → ": Vores top 5 til hjemmet".
+ */
+function playform_guide_subtitle( string $sub ): string {
+	return (string) preg_replace_callback(
+		'/vores bud på de (\d+) bedste(?: (.+))?$/iu',
+		static function ( $m ) {
+			$rest = trim( (string) ( $m[2] ?? '' ) );
+			return 'Vores top ' . $m[1] . ( $rest !== '' && str_contains( $rest, ' ' ) ? ' ' . $rest : '' );
+		},
+		$sub
+	);
+}
+
+// Engangsrettelse af titler på eksisterende guides (adressen ændres ikke).
+add_action(
+	'init',
+	static function () {
+		if ( get_option( 'playform_title_fix_v1' ) ) {
+			return;
+		}
+		update_option( 'playform_title_fix_v1', 1, false );
+		global $wpdb;
+		$rows = $wpdb->get_results( "SELECT ID, post_title FROM {$wpdb->posts} WHERE post_type = 'post' AND post_title LIKE 'Bedste %: Vores bud på de % bedste%'" );
+		foreach ( (array) $rows as $r ) {
+			$pos = strpos( $r->post_title, ':' );
+			$new = substr( $r->post_title, 0, $pos ) . playform_guide_subtitle( substr( $r->post_title, $pos ) );
+			if ( $new !== $r->post_title ) {
+				$wpdb->update( $wpdb->posts, [ 'post_title' => $new ], [ 'ID' => $r->ID ] );
+				clean_post_cache( (int) $r->ID );
+			}
+		}
+	},
+	99
 );

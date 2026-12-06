@@ -1837,3 +1837,9 @@ ul.guide__facts { display: inline-flex; flex-wrap: wrap; align-items: center; ma
 .exitpop__cta:hover { opacity: .88; }
 .exitpop .adnote { margin-top: 6px; justify-content: flex-start; }
 .exitpop__x { z-index: 1; }
+
+/* "Se produkt" i overblikket: gennemsigtig med kant (6. dec. 2026) */
+html { scroll-behavior: smooth; }
+.pick, [id^="valg-"] { scroll-margin-top: 96px; }
+.tldr__cta { background: transparent !important; color: var(--ink) !important; border: 1.5px solid var(--ink); }
+.tldr__cta:hover { background: var(--ink) !important; color: #fff !important; opacity: 1; }
