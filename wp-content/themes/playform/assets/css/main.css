@@ -1849,3 +1849,4 @@ html { scroll-behavior: smooth; }
 .tldr__cta--shop { background: var(--ink) !important; color: #fff !important; border-color: var(--ink); }
 .tldr__cta--shop:hover { opacity: .85; }
 @media (max-width: 640px) { .tldr__item:not(.tldr__item--row) { grid-template-columns: 22px 48px minmax(0, 1fr) auto; } .tldr__item:not(.tldr__item--row) .tldr__cta { grid-column: 1 / -1; } }
+.tldr .tldr__ad { margin: 0; padding: 13px 20px; align-items: center; }
