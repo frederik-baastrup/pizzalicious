@@ -9,11 +9,11 @@ return [
 	'date'     => '2026-11-30 10:00:00',
 	'keyword'  => 'Ooni tilbehør',
 	'title'    => 'Ooni tilbehør: Vores bud på de 5 bedste til din pizzaovn',
-	'excerpt'  => 'Pizzaspade, termometer, brænde, grizzler og pizzaskærer. Her er vores bud på de 5 bedste stykker Ooni tilbehør fra de butikker, vi samarbejder med – og hvad du skal have først.',
+	'excerpt'  => 'Pizzaspade, pizzavender, brænde, grizzler og pizzahjul. Her er vores bud på de 5 bedste stykker Ooni tilbehør fra de butikker, vi samarbejder med – og hvad du skal have først.',
 	'more_cat' => 'tilbehoer',
 	'intro'    => <<<'HTML'
-<p>En Ooni-ovn bliver hurtigt varm, og pizzaen er færdig på få minutter. Det er også derfor, tilbehøret betyder så meget: Du har ikke tid til at lede efter noget, mens pizzaen brænder på. Med den rigtige spade, et termometer og en solid skærer bliver hele forløbet roligere, og resultatet bliver jævnere fra pizza til pizza.</p>
-<p>Her er vores bud på de 5 bedste stykker Ooni tilbehør fra de butikker, vi samarbejder med. Vi har taget udgangspunkt i det, de fleste pizzabagere faktisk får brug for: en spade til at flytte pizzaen, noget til at holde øje med varmen, brænde til ilden, en plade til andet end pizza og et værktøj til at skære ud. Nederst forklarer vi, hvad der passer til hvilken model, og i hvilken rækkefølge du bør købe.</p>
+<p>En Ooni-ovn bliver hurtigt varm, og pizzaen er færdig på få minutter. Det er også derfor, tilbehøret betyder så meget: Du har ikke tid til at lede efter noget, mens pizzaen brænder på. Med den rigtige spade, en vender og en skarp skærer bliver hele forløbet roligere, og resultatet bliver jævnere fra pizza til pizza.</p>
+<p>Her er vores bud på de 5 bedste stykker Ooni tilbehør fra de butikker, vi samarbejder med. Vi har taget udgangspunkt i det, de fleste pizzabagere faktisk får brug for: en spade til at flytte pizzaen, en vender til at dreje den i ovnen, brænde til ilden, en plade til andet end pizza og et værktøj til at skære ud. Nederst forklarer vi, hvad der passer til hvilken model, og i hvilken rækkefølge du bør købe.</p>
 HTML,
 	'picks'    => [
 		[
@@ -32,19 +32,19 @@ HTML,
 			'less'    => [ 'Dem, der vil have en spade til meget store pizzaer' ],
 		],
 		[
-			'ean'     => '5060967391301',
-			'price'   => 289,
-			'name'    => 'Ooni Digitalt Infrarødt Termometer',
-			'role'    => 'Bedst til temperaturen',
+			'ean'     => '5060568342320',
+			'price'   => 449,
+			'name'    => 'Ooni Pizzavender',
+			'role'    => 'Bedst til jævn bagning',
 			'reviews' => [],
-			'verdict' => 'Laserstyret infrarødt termometer, der er kalibreret til at aflæse ekstreme temperaturer – til at tjekke stenen, før pizzaen går ind.',
+			'verdict' => 'Lille spade til at dreje pizzaen inde i ovnen, så den får varme jævnt hele vejen rundt.',
 			'why'     => <<<'HTML'
-<p>I en pizzaovn handler alt om stenens temperatur. Er den for kold, bliver bunden bleg. Er den for varm, bliver den sort, før osten er smeltet. Det digitale infrarøde termometer fra Ooni måler overfladen på afstand, så du kan sigte mod bagestenen og aflæse varmen på et øjeblik.</p>
-<p>Det er laserstyret og kalibreret til ekstreme temperaturer, så det er lavet til netop den slags varme, en pizzaovn leverer. Du slipper for at gætte, og du kan lettere gentage den pizza, der blev rigtig god sidste gang.</p>
-<p>Termometeret er især en hjælp i begyndelsen, hvor du lærer din ovn at kende. Med tiden får mange et godt øje for det, men det er stadig rart at kunne kontrollere, når vejret eller brændet ændrer forholdene.</p>
+<p>Oonis ovne er bygget op om idéen om, at en god pizza kan bages på cirka et minut. I den korte tid skal pizzaen drejes, så siden ind mod ilden ikke bliver brændt, mens den anden side stadig er bleg. Pizzavenderen er lavet til netop det greb, og der er ikke tid til at fumle.</p>
+<p>Med en vender kan du dreje pizzaen inde i ovnen i stedet for at tage den ud på den store spade og sætte den ind igen. Det giver en mere jævn kant og bund, og du mister mindre varme undervejs.</p>
+<p>Den er især nyttig i ovne med ilden i den ene side, hvor forskellen mellem for- og bagkant er stor. Har du først vænnet dig til den, bliver den tit det redskab, du griber efter flest gange i løbet af aftenen.</p>
 HTML,
-			'good'    => [ 'Nye pizzabagere', 'Dem, der vil have ensartede resultater', 'Alle, der tilpasser ilden undervejs' ],
-			'less'    => [ 'Dem, der allerede bager på fornemmelsen' ],
+			'good'    => [ 'Ovne med ilden i den ene side', 'Jævn kant og bund', 'Dem, der bager mange pizzaer i træk' ],
+			'less'    => [ 'Dem, der kun bager en pizza en gang imellem' ],
 		],
 		[
 			'ean'     => '5060568348155',
@@ -77,19 +77,19 @@ HTML,
 			'less'    => [ 'Ejere af Karu 12 og Karu 12G' ],
 		],
 		[
-			'ean'     => '5060568341163',
-			'price'   => 209,
-			'name'    => 'Ooni Pizzaskærer',
-			'role'    => 'Til deep pan-pizzaer',
+			'ean'     => '5060568341156',
+			'price'   => 165,
+			'name'    => 'Ooni Pizzahjul',
+			'role'    => 'Bedst til at skære ud',
 			'reviews' => [],
-			'verdict' => 'Stor pizzaskærer med skarpt blad, der er lavet til at skære deep pan-pizzaer, som et almindeligt hjul har svært ved.',
+			'verdict' => 'Pizzahjul med skarpt blad i rustfrit stål og et slidstærkt håndtag i glasforstærket nylon.',
 			'why'     => <<<'HTML'
-<p>Et almindeligt pizzahjul kæmper ofte med en tyk bund, og så ender toppingen på bordet i stedet for på pizzaen. Oonis store pizzaskærer er lavet, så du kan lægge kræfterne i, og designet gør den særligt velegnet til deep pan-pizzaer.</p>
-<p>Den har et skarpt blad, og den store form giver dig et kraftigt tryk ned gennem både skorpe og fyld. Så får du rene stykker og en pizza, der bliver ved at se indbydende ud.</p>
-<p>Skal du hellere have et klassisk hjul eller en vippekniv, kan du se alle varianter i vores guide til den <a href="/bedste-pizzaskaerer/">bedste pizzaskærer</a>.</p>
+<p>Når pizzaen kommer ud af ovnen, skal den skæres hurtigt, mens osten stadig er blød. Oonis pizzahjul har et skarpt blad af rustfrit stål, der kører igennem skorpen uden at trække toppingen med sig, og et håndtag af glasforstærket nylon, der er lavet til at holde.</p>
+<p>Et hjul passer bedst til de tynde og mellemtykke pizzaer, som de fleste bager i en Ooni. Det fylder ikke meget i skuffen og er nemt at gøre rent efter en aften med mange pizzaer.</p>
+<p>Bager du mest pizzaer med tyk bund, kan du se andre typer i vores guide til den <a href="/bedste-pizzaskaerer/">bedste pizzaskærer</a>.</p>
 HTML,
-			'good'    => [ 'Deep pan og tykke bunde', 'Rene stykker', 'Dem, der skærer store pizzaer' ],
-			'less'    => [ 'Dem, der vil have noget småt i skuffen' ],
+			'good'    => [ 'Tynde og mellemtykke pizzaer', 'Hurtig udskæring', 'Lidt plads i skuffen' ],
+			'less'    => [ 'Deep pan og meget tykke bunde' ],
 		],
 	],
 	'guide'    => <<<'HTML'
@@ -98,7 +98,7 @@ HTML,
 <h3>Start med spaden</h3>
 <p>Uden en god spade bliver selv den bedste dej til en gang kaos. Den skal kunne glide ind under pizzaen, når den er færdig, og lægge den på stenen uden at ryste. En perforeret spade er smart til at tage pizzaen ud, fordi mel og damp slipper væk. Mange vælger to: en til at lægge pizzaen i og en til at tage den ud. Hold øje med størrelsen, så den passer til ovnens åbning.</p>
 <h3>Temperatur og kontrol</h3>
-<p>En pizzaovn er hurtig, og små ændringer i varmen ses straks på bunden. Et infrarødt termometer giver dig et tal i stedet for et gæt. Mål stenen, før du lægger en pizza på, og vent, hvis den ikke er varm nok. Det er den enkleste måde at få en jævn pizza på, uanset om du bager den første eller den tiende.</p>
+<p>En pizzaovn er hurtig, og små ændringer i varmen ses straks på bunden. Et infrarødt termometer giver dig et tal i stedet for et gæt. Mål stenen, før du lægger en pizza på, og vent, hvis den ikke er varm nok. Det er den enkleste måde at få en jævn pizza på, uanset om du bager den første eller den tiende. Drej pizzaen undervejs med en pizzavender, så siden ind mod ilden ikke når at blive sort.</p>
 <h3>Brænde og brændsel</h3>
 <p>Fyrer du med træ, betyder brændet meget. Små, tørre stykker giver hurtig varme, mens større stykker holder ilden i gang. Tjek altid, hvilken model brændet er lavet til, før du køber. Passer det ikke, bliver ilden ujævn, eller stykkerne kommer slet ikke ind i brændtruget. Bruger du gas eller piller, kan du springe det over.</p>
 <h3>Plader og pander til andet end pizza</h3>

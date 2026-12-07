@@ -31,18 +31,18 @@ HTML,
 			'less'    => [ 'Andre ovnmodeller' ],
 		],
 		[
-			'ean'     => '5060967396672',
-			'price'   => 239,
-			'name'    => 'Ooni Overtræk til Karu 2 / Karu 12G / Karu 12',
+			'ean'     => '5060568345468',
+			'price'   => 349,
+			'name'    => 'Ooni Karu 16 Overtræk',
 			'role'    => 'Bedst til Karu',
 			'reviews' => [],
-			'verdict' => 'Specialtilpasset overtræk i 210D polyester, der er vandafvisende og UV-stabilt.',
+			'verdict' => 'Tilpasset overtræk til Ooni Karu 16 i åndbar polyester, der holder vandet ude.',
 			'why'     => <<<'HTML'
-<p>Dette overtræk er skabt til Karu 2, Karu 12G og Karu 12, så det passer efter formen på ovnen. Materialet er slidstærkt 210D polyester, som er vandafvisende og UV-stabilt, så ovnens stand bevares længe.</p>
-<p>Et tilpasset overtræk sidder bedre end en universel løsning og bliver ikke fanget af vinden så let. Det er et godt og billigt tilkøb til en Karu.</p>
+<p>Overtrækket er lavet specifikt til Ooni Karu 16, så det følger ovnens form i stedet for at hænge løst som en presenning. Stoffet er en åndbar polyester, der er vandtæt, så regnen bliver ude, mens fugt indefra lettere kan slippe væk.</p>
+<p>Netop det åndbare er en fordel på en ovn, der står ude hele året, fordi kondens under et tæt overtræk kan give rust og mug. Har du en Karu 16, er det det oplagte valg.</p>
 HTML,
-			'good'    => [ 'Ejere af Karu 2, Karu 12G og Karu 12', 'Dig, der står udendørs hele året' ],
-			'less'    => [ 'Karu 16 og Karu 2 Pro' ],
+			'good'    => [ 'Ejere af Karu 16', 'Dig, der lader ovnen stå ude hele året' ],
+			'less'    => [ 'Mindre Karu-modeller og Karu 2 Pro' ],
 		],
 		[
 			'ean'     => '5060967395330',

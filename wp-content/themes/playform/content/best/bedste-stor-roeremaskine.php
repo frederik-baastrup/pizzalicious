@@ -31,14 +31,14 @@ HTML,
 			'less'    => [ 'Dig, der vil have et kendt mærke' ],
 		],
 		[
-			'ean'     => '5011423191546',
-			'price'   => 3399,
-			'name'    => 'Kenwood KVL4170S Chef XL røremaskine',
+			'ean'     => '5011423191324',
+			'price'   => 2699,
+			'name'    => 'Kenwood KVL4100S Chef XL røremaskine',
 			'role'    => 'Bedst samlet',
 			'reviews' => [],
 			'verdict' => 'Chef XL med stærk 1200 W motor, bygget som en alsidig hjælper til både dej og kager.',
 			'why'     => <<<'HTML'
-<p>Kenwood Chef XL er en af de mest kendte store køkkenmaskiner, og KVL4170S har en stærk motor på 1200 W, som sætter den i stand til at ælte tung dej. Maskinen er lavet som en alsidig hjælper i køkkenet, så den kan både ælte pizzadej og brød, piske æg og røre kagedej.</p>
+<p>Kenwood Chef XL er en af de mest kendte store køkkenmaskiner, og KVL4100S fra Chef XL-serien har en stærk motor på 1200 W, som sætter den i stand til at ælte tung dej. Maskinen er lavet som en alsidig hjælper i køkkenet, så den kan både ælte pizzadej og brød, piske æg og røre kagedej.</p>
 <p>Vi peger på den som bedst samlet, fordi den kombinerer en stor Chef-maskine med et kendt mærke, god motorkraft og en pris, der ligger i midten af feltet. Du får en maskine, der kan det hele, uden at du behøver at gå efter den dyreste model.</p>
 HTML,
 			'good'    => [ 'Dej og kager i store portioner', 'Kraftig motor', 'Et kendt mærke' ],
@@ -106,7 +106,7 @@ HTML,
 HTML,
 	'faq'      => [
 		[ 'Hvor stor skal en røremaskine være for at ælte store mængder dej?', 'En skål på 6–7 liter er et godt udgangspunkt til store portioner. Dejen skal have plads til at bevæge sig, så fyld ikke skålen mere end halvt.' ],
-		[ 'Hvilken stor røremaskine er bedst til pizzadej?', 'Kenwood KVL4170S Chef XL er vores bud for de fleste, fordi den kombinerer en kraftig motor på 1200 W med en alsidig maskine. Til lavt budget er Champion Pro med seks liters skål et godt alternativ.' ],
+		[ 'Hvilken stor røremaskine er bedst til pizzadej?', 'Kenwood KVL4100S Chef XL er vores bud for de fleste, fordi den kombinerer en kraftig motor på 1200 W med en alsidig maskine. Til lavt budget er Champion Pro med seks liters skål et godt alternativ.' ],
 		[ 'Hvad er den billigste store røremaskine?', 'Champion Køkkenmaskine Pro med skål på seks liter og motor på 1200 W er den billigste i vores udvalg, til en pris omkring 1.000 kroner.' ],
 		[ 'Hvor meget dej kan en 7 liters røremaskine ælte?', 'Det afhænger af dejens type og maskinens motor. Fast dej fylder mere end kagedej, og motoren sætter grænsen. Læs maskinens vejledning, og fyld ikke skålen helt op.' ],
 		[ 'Er en KitchenAid 6,6 liter værd at købe?', 'Hvis du vil have en stor maskine i det klassiske KitchenAid-design, er den et godt valg. Den har mærkets kraftigste motor og største skål på 6,6 liter. Til færre penge findes der maskiner med lige så stor skål.' ],

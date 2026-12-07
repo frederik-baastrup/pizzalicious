@@ -29,17 +29,17 @@ HTML,
 			'less'    => [ 'Tykke deep pan-pizzaer' ],
 		],
 		[
-			'ean'     => '5060568341163',
-			'price'   => 255,
-			'name'    => 'Ooni pizzaskærer (vippekniv)',
+			'ean'     => '5707582034229',
+			'price'   => 279,
+			'name'    => 'Witt Pizzaskærer Rocker',
 			'role'    => 'Bedst til tyk pizza',
 			'reviews' => [],
-			'verdict' => 'Stor vippekniv, der skærer igennem tykke deep pan-pizzaer, hvor et pizzahjul har svært ved det.',
+			'verdict' => 'Vippekniv, der giver rene og præcise snit med lille kraftanstrengelse – fra luftig napolitansk kant til tynd, sprød bund.',
 			'why'     => <<<'HTML'
-<p>Med en stor pizzaskærer som denne kan du lægge kræfterne i. Designet gør den særligt velegnet til deep pan-pizzaer, som kan være svære at skære ud med et klassisk pizzahjul.</p>
-<p>Du vipper bladet fra side til side og skærer hele pizzaen over i ét. Det er hurtigt og giver pæne snit, men kræver plads i skuffen.</p>
+<p>Witt Pizzaskærer Rocker er en vippekniv. I stedet for at køre et hjul frem og tilbage lægger du det lange blad over pizzaen og vipper det fra side til side, så hele pizzaen bliver delt i ét snit. Witt har designet den til at give rene og præcise snit uden at du skal presse hårdt.</p>
+<p>Den klarer både napolitansk pizza med en luftig kant og den tynde, sprøde bund. Vippegrebet er især en fordel ved tykke bunde og pizza på plade, hvor et hjul nemt trækker fyldet med. Til gengæld fylder den mere i skuffen end et hjul.</p>
 HTML,
-			'good'    => [ 'Deep pan og pizza på plade', 'Mange pizzaer i træk' ],
+			'good'    => [ 'Tykke bunde og pizza på plade', 'Mange pizzaer i træk' ],
 			'less'    => [ 'Små skuffer' ],
 		],
 		[

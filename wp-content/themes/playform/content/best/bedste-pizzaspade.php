@@ -43,17 +43,17 @@ HTML,
 			'less'    => [ 'At tage pizzaen ud af ovnen' ],
 		],
 		[
-			'ean'     => '5707582034281',
-			'price'   => 399,
-			'name'    => 'Witt pizzaspade 12" Soft Grip',
+			'ean'     => '5707582010001',
+			'price'   => 199,
+			'name'    => 'Witt Pizzaspade 30 cm',
 			'role'    => 'Bedst til mindre ovne',
 			'reviews' => [],
-			'verdict' => 'Perforeret metalspade med blødt greb, lavet til mindre pizzaer og brød.',
+			'verdict' => 'Meget tynd aluminiumsspade fra danske Witt til pizzaer på op til 30 cm, med ekstra langt håndtag.',
 			'why'     => <<<'HTML'
-<p>Witts 12" Soft Grip er beregnet til de mindre pizzaer og til brød. Bladet er perforeret metal, så overskydende mel kan falde igennem i stedet for at ende på stenen, og det bløde greb sidder godt i hånden, mens du arbejder ved ovnen.</p>
-<p>En spade i denne størrelse er nem at manøvrere gennem åbningen på en kompakt ovn. Witt er dansk og laver også pizzaovne.</p>
+<p>Witts pizzaspade på 30 cm er lavet til de pizzaer, der passer i en kompakt ovn. Bladet er en ultratynd plade i aluminium, så den glider let ind under dejen, og den er beregnet til pizzaer på op til 30 cm i diameter.</p>
+<p>Håndtaget er ekstra langt, så du holder hænderne på afstand af varmen, når du skubber pizzaen ind eller henter den ud. Witt er et dansk mærke, der også laver pizzaovne, og spaden findes i en større udgave, hvis du senere skifter til en større ovn.</p>
 HTML,
-			'good'    => [ 'Kompakte 12–13" ovne', 'Dig, der også bager brød' ],
+			'good'    => [ 'Kompakte 12" ovne', 'Dig, der vil have en let spade' ],
 			'less'    => [ 'Familiepizzaer i store ovne' ],
 		],
 		[

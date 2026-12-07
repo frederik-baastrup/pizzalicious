@@ -9,12 +9,12 @@ return [
 	'keyword'  => 'Kenwood køkkenmaskine',
 	'date'     => '2026-11-30 10:00:00',
 	'title'    => 'Kenwood køkkenmaskine: Vores bud på de 5 bedste modeller',
-	'excerpt'  => 'Chef, Chef XL, kMix eller Cooking Chef med opvarmning? Her er vores bud på de 5 bedste Kenwood-køkkenmaskiner fra de butikker, vi samarbejder med.',
+	'excerpt'  => 'Chef, Chef XL, kMix eller en Chef Patissier XL med varme? Her er vores bud på de 5 bedste Kenwood-køkkenmaskiner fra de butikker, vi samarbejder med.',
 	'more_cat' => 'aeltemaskine',
 	'intro'    => <<<'HTML'
-<p>Kenwood har i årtier været et af de store navne inden for køkkenmaskiner. Maskinerne har ry for at være kraftige og praktiske, og mange bagere vælger dem, fordi de får meget motor for pengene. Samtidig er sortimentet bredt: fra den enkle Chef til kMix i designudgave og helt op til Cooking Chef, der også kan varme.</p>
+<p>Kenwood har i årtier været et af de store navne inden for køkkenmaskiner. Maskinerne har ry for at være kraftige og praktiske, og mange bagere vælger dem, fordi de får meget motor for pengene. Samtidig er sortimentet bredt: fra den enkle Chef til kMix i designudgave og helt op til Chef Patissier XL, der også kan varme.</p>
 <p>Det gør det let at vælge forkert. Skal du have en maskine, der kan ælte surdej, eller er du mest til kager og flødeskum? Skal den kunne smelte smør i skålen? Og hvor meget skal du egentlig bruge?</p>
-<p>Vi har samlet 5 Kenwood-modeller hos de butikker, vi samarbejder med, fra budgetvalget til topmodellen med induktionsvarme. Læs med og find den, der passer til dit køkken.</p>
+<p>Vi har samlet 5 Kenwood-modeller hos de butikker, vi samarbejder med, fra budgetvalget til topmodellen med varmefunktion. Læs med og find den, der passer til dit køkken.</p>
 HTML,
 	'picks'    => [
 		[
@@ -74,17 +74,17 @@ HTML,
 			'less'    => [ 'Dig, der går mest efter kræfter pr. krone' ],
 		],
 		[
-			'ean'     => '5011423206080',
-			'price'   => 6990,
-			'name'    => 'Kenwood Cooking Chef XL',
+			'ean'     => '5011423206165',
+			'price'   => 9990,
+			'name'    => 'Kenwood Titanium Chef Patissier XL KWL90.594SI',
 			'role'    => 'Med opvarmning',
 			'reviews' => [],
-			'verdict' => 'Køkkenmaskine med induktionsvarme fra 20 til 180 °C, indbygget vægt og touchskærm.',
+			'verdict' => 'Køkkenmaskine med varmefunktion, integreret vægt og automatiske programmer, så du kan smelte, hæve og veje i skålen.',
 			'why'     => <<<'HTML'
-<p>Cooking Chef XL kombinerer madlavning, omrøring og vejning i én maskine. Den har induktionsvarme fra 20 til 180 °C, en integreret EasyWeigh-vægt og en CookAssist-touchskærm, som giver dig kontrol over processen.</p>
-<p>Opvarmningen gør, at du kan smelte chokolade og smør, koge creme eller lave saucer direkte i skålen. Det er maskinen til dig, der går op i madlavning og vil have et alt-i-et-køkkenapparat, men den er også dyrere end de rene bagemaskiner.</p>
+<p>Titanium Chef Patissier XL er Kenwoods bud på en maskine, der gør mere end at røre og ælte. Den har en varmefunktion, en integreret vægt og en række automatiske programmer, så du kan smelte smør og chokolade, lade dejen hæve og veje ingredienserne direkte i skålen.</p>
+<p>For pizzabageren betyder det, at dejen kan stå lunt i den samme skål, som den blev æltet i. Det er maskinen til dig, der bager meget og vil samle flere trin i ét apparat, men den er også klart den dyreste i guiden.</p>
 HTML,
-			'good'    => [ 'Både bagning og madlavning', 'Veje og varme i samme skål', 'Dig, der vil have det hele i én maskine' ],
+			'good'    => [ 'Dig, der bager meget brød og kage', 'Veje, varme og hæve i samme skål', 'Dig, der vil have det hele i én maskine' ],
 			'less'    => [ 'Dig, der kun skal ælte dej' ],
 		],
 	],
@@ -96,9 +96,9 @@ HTML,
 <h3>kMix og designmodeller</h3>
 <p>kMix er designlinjen. Maskinerne har en mere elegant fremtoning og findes i flere farver. De er et godt valg, hvis maskinen skal stå fremme, og du vil have et udseende, der matcher resten af køkkenet.</p>
 <h3>Titanium og Patissier</h3>
-<p>Titanium Chef Baker og Chef Patissier XL er de mest udstyrede modeller til bagning. De har ofte indbygget vægt og flere skåle eller ekstra funktioner, der gør dem velegnede til dig, der laver meget brød og kager. Chef Patissier XL kan blandt andet bruges til at smelte smør og lave surdej.</p>
-<h3>Cooking Chef – med opvarmning</h3>
-<p>Cooking Chef har en indbygget opvarmning, så du kan lave mad direkte i skålen. Den passer til dig, der vil bruge køkkenmaskinen til både bagning og madlavning, men er også den dyreste.</p>
+<p>Titanium Chef Baker og Chef Patissier XL er de mest udstyrede modeller til bagning. De har ofte indbygget vægt og flere skåle eller ekstra funktioner, der gør dem velegnede til dig, der laver meget brød og kager.</p>
+<h3>Modeller med varme</h3>
+<p>Enkelte Kenwood-maskiner kan også varme skålen op. Titanium Chef Patissier XL har en varmefunktion, så du kan smelte ingredienser og lade dejen hæve direkte i skålen. Den passer til dig, der vil samle flere trin i én maskine, men den er også den dyreste.</p>
 <h3>Motor og skål</h3>
 <p>Kigger du efter en maskine til fast dej, så vælg en model med motor på omkring 1200 watt. Til almindelig hverdagsbagning er en mindre maskine nok. Skålens størrelse bør passe til de portioner, du laver: 5 liter til en familie, 7 liter hvis du bager til mange.</p>
 <p>Vil du se flere mærker, så læs vores guide til de bedste <a href="/bedste-koekkenmaskine/">køkkenmaskiner</a>, eller kig på <a href="/bedste-aeltemaskine/">æltemaskiner</a> til pizzadej. Du kan også se alle <a href="/dej/aeltemaskine/">æltemaskiner</a>.</p>
@@ -106,12 +106,12 @@ HTML,
 	'faq'      => [
 		[ 'Hvilken Kenwood er bedst til pizzadej?', 'Kenwood Chef XL med motor på 1200 W er et stærkt valg til pizzadej og brøddej. Titanium Chef Baker har samme motorstyrke og to store skåle.' ],
 		[ 'Hvad er forskellen på Kenwood Chef og kMix?', 'Chef er den klassiske serie med fokus på kraft, mens kMix er designlinjen med farver og elegant udseende. Begge kan ælte, piske og røre.' ],
-		[ 'Kan en Kenwood varme mad?', 'Ja, Kenwood Cooking Chef XL har induktionsvarme fra 20 til 180 °C, så du kan lave mad og smelte ingredienser direkte i skålen.' ],
+		[ 'Kan en Kenwood varme?', 'Ja, nogle modeller kan. Titanium Chef Patissier XL har en varmefunktion, så du kan smelte ingredienser og lade dejen hæve direkte i skålen.' ],
 		[ 'Hvor stor er skålen i en Kenwood Chef XL?', 'Størrelsen afhænger af modellen. Titanium Chef Baker har to skåle på 7 og 5 liter, og kMix KMX751 har en skål på 5 liter.' ],
 		[ 'Er Kenwood bedre end KitchenAid?', 'De er forskellige. Kenwood giver ofte mere motorkraft og udstyr for pengene, mens KitchenAid er kendt for sit design og tilbehørsudvalg. Det rigtige valg afhænger af, hvad du skal bruge maskinen til.' ],
-		[ 'Har Kenwood køkkenmaskine indbygget vægt?', 'Nogle modeller har. Titanium Chef Baker og Cooking Chef XL har indbygget vægt, så du kan veje direkte i skålen.' ],
-		[ 'Kan Kenwood ælte surdej?', 'Ja, de kraftigere modeller kan ælte surdej. Chef Patissier XL nævnes specifikt som en maskine, der kan lave surdej, men også Chef XL og Titanium Chef Baker har kræfter til tung dej.' ],
-		[ 'Hvor meget koster en Kenwood køkkenmaskine?', 'Priserne ligger fra omkring 2.000 kr for en enkel Chef til 7.000 kr eller mere for Cooking Chef XL. De fleste populære modeller ligger mellem 3.000 og 5.000 kr.' ],
+		[ 'Har Kenwood køkkenmaskine indbygget vægt?', 'Nogle modeller har. Titanium Chef Baker og Titanium Chef Patissier XL har indbygget vægt, så du kan veje direkte i skålen.' ],
+		[ 'Kan Kenwood ælte surdej?', 'Ja, de kraftigere modeller kan ælte surdej. Chef XL og Titanium Chef Baker har kræfter til tung dej, og med Chef Patissier XL kan du også lade surdejen hæve lunt i skålen.' ],
+		[ 'Hvor meget koster en Kenwood køkkenmaskine?', 'Priserne ligger fra omkring 2.000 kr for en enkel Chef til betydeligt mere for de mest udstyrede modeller med varmefunktion. De fleste populære modeller ligger mellem 3.000 og 5.000 kr.' ],
 		[ 'Hvilket tilbehør følger med?', 'Typisk dejkrog, piskeris og K-spade, og på nogle modeller også cremepisker og stænkskærm. Tjek det, der følger med den model, du vælger.' ],
 	],
 ];
