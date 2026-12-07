@@ -19,7 +19,7 @@ HTML,
 	'picks'    => [
 		[
 			'ean'     => '5011423191324',
-			'price'   => 2990,
+			'price'   => 2699,
 			'name'    => 'Kenwood Chef XL KVL4100S',
 			'role'    => 'Bedst samlet',
 			'reviews' => [],
@@ -33,7 +33,7 @@ HTML,
 		],
 		[
 			'ean'     => '5011423191485',
-			'price'   => 1999,
+			'price'   => 2499,
 			'name'    => 'Kenwood Chef KVC3100S',
 			'role'    => 'Bedst til prisen',
 			'reviews' => [],
@@ -47,7 +47,7 @@ HTML,
 		],
 		[
 			'ean'     => '5011423002019',
-			'price'   => 4395,
+			'price'   => 4895,
 			'name'    => 'Kenwood Titanium Chef Baker KVL85.004SI',
 			'role'    => 'Bedst til store portioner',
 			'reviews' => [],
@@ -74,17 +74,17 @@ HTML,
 			'less'    => [ 'Dig, der går mest efter kræfter pr. krone' ],
 		],
 		[
-			'ean'     => '5011423206165',
-			'price'   => 9990,
-			'name'    => 'Kenwood Titanium Chef Patissier XL KWL90.594SI',
+			'ean'     => '5011423206158',
+			'price'   => 4899,
+			'name'    => 'Kenwood Chef Patissier XL KWL90.124SI',
 			'role'    => 'Med opvarmning',
 			'reviews' => [],
-			'verdict' => 'Køkkenmaskine med varmefunktion, integreret vægt og automatiske programmer, så du kan smelte, hæve og veje i skålen.',
+			'verdict' => 'Chef Patissier XL, der kan mere end at ælte – fra at smelte smør til at lave surdej.',
 			'why'     => <<<'HTML'
-<p>Titanium Chef Patissier XL er Kenwoods bud på en maskine, der gør mere end at røre og ælte. Den har en varmefunktion, en integreret vægt og en række automatiske programmer, så du kan smelte smør og chokolade, lade dejen hæve og veje ingredienserne direkte i skålen.</p>
-<p>For pizzabageren betyder det, at dejen kan stå lunt i den samme skål, som den blev æltet i. Det er maskinen til dig, der bager meget og vil samle flere trin i ét apparat, men den er også klart den dyreste i guiden.</p>
+<p>Chef Patissier XL er til dig, der vil have en køkkenmaskine, der rækker ud over at røre og ælte. Maskinen er bygget til at klare alt fra at smelte smør til at lave en surdej, og den har flere smarte funktioner, der gør det nemmere at samle bagningen i ét apparat.</p>
+<p>Den ligger i den dyre ende af guiden, så den giver mest mening, hvis du bager meget og faktisk vil bruge de ekstra funktioner – ellers får du mere motor for pengene med Chef XL. Se butikkens beskrivelse for det præcise udstyr og tilbehør, der følger med.</p>
 HTML,
-			'good'    => [ 'Dig, der bager meget brød og kage', 'Veje, varme og hæve i samme skål', 'Dig, der vil have det hele i én maskine' ],
+			'good'    => [ 'Dig, der bager meget brød og kage', 'Dig, der vil smelte og ælte i samme maskine' ],
 			'less'    => [ 'Dig, der kun skal ælte dej' ],
 		],
 	],
@@ -98,7 +98,7 @@ HTML,
 <h3>Titanium og Patissier</h3>
 <p>Titanium Chef Baker og Chef Patissier XL er de mest udstyrede modeller til bagning. De har ofte indbygget vægt og flere skåle eller ekstra funktioner, der gør dem velegnede til dig, der laver meget brød og kager.</p>
 <h3>Modeller med varme</h3>
-<p>Enkelte Kenwood-maskiner kan også varme skålen op. Titanium Chef Patissier XL har en varmefunktion, så du kan smelte ingredienser og lade dejen hæve direkte i skålen. Den passer til dig, der vil samle flere trin i én maskine, men den er også den dyreste.</p>
+<p>Enkelte Kenwood-maskiner kan også varme skålen op. Chef Patissier XL kan bruge varme, så du for eksempel kan smelte smør i maskinen. Den passer til dig, der vil samle flere trin i én maskine, men den koster også mere end de enklere modeller.</p>
 <h3>Motor og skål</h3>
 <p>Kigger du efter en maskine til fast dej, så vælg en model med motor på omkring 1200 watt. Til almindelig hverdagsbagning er en mindre maskine nok. Skålens størrelse bør passe til de portioner, du laver: 5 liter til en familie, 7 liter hvis du bager til mange.</p>
 <p>Vil du se flere mærker, så læs vores guide til de bedste <a href="/bedste-koekkenmaskine/">køkkenmaskiner</a>, eller kig på <a href="/bedste-aeltemaskine/">æltemaskiner</a> til pizzadej. Du kan også se alle <a href="/dej/aeltemaskine/">æltemaskiner</a>.</p>
@@ -106,11 +106,11 @@ HTML,
 	'faq'      => [
 		[ 'Hvilken Kenwood er bedst til pizzadej?', 'Kenwood Chef XL med motor på 1200 W er et stærkt valg til pizzadej og brøddej. Titanium Chef Baker har samme motorstyrke og to store skåle.' ],
 		[ 'Hvad er forskellen på Kenwood Chef og kMix?', 'Chef er den klassiske serie med fokus på kraft, mens kMix er designlinjen med farver og elegant udseende. Begge kan ælte, piske og røre.' ],
-		[ 'Kan en Kenwood varme?', 'Ja, nogle modeller kan. Titanium Chef Patissier XL har en varmefunktion, så du kan smelte ingredienser og lade dejen hæve direkte i skålen.' ],
+		[ 'Kan en Kenwood varme?', 'Ja, nogle modeller kan. Chef Patissier XL kan bruge varme, så du for eksempel kan smelte smør i maskinen.' ],
 		[ 'Hvor stor er skålen i en Kenwood Chef XL?', 'Størrelsen afhænger af modellen. Titanium Chef Baker har to skåle på 7 og 5 liter, og kMix KMX751 har en skål på 5 liter.' ],
 		[ 'Er Kenwood bedre end KitchenAid?', 'De er forskellige. Kenwood giver ofte mere motorkraft og udstyr for pengene, mens KitchenAid er kendt for sit design og tilbehørsudvalg. Det rigtige valg afhænger af, hvad du skal bruge maskinen til.' ],
-		[ 'Har Kenwood køkkenmaskine indbygget vægt?', 'Nogle modeller har. Titanium Chef Baker og Titanium Chef Patissier XL har indbygget vægt, så du kan veje direkte i skålen.' ],
-		[ 'Kan Kenwood ælte surdej?', 'Ja, de kraftigere modeller kan ælte surdej. Chef XL og Titanium Chef Baker har kræfter til tung dej, og med Chef Patissier XL kan du også lade surdejen hæve lunt i skålen.' ],
+		[ 'Har Kenwood køkkenmaskine indbygget vægt?', 'Nogle modeller har. Titanium Chef Baker har en indbygget vægt, så du kan veje direkte i skålen.' ],
+		[ 'Kan Kenwood ælte surdej?', 'Ja, de kraftigere modeller kan ælte surdej. Chef XL og Titanium Chef Baker har kræfter til tung dej, og Chef Patissier XL er også lavet til surdej.' ],
 		[ 'Hvor meget koster en Kenwood køkkenmaskine?', 'Priserne ligger fra omkring 2.000 kr for en enkel Chef til betydeligt mere for de mest udstyrede modeller med varmefunktion. De fleste populære modeller ligger mellem 3.000 og 5.000 kr.' ],
 		[ 'Hvilket tilbehør følger med?', 'Typisk dejkrog, piskeris og K-spade, og på nogle modeller også cremepisker og stænkskærm. Tjek det, der følger med den model, du vælger.' ],
 	],

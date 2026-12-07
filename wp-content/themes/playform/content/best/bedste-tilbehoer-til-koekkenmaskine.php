@@ -18,7 +18,7 @@ HTML,
 	'picks'    => [
 		[
 			'ean'     => '5413184909475',
-			'price'   => 599,
+			'price'   => 594,
 			'name'    => 'KitchenAid Stænkskærm Til Røremaskine (4,3/4,8 liter)',
 			'role'    => 'Bedst samlet',
 			'reviews' => [],
@@ -74,7 +74,7 @@ HTML,
 		],
 		[
 			'ean'     => '7350061086844',
-			'price'   => 1479,
+			'price'   => 1849,
 			'name'    => 'Ankarsrum Go Green Tilbehørspakke Til Røremaskine',
 			'role'    => 'Bedst til Ankarsrum',
 			'reviews' => [],

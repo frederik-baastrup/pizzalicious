@@ -18,7 +18,7 @@ HTML,
 	'picks'    => [
 		[
 			'ean'     => '5707582369475',
-			'price'   => 1725,
+			'price'   => 1699,
 			'name'    => 'Witt Fermo 14"',
 			'role'    => 'Bedst til prisen',
 			'reviews' => [],

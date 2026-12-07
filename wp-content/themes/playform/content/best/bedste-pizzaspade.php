@@ -43,37 +43,37 @@ HTML,
 			'less'    => [ 'At tage pizzaen ud af ovnen' ],
 		],
 		[
-			'ean'     => '5707582010001',
-			'price'   => 199,
-			'name'    => 'Witt Pizzaspade 30 cm',
-			'role'    => 'Bedst til mindre ovne',
+			'ean'     => '7350101113769',
+			'price'   => 299,
+			'name'    => 'Mareld pizzavender perforeret',
+			'role'    => 'Bedst til at vende pizzaen',
 			'reviews' => [],
-			'verdict' => 'Meget tynd aluminiumsspade fra danske Witt til pizzaer på op til 30 cm, med ekstra langt håndtag.',
+			'verdict' => 'Perforeret pizzavender til at dreje pizzaen inde i ovnen, så den bager jævnt hele vejen rundt.',
 			'why'     => <<<'HTML'
-<p>Witts pizzaspade på 30 cm er lavet til de pizzaer, der passer i en kompakt ovn. Bladet er en ultratynd plade i aluminium, så den glider let ind under dejen, og den er beregnet til pizzaer på op til 30 cm i diameter.</p>
-<p>Håndtaget er ekstra langt, så du holder hænderne på afstand af varmen, når du skubber pizzaen ind eller henter den ud. Witt er et dansk mærke, der også laver pizzaovne, og spaden findes i en større udgave, hvis du senere skifter til en større ovn.</p>
+<p>En pizzavender er ikke til at sætte pizzaen ind med – den er til arbejdet, mens pizzaen bager. Mareld har lavet den til at dreje pizzaen inde i pizzaovnen, så hele pizzaen får sin del af varmen, og kanten ikke brænder på den ene side, mens den anden er bleg.</p>
+<p>Bladet er perforeret, så overskydende mel kan falde fra. Den er især nyttig i en ovn med flamme i den ene side og uden roterende sten, og den er et godt supplement til en almindelig spade, ikke en erstatning.</p>
 HTML,
-			'good'    => [ 'Kompakte 12" ovne', 'Dig, der vil have en let spade' ],
-			'less'    => [ 'Familiepizzaer i store ovne' ],
+			'good'    => [ 'Pizzaovne med flamme i den ene side', 'Jævnt bagt kant' ],
+			'less'    => [ 'Dig, der kun vil have én spade' ],
 		],
 		[
 			'ean'     => '6410416147987',
 			'price'   => 370,
 			'name'    => 'Mustang Premium pizzaspade 33 cm',
-			'role'    => 'Bedst til prisen',
+			'role'    => 'Robust allround-spade',
 			'reviews' => [],
-			'verdict' => 'Let og holdbar pizzaspade i aluminium til en fornuftig pris.',
+			'verdict' => 'Let og holdbar pizzaspade i aluminium på 33 cm – en solid mellemstørrelse.',
 			'why'     => <<<'HTML'
 <p>Mustang Premium pizzaspaden er lavet i aluminium, så den er både let og holdbar. Den er et robust og pålideligt redskab til både hobbykokke og pizzafans.</p>
 HTML,
-			'good'    => [ 'Lavt budget', 'Pizzaovne på 12–13"' ],
+			'good'    => [ 'Pizzaovne på 12–13"', 'Dig, der vil have en robust metalspade' ],
 			'less'    => [ 'De største pizzaer' ],
 		],
 		[
 			'ean'     => '7350100570075',
-			'price'   => 213,
+			'price'   => 201,
 			'name'    => 'Gourmetstål pizzaspade i aluminium',
-			'role'    => 'Let og billig i aluminium',
+			'role'    => 'Bedst til prisen',
 			'reviews' => [],
 			'verdict' => 'Let aluminiumsspade med træskaft, der vejer 0,5 kg og glider ind under pizzaen i både ovn og grill.',
 			'why'     => <<<'HTML'

@@ -74,7 +74,7 @@ HTML,
 		],
 		[
 			'ean'     => '8017709353841',
-			'price'   => 2995,
+			'price'   => 4495,
 			'name'    => 'Smeg SMF04 køkkenmaskine 800 W',
 			'role'    => 'Til designelskeren',
 			'reviews' => [],

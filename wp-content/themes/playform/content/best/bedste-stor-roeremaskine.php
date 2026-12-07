@@ -13,23 +13,9 @@ return [
 	'more_cat' => 'aeltemaskine',
 	'intro'    => <<<'HTML'
 <p>De fleste køkkenmaskiner har en skål på 4–5 liter, og det er rigeligt til en pizzadej til familien. Men så snart du vil lave dej til en pizzafest, til flere brød eller til fryseren, kommer du til kort. Skålen bliver for fuld, dejen kravler op ad krogen, og motoren kæmper. En stor røremaskine med 6–7 liters skål løser netop det problem: der er plads til at ælte fast dej i store mængder uden at dele den op i to omgange.</p>
-<p>Her er vores bud på de 5 bedste store røremaskiner hos de butikker, vi samarbejder med, lige nu. Vi har valgt maskiner fra under 1.500 til over 7.000 kroner, så der er noget til forskellige budgetter. Længere nede forklarer vi, hvad du skal kigge efter, hvis du vil ælte store mængder pizzadej og brøddej, og hvorfor skålens liter ikke er det hele.</p>
+<p>Her er vores bud på de 5 bedste store røremaskiner hos de butikker, vi samarbejder med, lige nu. Vi har valgt maskiner fra omkring 1.000 til over 5.000 kroner, så der er noget til forskellige budgetter. Længere nede forklarer vi, hvad du skal kigge efter, hvis du vil ælte store mængder pizzadej og brøddej, og hvorfor skålens liter ikke er det hele.</p>
 HTML,
 	'picks'    => [
-		[
-			'ean'     => '7391091861599',
-			'price'   => 1099,
-			'name'    => 'Champion Køkkenmaskine Pro 1200 W 6 liter',
-			'role'    => 'Mest for pengene',
-			'reviews' => [],
-			'verdict' => 'Seks liters rustfri skål og 1200 W motor i en stabil metalkonstruktion – til en pris omkring 1.000 kr.',
-			'why'     => <<<'HTML'
-<p>Champion Pro giver dig en skål på seks liter i rustfrit stål og en kraftig motor på 1200 W, og maskinen står på en stærk og stabil metalkonstruktion. Der er tilbehør, som beskytter mod stænk, så du kan starte uden at få mel over hele bordet.</p>
-<p>Det er den billigste måde at få en stor skål på, og derfor et oplagt valg, hvis du vil ælte dej til flere pizzaer, men ikke har lyst til at bruge flere tusinde kroner. Mærket er ikke lige så kendt som Kenwood og KitchenAid, så hvis du lægger vægt på tilgængelighed af tilbehør og service, er de dyrere mærker en tryg løsning.</p>
-HTML,
-			'good'    => [ 'Store portioner pizzadej', 'Lavt budget', 'Stor skål' ],
-			'less'    => [ 'Dig, der vil have et kendt mærke' ],
-		],
 		[
 			'ean'     => '5011423191324',
 			'price'   => 2699,
@@ -43,6 +29,20 @@ HTML,
 HTML,
 			'good'    => [ 'Dej og kager i store portioner', 'Kraftig motor', 'Et kendt mærke' ],
 			'less'    => [ 'Meget små køkkener' ],
+		],
+		[
+			'ean'     => '7391091861599',
+			'price'   => 1099,
+			'name'    => 'Champion Køkkenmaskine Pro 1200 W 6 liter',
+			'role'    => 'Mest for pengene',
+			'reviews' => [],
+			'verdict' => 'Seks liters rustfri skål og 1200 W motor i en stabil metalkonstruktion – til en pris omkring 1.000 kr.',
+			'why'     => <<<'HTML'
+<p>Champion Pro giver dig en skål på seks liter i rustfrit stål og en kraftig motor på 1200 W, og maskinen står på en stærk og stabil metalkonstruktion. Der er tilbehør, som beskytter mod stænk, så du kan starte uden at få mel over hele bordet.</p>
+<p>Det er den billigste måde at få en stor skål på, og derfor et oplagt valg, hvis du vil ælte dej til flere pizzaer, men ikke har lyst til at bruge flere tusinde kroner. Mærket er ikke lige så kendt som Kenwood og KitchenAid, så hvis du lægger vægt på tilgængelighed af tilbehør og service, er de dyrere mærker en tryg løsning.</p>
+HTML,
+			'good'    => [ 'Store portioner pizzadej', 'Lavt budget', 'Stor skål' ],
+			'less'    => [ 'Dig, der vil have et kendt mærke' ],
 		],
 		[
 			'ean'     => '5722000310877',
@@ -75,7 +75,7 @@ HTML,
 		[
 			'ean'     => '5413184908447',
 			'eans'    => [ '5413184908447', '5413184908430', '5413184908409', '5413184908485', '5413184908393', '5413184908461', '5413184908423', '5413184908454' ],
-			'price'   => 7500,
+			'price'   => 5499,
 			'name'    => 'KitchenAid Artisan 5KSM70SHXE røremaskine 6,6 liter',
 			'role'    => 'Til den kræsne',
 			'reviews' => [],

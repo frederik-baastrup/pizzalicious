@@ -44,7 +44,7 @@ HTML,
 		],
 		[
 			'ean'     => '9334084002010',
-			'price'   => 131,
+			'price'   => 149,
 			'name'    => 'Dreamfarm Scizza pizzasaks',
 			'role'    => 'Bedst til nonstick',
 			'reviews' => [],

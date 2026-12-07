@@ -16,7 +16,7 @@ HTML,
 	'picks'    => [
 		[
 			'ean'     => '7350100570167',
-			'price'   => 599,
+			'price'   => 561,
 			'name'    => 'Gourmetstål rundt pizzastål 39 cm',
 			'role'    => 'Bedst samlet',
 			'reviews' => [],

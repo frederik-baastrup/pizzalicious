@@ -33,7 +33,7 @@ HTML,
 		],
 		[
 			'ean'     => '3289313476147',
-			'price'   => 791,
+			'price'   => 879,
 			'name'    => 'Emile Henry Rillet Pizzasten Ø 40 cm Rød',
 			'role'    => 'Premiumvalget',
 			'reviews' => [],

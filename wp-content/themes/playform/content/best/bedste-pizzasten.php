@@ -34,7 +34,7 @@ HTML,
 		],
 		[
 			'ean'     => '7350097263905',
-			'price'   => 329,
+			'price'   => 419,
 			'name'    => 'Kamado Sumo dobbelt pizzasten 38 cm',
 			'role'    => 'Bedst til kamado',
 			'reviews' => [],

@@ -33,7 +33,7 @@ HTML,
 		],
 		[
 			'ean'     => '4007371049368',
-			'price'   => 350,
+			'price'   => 404,
 			'name'    => 'Küchenprofi Rektangulær Pizzasten med Stativ 38 cm',
 			'role'    => 'Bedst med stativ',
 			'reviews' => [],

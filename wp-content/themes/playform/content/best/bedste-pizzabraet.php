@@ -18,7 +18,7 @@ HTML,
 	'picks'    => [
 		[
 			'ean'     => '5708792214449',
-			'price'   => 160,
+			'price'   => 200,
 			'name'    => 'Smanettone Pizzabræt Med Håndtag',
 			'role'    => 'Bedst samlet',
 			'reviews' => [],
@@ -74,7 +74,7 @@ HTML,
 		],
 		[
 			'ean'     => '8050714891465',
-			'price'   => 269,
+			'price'   => 355,
 			'name'    => 'Legnoart Tony\'s Keys Pizza Serveringssæt',
 			'role'    => 'Bedst til at gøre pizzaen til en oplevelse',
 			'reviews' => [],

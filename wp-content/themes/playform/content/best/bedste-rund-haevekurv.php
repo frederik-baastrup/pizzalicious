@@ -74,7 +74,7 @@ HTML,
 		],
 		[
 			'ean'     => '5706631218306',
-			'price'   => 159,
+			'price'   => 157,
 			'name'    => 'Eva Trio hævekurv 2,2 liter sort',
 			'role'    => 'Et anderledes valg',
 			'reviews' => [],

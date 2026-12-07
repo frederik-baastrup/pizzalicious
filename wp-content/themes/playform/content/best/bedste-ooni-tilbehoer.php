@@ -18,7 +18,7 @@ HTML,
 	'picks'    => [
 		[
 			'ean'     => '5060568341132',
-			'price'   => 329,
+			'price'   => 429,
 			'name'    => 'Ooni Perforeret Pizzaspade 30,5 cm',
 			'role'    => 'Bedst samlet',
 			'reviews' => [],
@@ -48,7 +48,7 @@ HTML,
 		],
 		[
 			'ean'     => '5060568348155',
-			'price'   => 399,
+			'price'   => 519,
 			'name'    => 'Ooni Dobbeltsidet Grizzler',
 			'role'    => 'Mest alsidig',
 			'reviews' => [],

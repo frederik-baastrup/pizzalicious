@@ -34,7 +34,7 @@ HTML,
 		],
 		[
 			'ean'     => '5011423191324',
-			'price'   => 2990,
+			'price'   => 2699,
 			'name'    => 'Kenwood Chef XL KVL4100S',
 			'role'    => 'Mest kraft for pengene',
 			'reviews' => [],
