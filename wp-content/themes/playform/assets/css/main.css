@@ -1857,3 +1857,4 @@ html { scroll-behavior: smooth; }
 .tldr__gone { color: var(--muted-2) !important; font-weight: 500; }
 .pick__prices-head .pick__prices-ad { margin: 0 auto 0 10px; }
 .pick__prices-head .pick__prices-ad b { margin: 0; }
+@media (max-width: 640px) { .tldr__badge { font-size: 9.5px !important; letter-spacing: .3px; padding: 2px 6px 1px !important; white-space: nowrap; } .tldr__badge::before { font-size: 10px; } }
