@@ -129,11 +129,11 @@ add_filter( 'wp_headers', static function ( array $h ): array {
  * Automatiske opdateringer (ejerens ønske 4. dec. 2026): WordPress (også større versioner), alle plugins,
  * temaer og oversættelser. Kører via WP-cron (cronjobbet "wp cron event run --due-now" hvert 5. minut).
  */
-add_filter( 'allow_major_auto_core_updates', '__return_true' );
+add_filter( 'allow_major_auto_core_updates', '__return_false' );
 add_filter( 'allow_minor_auto_core_updates', '__return_true' );
-add_filter( 'auto_update_core', '__return_true' );
-add_filter( 'auto_update_plugin', '__return_true' );
-add_filter( 'auto_update_theme', '__return_true' );
+add_filter( 'auto_update_core', '__return_false' );
+add_filter( 'auto_update_plugin', '__return_false', 50 );
+add_filter( 'auto_update_theme', '__return_false', 50 );
 add_filter( 'auto_update_translation', '__return_true' );
 add_filter( 'automatic_updater_disabled', '__return_false', 99 );
 // Vores eget tema og plugin ligger ikke på wordpress.org: tjek dem aldrig for opdateringer, så et fremmed
@@ -158,3 +158,21 @@ add_filter( 'send_core_update_notification_email', '__return_false' );
 add_filter( 'auto_plugin_update_send_email', '__return_false' );
 add_filter( 'auto_theme_update_send_email', '__return_false' );
 add_filter( 'automatic_updates_send_debug_email', '__return_false' );
+
+/*
+ * CPU-kvoten (8. dec. 2026): automatiske opdateringer af plugins/temaer og store WordPress-versioner er slået fra igen
+ * (kun små sikkerhedsopdateringer af WordPress kører selv) – plugins opdateres samlet ved hånd. Matomos arkivering køres
+ * én gang i døgnet (kl. 03:15) i stedet for hver time.
+ */
+add_action(
+	'init',
+	static function () {
+		$next = wp_get_scheduled_event( 'matomo_scheduled_archive' );
+		if ( $next && 'daily' !== $next->schedule ) {
+			wp_clear_scheduled_hook( 'matomo_scheduled_archive' );
+			$t = ( new DateTimeImmutable( 'tomorrow 03:15', wp_timezone() ) )->getTimestamp();
+			wp_schedule_event( $t, 'daily', 'matomo_scheduled_archive' );
+		}
+	},
+	99
+);
