@@ -162,16 +162,16 @@ add_filter( 'automatic_updates_send_debug_email', '__return_false' );
 /*
  * CPU-kvoten (8. dec. 2026): automatiske opdateringer af plugins/temaer og store WordPress-versioner er slået fra igen
  * (kun små sikkerhedsopdateringer af WordPress kører selv) – plugins opdateres samlet ved hånd. Matomos arkivering køres
- * én gang i døgnet (kl. 03:15) i stedet for hver time.
+ * én gang om ugen (kl. 03:15, ejerens valg) i stedet for hver time.
  */
 add_action(
 	'init',
 	static function () {
 		$next = wp_get_scheduled_event( 'matomo_scheduled_archive' );
-		if ( $next && 'daily' !== $next->schedule ) {
+		if ( $next && 'weekly' !== $next->schedule ) {
 			wp_clear_scheduled_hook( 'matomo_scheduled_archive' );
 			$t = ( new DateTimeImmutable( 'tomorrow 03:15', wp_timezone() ) )->getTimestamp();
-			wp_schedule_event( $t, 'daily', 'matomo_scheduled_archive' );
+			wp_schedule_event( $t, 'weekly', 'matomo_scheduled_archive' );
 		}
 	},
 	99
