@@ -213,6 +213,19 @@ function playform_catalog_state(): array {
 		$groups['kat']['bucket']  = static fn( array $m ): array => $m['_cats'] ?? [];
 	}
 
+	// Data til filtrene i browseren (inc/catalog-js.php): hele kategorien, før filtrene anvendes.
+	if ( $cache_key !== '' ) {
+		$visible = [];
+		foreach ( $groups as $g => $def ) {
+			if ( ( ! empty( $def['only'] ) && ! in_array( playform_current_real_top_slug(), $def['only'], true ) )
+				|| ( ! empty( $def['only_sale'] ) && ! $tilbud ) || ( ! empty( $def['no_cat'] ) && $cat ) || empty( $def['options'] ) ) {
+				continue;
+			}
+			$visible[] = $g;
+		}
+		$GLOBALS['playform_cat_raw'] = [ 'key' => $cache_key, 'catkey' => $cat_key, 'meta' => $meta, 'groups' => $groups, 'facets' => $visible ];
+	}
+
 	$passes = static function ( array $m, ?string $skip ) use ( $groups, $active ): bool {
 		foreach ( $active as $g => $vals ) {
 			if ( $g === $skip || empty( $groups[ $g ] ) ) {

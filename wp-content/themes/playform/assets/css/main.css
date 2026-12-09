@@ -1858,3 +1858,7 @@ html { scroll-behavior: smooth; }
 .pick__prices-head .pick__prices-ad { margin: 0 auto 0 10px; }
 .pick__prices-head .pick__prices-ad b { margin: 0; }
 @media (max-width: 640px) { .tldr__badge { font-size: 9.5px !important; letter-spacing: .3px; padding: 2px 6px 1px !important; white-space: nowrap; } .tldr__badge::before { font-size: 10px; } }
+
+/* Filtre i browseren (catalog.js) */
+#katalog [hidden]{display:none!important}
+#katalog.is-loading .results{opacity:.55;transition:opacity .15s}

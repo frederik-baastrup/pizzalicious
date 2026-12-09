@@ -16,6 +16,7 @@ require_once __DIR__ . '/inc/search.php';
 require_once __DIR__ . '/inc/helpers.php';
 require_once __DIR__ . '/inc/go.php';
 require_once __DIR__ . '/inc/catalog.php';
+require_once __DIR__ . '/inc/catalog-js.php';
 require_once __DIR__ . '/inc/security.php';
 require_once __DIR__ . '/inc/setup.php';
 require_once __DIR__ . '/inc/product-texts.php';
