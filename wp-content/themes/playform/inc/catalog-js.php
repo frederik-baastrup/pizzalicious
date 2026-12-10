@@ -159,7 +159,7 @@ add_action(
 
 /** Tekster og ikoner til catalog.js (samme som på serveren, så kortene ser ens ud). */
 function playform_catalog_js_config(): string {
-	$sv = str_starts_with( get_locale(), 'sv' );
+	$sv = str_starts_with( (string) ( playform_site()['locale'] ?? get_locale() ), 'sv' );
 	$t  = $sv ? [
 		'sale' => 'Erbjudande', 'saleAt' => 'Erbjudande hos %s', 'cheapest' => 'Billigast hos %s · %d butiker', 'at' => 'Hos %s',
 		'out' => 'Ej i lager', 'fold' => 'Hopfällbar', 'shopWas' => 'Butikens tidigare pris', 'refWas' => 'Lägsta pris 30 dagar före erbjudandet',
