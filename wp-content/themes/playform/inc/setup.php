@@ -258,7 +258,13 @@ function playform_run_upgrades(): void {
 	playform_seed_best();
 	// Er sorteringsreglerne (Config.php) ændret, sorteres alle tilbud igen i baggrunden.
 	if ( class_exists( '\\Playform\\Feeds\\Importer' ) && method_exists( '\\Playform\\Feeds\\Importer', 'reclassify' ) ) {
-		$hash = (string) md5_file( WP_PLUGIN_DIR . '/playform-feeds/src/Config.php' );
+		// Kun sorteringsreglerne tæller: site() (navn, kontakt, ejer) ændrer ikke sorteringen (11. dec. 2026 – et navneskift
+		// satte en fuld omsortering i gang på alle sites og kostede mange CPU-sekunder).
+		$raw  = (string) file_get_contents( WP_PLUGIN_DIR . '/playform-feeds/src/Config.php' ); // phpcs:ignore
+		$hash = md5( (string) preg_replace( '~public static function site\(\).*?\n\t}\n~s', '', $raw ) );
+		if ( get_option( 'playform_config_hash' ) === md5( $raw ) ) { // gammel nøgle (hele filen) – skift uden omsortering
+			update_option( 'playform_config_hash', $hash, false );
+		}
 		if ( ( get_option( 'playform_config_hash' ) !== $hash || get_option( 'playform_resub_v' ) !== '1' ) && ! wp_next_scheduled( 'playform_reclassify' ) ) {
 			update_option( 'playform_resub_v', '1', false ); // 5. nov. 2026: underkategorier sættes på alle produkter én gang
 			wp_schedule_single_event( time() + 60, 'playform_reclassify' );
@@ -1007,7 +1013,7 @@ add_action(
 	static function () {
 		@set_time_limit( 0 ); // phpcs:ignore
 		$res = \Playform\Feeds\Importer::reclassify();
-		update_option( 'playform_config_hash', (string) md5_file( WP_PLUGIN_DIR . '/playform-feeds/src/Config.php' ), false );
+		update_option( 'playform_config_hash', md5( (string) preg_replace( '~public static function site\(\).*?\n\t}\n~s', '', (string) file_get_contents( WP_PLUGIN_DIR . '/playform-feeds/src/Config.php' ) ) ), false ); // phpcs:ignore
 		update_option( 'playform_reclassify_last', [ 'time' => current_time( 'mysql' ) ] + $res, false );
 	}
 );
