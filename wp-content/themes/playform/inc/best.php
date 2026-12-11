@@ -972,3 +972,53 @@ add_action(
 	},
 	100
 );
+
+/**
+ * Fjernede købsguides (11. dec. 2026, efter Googles spamopdatering i december): de tyndeste af de nye guides fra
+ * 30. nov.–1. dec. 2026 er slettet (filerne i content/best/ og indlæggene). Listen står i content/removed-guides.php
+ * (slug => kategori). Adressen sendes med 301 til kategorien (ellers forsiden).
+ */
+function playform_removed_guides(): array {
+	static $list = null;
+	if ( null === $list ) {
+		$f    = get_template_directory() . '/content/removed-guides.php';
+		$list = is_file( $f ) ? (array) require $f : [];
+	}
+	return $list;
+}
+add_action(
+	'init',
+	static function (): void {
+		$list = playform_removed_guides();
+		$ver  = md5( implode( ',', array_keys( $list ) ) );
+		if ( ! $list || get_option( 'playform_removed_guides_v' ) === $ver ) {
+			return;
+		}
+		$root = (array) get_option( 'playform_root_posts', [] );
+		foreach ( array_keys( $list ) as $slug ) {
+			foreach ( get_posts( [ 'name' => $slug, 'post_type' => 'post', 'post_status' => [ 'publish', 'draft', 'private' ], 'numberposts' => 1 ] ) as $p ) {
+				wp_trash_post( $p->ID );
+			}
+			unset( $root[ $slug ] );
+		}
+		update_option( 'playform_root_posts', $root, true );
+		update_option( 'playform_removed_guides_v', $ver, false );
+	},
+	30
+);
+add_action(
+	'template_redirect',
+	static function (): void {
+		$path = trim( (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH ), '/' );
+		$slug = basename( $path );
+		$list = playform_removed_guides();
+		if ( '' === $slug || ! isset( $list[ $slug ] ) ) {
+			return;
+		}
+		$term = $list[ $slug ] ? get_term_by( 'slug', $list[ $slug ], 'product_cat' ) : null;
+		$url  = $term ? get_term_link( $term ) : home_url( '/' );
+		wp_safe_redirect( is_wp_error( $url ) ? home_url( '/' ) : $url, 301 );
+		exit;
+	},
+	0
+);
