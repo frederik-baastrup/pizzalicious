@@ -8,4 +8,8 @@ return [
 	'bedste-pizzaovn-tilbehoer' => 'tilbehoer',
 	'bedste-pizzatopping' => 'pizzatoppings',
 	'bedste-smeg-koekkenmaskine' => 'aeltemaskine',
+	'bedste-dejskaerer' => 'dejdeler',
+	'bedste-pizzahjul' => 'pizzaskaerere',
+	'bedste-rund-haevekurv' => 'haevekurv',
+	'bedste-pizzaform' => 'pizzapande',
 ];
