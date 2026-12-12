@@ -990,7 +990,7 @@ add_action(
 	'init',
 	static function (): void {
 		$list = playform_removed_guides();
-		$ver  = md5( implode( ',', array_keys( $list ) ) );
+		$ver  = md5( implode( ',', array_keys( $list ) ) . '|2' );
 		if ( ! $list || get_option( 'playform_removed_guides_v' ) === $ver ) {
 			return;
 		}
@@ -1003,6 +1003,12 @@ add_action(
 		}
 		update_option( 'playform_root_posts', $root, true );
 		update_option( 'playform_removed_guides_v', $ver, false );
+		// Sidecachen: de fjernede adresser skal omdirigere med det samme (en cachet side springer PHP over).
+		if ( function_exists( 'sg_cachepress_purge_cache' ) ) {
+			foreach ( array_keys( $list ) as $slug ) {
+				sg_cachepress_purge_cache( home_url( '/' . $slug . '/' ) );
+			}
+		}
 	},
 	30
 );
