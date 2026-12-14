@@ -1874,3 +1874,4 @@ html { scroll-behavior: smooth; }
 .prose details.tipbox[open] summary::after{content:"–"}
 .prose details.tipbox[open] summary{margin-bottom:8px}
 .prose details.tipbox ul{margin-bottom:0}
+.prose figure{margin:24px 0}.prose figure img{display:block;width:100%;border-radius:10px}
