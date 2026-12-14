@@ -4,7 +4,7 @@
 	<div class="wrap">
 		<div class="foot">
 			<div class="foot__about">
-				<img src="<?php echo esc_url( playform_asset( 'logo-white.svg' ) ); ?>" alt="<?php echo esc_attr( playform_site( 'name' ) ); ?>" width="146" height="46">
+				<img src="<?php echo esc_url( playform_asset( 'logo-white.svg' ) . '?v=2' ); ?>" alt="<?php echo esc_attr( playform_site( 'name' ) ); ?>" width="146" height="46">
 				<p>Vi samler <?php echo esc_html( playform_site( 'niche' ) ); ?> fra de butikker, vi samarbejder med på ét sted, så du hurtigt finder det, du mangler.</p>
 				<span><?php echo esc_html( playform_site( 'email' ) ); ?></span>
 			</div>
