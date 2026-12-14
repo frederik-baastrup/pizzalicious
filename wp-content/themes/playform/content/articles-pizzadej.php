@@ -25,7 +25,7 @@ return [
 <li>600 g hvedemel tipo 00 (eller pizzamel)</li>
 <li>390 g koldt vand</li>
 <li>18 g salt</li>
-<li>2 g tørgær eller 5 g frisk gær</li>
+<li>2 g tørgær eller 8 g frisk gær</li>
 </ul>
 <p>Vandmængden svarer til 65 % af melets vægt. Det giver en dej, der er nem at arbejde med, men stadig blød nok til en luftig kant. Er du vant til at bage pizza, kan du gå op til 68–70 % vand for en endnu lettere bund.</p>
 
@@ -37,7 +37,7 @@ return [
 <p>De fleste køkkenvægte viser kun hele gram og er upræcise under 5 g. Det letteste er at opløse en større mængde gær i vand og så tage en del af det med en ske:</p>
 <ul>
 <li><strong>Tørgær:</strong> Opløs 6 g tørgær i 90 ml lunkent vand. Hver spiseskefuld (15 ml) indeholder nu 1 g gær. Brug 2 spiseskefulde, og træk de 30 ml fra vandet i opskriften (så du bruger 360 g vand ud over gærvandet).</li>
-<li><strong>Frisk gær:</strong> Opløs 15 g frisk gær i 90 ml vand. Hver spiseskefuld indeholder nu 2,5 g gær. Brug 2 spiseskefulde, og træk igen de 30 ml fra vandet.</li>
+<li><strong>Frisk gær:</strong> Opløs 24 g frisk gær i 90 ml vand. Hver spiseskefuld indeholder nu 4 g gær. Brug 2 spiseskefulde, og træk igen de 30 ml fra vandet.</li>
 <li><strong>Uden vægt:</strong> En jævn teskefuld tørgær vejer omkring 3 g, så en god halv teskefuld er tæt på 2 g. Dejen tilgiver lidt – den hæver bare en anelse hurtigere eller langsommere.</li>
 </ul>
 </details>

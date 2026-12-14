@@ -25,7 +25,7 @@ return [
 <li>1.000 g hvedemel tipo 00 (helst pizzamel beregnet til lang hævning)</li>
 <li>700 g koldt vand (70 % hydrering)</li>
 <li>25 g salt</li>
-<li>1,5 g tørgær eller 3 g frisk gær</li>
+<li>1,5 g tørgær eller 6 g frisk gær</li>
 </ul>
 <p>Er du ny med våd dej, kan du starte på 65 % (650 g vand) og gå op, når du har fået fornemmelsen. Den lille mængde gær er ikke en fejl: dejen skal hæve langsomt i køleskabet. Se tippet i vores <a href="/italiensk-pizzadej/">italienske pizzadej</a> om, hvordan du måler så lidt gær uden en præcis vægt. Mel og råvarer finder du under <a href="/ingredienser/">ingredienser</a>.</p>
 

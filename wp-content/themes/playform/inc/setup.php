@@ -1309,3 +1309,34 @@ add_action(
 	},
 	42
 );
+
+// Gærmængder rettet til danske tørgærbreve (ca. 12 g = 50 g frisk gær, 1 g tørgær ≈ 4 g frisk), 14. dec. 2026.
+add_action(
+	'init',
+	static function (): void {
+		if ( get_option( 'playform_recipes_yeast_v1' ) ) {
+			return;
+		}
+		global $wpdb;
+		$fix = json_decode( '[["<li>7 g tørgær (ét brev) eller 20 g frisk gær</li>", "<li>5 g tørgær (ca. 1½ tsk – knap halvdelen af et brev på 12 g) eller 20 g frisk gær</li>"], ["Prøv med 5 g tørgær og lidt længere hævning.", "Prøv med 3–4 g tørgær (eller 12–15 g frisk gær) og lidt længere hævning."], ["<li>1,5 g tørgær eller 3 g frisk gær</li>", "<li>1,5 g tørgær eller 6 g frisk gær</li>"], ["<li>2 g tørgær eller 5 g frisk gær</li>", "<li>2 g tørgær eller 8 g frisk gær</li>"], ["Opløs 15 g frisk gær i 90 ml vand. Hver spiseskefuld indeholder nu 2,5 g gær.", "Opløs 24 g frisk gær i 90 ml vand. Hver spiseskefuld indeholder nu 4 g gær."]]', true );
+		foreach ( [ 'italiensk-pizzadej', 'hurtig-pizzadej', 'pizzadej-til-pizzaovn' ] as $slug ) {
+			$p = get_page_by_path( $slug, OBJECT, 'post' );
+			if ( ! $p ) {
+				continue;
+			}
+			$c = $p->post_content;
+			foreach ( $fix as $r ) {
+				$c = str_replace( $r[0], $r[1], $c );
+			}
+			if ( $c !== $p->post_content ) {
+				$wpdb->update( $wpdb->posts, [ 'post_content' => $c ], [ 'ID' => $p->ID ] );
+				clean_post_cache( $p->ID );
+				if ( function_exists( 'sg_cachepress_purge_cache' ) ) {
+					sg_cachepress_purge_cache( get_permalink( $p ) );
+				}
+			}
+		}
+		update_option( 'playform_recipes_yeast_v1', 1, false );
+	},
+	43
+);

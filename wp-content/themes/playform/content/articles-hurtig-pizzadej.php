@@ -24,7 +24,7 @@ return [
 <ul>
 <li>500 g hvedemel (tipo 00, pizzamel eller almindeligt hvedemel)</li>
 <li>325 ml lunkent vand (ca. 37 °C – det skal føles fingervarmt, ikke varmt)</li>
-<li>7 g tørgær (ét brev) eller 20 g frisk gær</li>
+<li>5 g tørgær (ca. 1½ tsk – knap halvdelen af et brev på 12 g) eller 20 g frisk gær</li>
 <li>10 g salt (2 tsk)</li>
 <li>2 spsk olivenolie</li>
 </ul>
@@ -51,7 +51,7 @@ return [
 <h2>Gode råd til hurtig pizzadej</h2>
 <ul>
 <li><strong>Dejen hæver ikke:</strong> Gæren er for gammel, eller vandet var for varmt eller for koldt. Tjek datoen på gæren, og find et lunere sted.</li>
-<li><strong>Dejen smager af gær:</strong> Den har fået for meget gær eller hævet for længe ved høj varme. Prøv med 5 g tørgær og lidt længere hævning.</li>
+<li><strong>Dejen smager af gær:</strong> Den har fået for meget gær eller hævet for længe ved høj varme. Prøv med 3–4 g tørgær (eller 12–15 g frisk gær) og lidt længere hævning.</li>
 <li><strong>Dejen er svær at trække ud:</strong> Den har ikke hvilet nok. Giv kuglerne 10–15 minutter mere.</li>
 <li><strong>Har du tid til overs:</strong> Brug halvdelen af gæren, og lad dejen hæve 3–4 timer ved stuetemperatur. Det giver mere smag.</li>
 </ul>
