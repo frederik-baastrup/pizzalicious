@@ -143,7 +143,11 @@ function playform_campaign_bar_text( string $slug, ?DateTimeImmutable $day = nul
 /** Den sorte bar under menuen. Vises kun, mens en kampagne kører (og ikke på selve kampagnesiden). */
 function playform_campaign_bar(): void {
 	$slug = playform_active_campaign();
-	if ( $slug === '' || playform_current_campaign() === $slug ) {
+	if ( $slug === '' ) {
+		playform_deals_bar();
+		return;
+	}
+	if ( playform_current_campaign() === $slug ) {
 		return;
 	}
 	[ $lead, $rest ] = playform_campaign_bar_text( $slug );
@@ -237,3 +241,57 @@ add_action(
 		wp_register_sitemap_provider( 'kampagner', $provider );
 	}
 );
+
+/**
+ * Tilbudsbaren (ejerens ønske 14. dec. 2026): kører hele året, når ingen kampagne kører – samme bånd som kampagnebaren,
+ * men i en lys udgave af accentfarven med sort tekst. Ingen antal eller procenter i teksten (ejerens valg), og kun når
+ * der faktisk er butikstilbud (mindst 10), så baren aldrig lover mere, end tilbuddene holder.
+ */
+function playform_deals_count(): int {
+	$n = get_transient( 'pf_deals_count' );
+	if ( $n === false ) {
+		global $wpdb;
+		$n = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->postmeta} pm JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = '_pf_shop_sale' AND p.post_status = 'publish'" );
+		set_transient( 'pf_deals_count', $n, 6 * HOUR_IN_SECONDS );
+	}
+	return (int) $n;
+}
+
+/** [ fed tekst, beskeder ] for tilbudsbaren efter årstiden. */
+function playform_deals_bar_text( ?DateTimeImmutable $day = null ): array {
+	$day   = $day ?: playform_campaign_today();
+	$m     = (int) $day->format( 'n' );
+	$d     = (int) $day->format( 'j' );
+	$niche = playform_site( 'niche' );
+	if ( str_starts_with( (string) playform_site( 'locale' ), 'sv' ) ) {
+		$lead = $m === 12 && $d <= 24 ? 'Julens erbjudanden 🎄' : ( $m >= 3 && $m <= 5 ? 'Vårens erbjudanden' : ( $m >= 6 && $m <= 8 ? 'Sommarens erbjudanden' : 'Bra erbjudanden just nu' ) );
+		return [ $lead, [ "Se alla erbjudanden på $niche – samlade på ett ställe", 'Fynda hos butikerna vi samarbetar med', 'Bara färska erbjudanden – aldrig äldre än 14 dagar' ] ];
+	}
+	$lead = $m === 12 && $d <= 24 ? 'Julens tilbud 🎄' : ( $m >= 3 && $m <= 5 ? 'Forårets tilbud' : ( $m >= 6 && $m <= 8 ? 'Sommerens tilbud' : 'Gode tilbud lige nu' ) );
+	$rest = $m === 12 && $d <= 24
+		? [ "Se de mange tilbud på $niche – og find julegaven til en god pris", 'Gode tilbud fra de butikker, vi samarbejder med', 'Kun friske tilbud – aldrig ældre end 14 dage' ]
+		: [ "Se de mange tilbud på $niche – samlet ét sted", 'Gode tilbud fra de butikker, vi samarbejder med', 'Kun friske tilbud – aldrig ældre end 14 dage' ];
+	return [ $lead, $rest ];
+}
+
+function playform_deals_bar(): void {
+	if ( ( function_exists( 'playform_is_tilbud_page' ) && playform_is_tilbud_page() ) || playform_deals_count() < 10 ) {
+		return;
+	}
+	[ $lead, $rest ] = playform_deals_bar_text();
+	$url   = playform_tilbud_url();
+	$sv    = str_starts_with( (string) playform_site( 'locale' ), 'sv' );
+	$group = '';
+	for ( $k = 0; $k < 6; $k++ ) {
+		$group .= '<span class="campaign-bar__item"><b>' . esc_html( $lead ) . '</b><i aria-hidden="true"></i>' . esc_html( $rest[ $k % count( $rest ) ] ) . '<i aria-hidden="true"></i></span>';
+	}
+	printf(
+		'<div class="campaign-bar campaign-bar--deals"><div class="wrap campaign-bar__in"><a class="campaign-bar__track" href="%1$s" tabindex="-1" aria-hidden="true"><span class="campaign-bar__run"><span class="campaign-bar__group">%2$s</span><span class="campaign-bar__group">%2$s</span></span></a><span class="sr-only">%3$s: %4$s.</span><a class="campaign-bar__btn" href="%1$s">%6$s %5$s</a></div></div>',
+		esc_url( $url ),
+		$group, // phpcs:ignore -- escaped ovenfor
+		esc_html( $lead ),
+		esc_html( $rest[0] ),
+		playform_icon( 'chevron', 14, 1.8 ), // phpcs:ignore
+		$sv ? 'Se erbjudandena' : 'Se tilbuddene'
+	);
+}
