@@ -1256,23 +1256,32 @@ add_action(
 	41
 );
 
-// Pizzasaucen skal også under "Viden" – venter, til indlægget er oprettet af playform_seed_articles (14. dec. 2026).
+// Opskrifterne skal også under "Viden" – venter, til indlæggene er oprettet af playform_seed_articles (14. dec. 2026).
 add_action(
 	'init',
 	static function (): void {
-		if ( get_option( 'playform_pizzasauce_viden_v1' ) ) {
+		if ( get_option( 'playform_recipes_viden_v2' ) ) {
 			return;
 		}
-		$p = get_page_by_path( 'pizzasauce', OBJECT, 'post' );
 		$v = get_category_by_slug( 'viden' );
-		if ( ! $p || ! $v ) {
+		if ( ! $v ) {
 			return;
 		}
-		wp_set_post_categories( $p->ID, [ (int) $v->term_id ], true );
-		if ( function_exists( 'sg_cachepress_purge_cache' ) ) {
-			sg_cachepress_purge_cache( get_category_link( $v ) );
+		$done = true;
+		foreach ( [ 'pizzasauce', 'hurtig-pizzadej', 'pizzadej-til-pizzaovn' ] as $slug ) {
+			$p = get_page_by_path( $slug, OBJECT, 'post' );
+			if ( ! $p ) {
+				$done = false;
+				continue;
+			}
+			wp_set_post_categories( $p->ID, [ (int) $v->term_id ], true );
 		}
-		update_option( 'playform_pizzasauce_viden_v1', 1, false );
+		if ( $done ) {
+			if ( function_exists( 'sg_cachepress_purge_cache' ) ) {
+				sg_cachepress_purge_cache( get_category_link( $v ) );
+			}
+			update_option( 'playform_recipes_viden_v2', 1, false );
+		}
 	},
 	42
 );

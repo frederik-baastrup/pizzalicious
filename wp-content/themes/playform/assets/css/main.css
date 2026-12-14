@@ -1876,8 +1876,8 @@ html { scroll-behavior: smooth; }
 .prose details.tipbox ul{margin-bottom:0}
 .prose figure{margin:24px 0}.prose figure img{display:block;width:100%;border-radius:10px}
 /* AI-genererede billeder (opskrifter, 14. dec. 2026): meget lille mærkning i hjørnet (AI-forordningens art. 50). */
-.prose figure:has(img[src*="/articles/pizzadej/"]),.prose figure:has(img[src*="/articles/pizzasauce/"]),.guide__hero.is-ai{position:relative}
-.prose figure:has(img[src*="/articles/pizzadej/"])::after,.prose figure:has(img[src*="/articles/pizzasauce/"])::after,.guide__hero.is-ai::after{content:"AI-genereret";position:absolute;right:8px;bottom:8px;font-size:10px;line-height:1;padding:3px 6px;border-radius:6px;background:rgba(0,0,0,.45);color:#fff;letter-spacing:.02em;pointer-events:none}
+.prose figure:has(img[src*="/articles/"]),.guide__hero.is-ai{position:relative}
+.prose figure:has(img[src*="/articles/pizzadej/"])::after,.prose figure:has(img[src*="/articles/pizzasauce/"])::after,.prose figure:has(img[src*="/articles/hurtig-pizzadej/"])::after,.prose figure:has(img[src*="/articles/pizzaovn-dej/"])::after,.guide__hero.is-ai::after{content:"AI-genereret";position:absolute;right:8px;bottom:8px;font-size:10px;line-height:1;padding:3px 6px;border-radius:6px;background:rgba(0,0,0,.45);color:#fff;letter-spacing:.02em;pointer-events:none}
 
 /* "Flere guides" under artikler: kun én streg (listens egen), ikke også stregen ved overskriften (14. dec. 2026). */
 .guide-more .section__line { background: none; }
