@@ -1256,6 +1256,27 @@ add_action(
 	41
 );
 
+// Pizzasaucen skal også under "Viden" – venter, til indlægget er oprettet af playform_seed_articles (14. dec. 2026).
+add_action(
+	'init',
+	static function (): void {
+		if ( get_option( 'playform_pizzasauce_viden_v1' ) ) {
+			return;
+		}
+		$p = get_page_by_path( 'pizzasauce', OBJECT, 'post' );
+		$v = get_category_by_slug( 'viden' );
+		if ( ! $p || ! $v ) {
+			return;
+		}
+		wp_set_post_categories( $p->ID, [ (int) $v->term_id ], true );
+		if ( function_exists( 'sg_cachepress_purge_cache' ) ) {
+			sg_cachepress_purge_cache( get_category_link( $v ) );
+		}
+		update_option( 'playform_pizzasauce_viden_v1', 1, false );
+	},
+	42
+);
+
 // Titler med HTML fra de gamle sites (fx <strong class="brandfarve">…</strong>) vises som kode i lister – fjern taggene
 // én gang. Selve teksten ændres ikke (14. dec. 2026).
 add_action(
