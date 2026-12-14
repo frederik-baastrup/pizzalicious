@@ -1862,3 +1862,6 @@ html { scroll-behavior: smooth; }
 /* Filtre i browseren (catalog.js) */
 #katalog [hidden]{display:none!important}
 #katalog.is-loading .results{opacity:.55;transition:opacity .15s}
+
+/* Billeder i artikler: bevar formatet (width/height-attributter strakte billedet) */
+.prose img{height:auto;max-width:100%}
