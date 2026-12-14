@@ -11,13 +11,13 @@ $img = static fn( string $f, string $alt ): string => '<figure class="wp-block-i
 return [
 	[
 		'slug'    => 'pizzadej-til-pizzaovn',
-		'title'   => 'Pizzadej til pizzaovn: Opskrift på luftig napolitansk dej med høj hydrering',
+		'title'   => 'Pizzadej til pizzaovn: Opskrift på luftig dej i napolitansk stil',
 		'cat'     => 'Opskrifter',
 		'status'  => 'publish',
 		'img'     => 'articles/pizzaovn-dej/pizzaovn-dej-3-pizza.jpg',
 		'excerpt' => 'Sådan laver du pizzadej til en pizzaovn: mere vand, stræk og fold i stedet for æltning og en lang kold hævning giver den store, luftige kant med sorte pletter. Med råd til bagningen.',
 		'html'    => '<p>En pizzaovn når 400–500 °C og bager en pizza på halvandet minut. Det kræver en lidt anden dej end den, du bager i en almindelig ovn. Dejen skal indeholde mere vand, så der dannes masser af damp i den korte tid i ovnen – det er dampen, der puster kanten op til den store, luftige "cornicione" med sorte leopardpletter.</p>
-<p>Opskriften giver 6 pizzaer på ca. 30–33 cm. Den bygger på samme princip som vores <a href="/italiensk-pizzadej/">italienske pizzadej</a>, men med højere hydrering og stræk og fold i stedet for lang æltning, så den våde dej bliver til at arbejde med.</p>
+<p>Opskriften giver 6 pizzaer på ca. 30–33 cm. Den er napolitansk i stilen, men ikke efter den klassiske regelbog: Den traditionelle napolitanske dej har mindre vand (omkring 55–62 %). Den højere hydrering er en moderne variant, som mange bruger i hjemmets pizzaovne, fordi den giver en ekstra luftig kant. Den bygger på samme princip som vores <a href="/italiensk-pizzadej/">italienske pizzadej</a>, men med højere hydrering og stræk og fold i stedet for lang æltning, så den våde dej bliver til at arbejde med.</p>
 ' . $img( 'pizzaovn-dej-3-pizza.jpg', 'Napolitansk pizza margherita med luftig kant og sorte pletter på en pizzaspade foran en pizzaovn' ) . '
 
 <h2>Ingredienser til 6 pizzaer</h2>
@@ -38,14 +38,14 @@ return [
 <h3>3. Hæv, del og form kugler</h3>
 <p>Lad dejen hæve 1–2 timer ved stuetemperatur efter sidste fold. Vend den ud på et let meldrysset bord, og del den i 6 stykker på ca. 280 g. Form stramme kugler, og læg dem i en <a href="/dej/">dejkasse</a> eller en lukket boks med god afstand.</p>
 <h3>4. Kold hævning i 24–72 timer</h3>
-<p>Stil kuglerne i køleskabet i mindst et døgn og gerne to til tre. Den kolde hævning giver smag og gør dejen lettere at trække ud. Tag dem ud 3–4 timer før bagning, så de når stuetemperatur. Kuglerne skal være bløde, afslappede og have små bobler i overfladen.</p>
+<p>Stil kuglerne i køleskabet i mindst et døgn og gerne to til tre. Den kolde hævning giver smag og gør dejen lettere at trække ud. Tag dem ud 3–5 timer før bagning, så de når stuetemperatur. Kuglerne skal være bløde, afslappede og have små bobler i overfladen.</p>
 <h3>5. Varm pizzaovnen op – og mål stenen</h3>
 <p>Det er stenens temperatur, der afgør, om bunden bliver bagt, før toppen brænder. Giv ovnen 20–30 minutter, og mål stenen midt i ovnen med et infrarødt termometer: 400–450 °C er passende for en napolitansk pizza. Er stenen kold og luften varm, brænder toppen, mens bunden er bleg.</p>
 <h3>6. Form og skyd pizzaen ind</h3>
 <p>Læg en dejkugle i mel eller semolina, og pres den ud med fingerspidserne fra midten og ud. Lad 2 cm kant være urørt. Træk dejen let ud over knoerne, læg den på en meldrysset <a href="/pizzaspader/">pizzaspade</a>, og kom sauce og fyld på – hurtigt, så dejen ikke klistrer fast. Ryst spaden let for at tjekke, at pizzaen glider, og skyd den ind med én bestemt bevægelse.</p>
 ' . $img( 'pizzaovn-dej-2-skyd-ind.jpg', 'En pizza margherita skydes ind i en udendørs gaspizzaovn med en pizzaspade i aluminium' ) . '
 <h3>7. Drej pizzaen undervejs</h3>
-<p>Efter 20–30 sekunder er den bagerste kant, tættest på flammen, bagt. Drej pizzaen en halv eller en kvart omgang med en drejespade, og fortsæt, til kanten er jævnt bagt. Hele bagningen tager 60–90 sekunder ved 430–480 °C. Skru eventuelt ned for flammen lige før pizzaen skydes ind, så toppen ikke brænder, før bunden er færdig.</p>
+<p>Efter 20–30 sekunder er den bagerste kant, tættest på flammen, bagt. Drej pizzaen en halv eller en kvart omgang med en drejespade, og fortsæt, til kanten er jævnt bagt. Hele bagningen tager 60–90 sekunder, når stenen er 400–450 °C. Skru eventuelt ned for flammen lige før pizzaen skydes ind, så toppen ikke brænder, før bunden er færdig.</p>
 
 <h2>Typiske fejl med pizza i pizzaovn</h2>
 <ul>

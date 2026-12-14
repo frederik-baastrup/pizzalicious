@@ -1340,3 +1340,28 @@ add_action(
 	},
 	43
 );
+
+// Pizzadej til pizzaovn: faktatjek 14. dec. 2026 (AVPN-hydrering, Oonis stentemperatur og hviletid).
+add_action(
+	'init',
+	static function (): void {
+		if ( get_option( 'playform_pizzaovn_fact_v1' ) ) {
+			return;
+		}
+		global $wpdb;
+		$p = get_page_by_path( 'pizzadej-til-pizzaovn', OBJECT, 'post' );
+		if ( $p ) {
+			$c = $p->post_content;
+			foreach ( json_decode( '[["Hele bagningen tager 60–90 sekunder ved 430–480 °C.", "Hele bagningen tager 60–90 sekunder, når stenen er 400–450 °C."], ["Tag dem ud 3–4 timer før bagning, så de når stuetemperatur.", "Tag dem ud 3–5 timer før bagning, så de når stuetemperatur."], ["Opskriften giver 6 pizzaer på ca. 30–33 cm.", "Opskriften giver 6 pizzaer på ca. 30–33 cm. Den er napolitansk i stilen, men ikke efter den klassiske regelbog: Den traditionelle napolitanske dej har mindre vand (omkring 55–62 %). Den højere hydrering er en moderne variant, som mange bruger i hjemmets pizzaovne, fordi den giver en ekstra luftig kant."]]', true ) as $r ) {
+				$c = str_replace( $r[0], $r[1], $c );
+			}
+			$wpdb->update( $wpdb->posts, [ 'post_content' => $c, 'post_title' => 'Pizzadej til pizzaovn: Opskrift på luftig dej i napolitansk stil' ], [ 'ID' => $p->ID ] );
+			clean_post_cache( $p->ID );
+			if ( function_exists( 'sg_cachepress_purge_cache' ) ) {
+				sg_cachepress_purge_cache( get_permalink( $p ) );
+			}
+		}
+		update_option( 'playform_pizzaovn_fact_v1', 1, false );
+	},
+	44
+);
