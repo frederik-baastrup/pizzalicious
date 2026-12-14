@@ -1235,3 +1235,23 @@ add_action(
 	},
 	40
 );
+
+// Pizzadej-opskriften skal også ligge under "Viden" (menuens link) – ikke kun under emnet Opskrifter (14. dec. 2026).
+add_action(
+	'init',
+	static function (): void {
+		if ( get_option( 'playform_pizzadej_viden_v1' ) ) {
+			return;
+		}
+		$p = get_page_by_path( 'italiensk-pizzadej', OBJECT, 'post' );
+		$v = get_category_by_slug( 'viden' );
+		if ( $p && $v ) {
+			wp_set_post_categories( $p->ID, [ (int) $v->term_id ], true );
+			if ( function_exists( 'sg_cachepress_purge_cache' ) ) {
+				sg_cachepress_purge_cache( get_category_link( $v ) );
+			}
+		}
+		update_option( 'playform_pizzadej_viden_v1', 1, false );
+	},
+	41
+);
