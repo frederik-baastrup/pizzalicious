@@ -58,7 +58,7 @@ while ( have_posts() ) :
 		</header>
 		<?php $hero = playform_post_image( get_the_ID(), 1200 ); ?>
 		<?php if ( $hero ) : ?>
-			<div class="wrap"><div class="guide__hero"><img src="<?php echo esc_url( $hero ); ?>" alt="" fetchpriority="high"></div></div>
+			<div class="wrap"><div class="guide__hero<?php echo in_array( get_post_field( 'post_name' ), [ 'italiensk-pizzadej', 'pizzasauce' ], true ) ? ' is-ai' : ''; ?>"><img src="<?php echo esc_url( $hero ); ?>" alt="" fetchpriority="high"></div></div>
 		<?php endif; ?>
 		<div class="wrap guide__layout">
 			<aside class="guide__toc">
