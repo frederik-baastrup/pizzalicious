@@ -1387,3 +1387,25 @@ add_action(
 	},
 	45
 );
+
+// Pizzadej til pizzaovn: billeder til alle trin + fif-boks (ejeren 14. dec. 2026). Indholdet hentes fra artikelfilen.
+add_action(
+	'init',
+	static function (): void {
+		if ( get_option( 'playform_pizzaovn_steps_v1' ) ) {
+			return;
+		}
+		global $wpdb;
+		$p = get_page_by_path( 'pizzadej-til-pizzaovn', OBJECT, 'post' );
+		$a = include get_template_directory() . '/content/articles-pizzadej-pizzaovn.php';
+		if ( $p && ! empty( $a[0]['html'] ) ) {
+			$wpdb->update( $wpdb->posts, [ 'post_content' => $a[0]['html'] ], [ 'ID' => $p->ID ] );
+			clean_post_cache( $p->ID );
+			if ( function_exists( 'sg_cachepress_purge_cache' ) ) {
+				sg_cachepress_purge_cache( get_permalink( $p ) );
+			}
+		}
+		update_option( 'playform_pizzaovn_steps_v1', 1, false );
+	},
+	46
+);
