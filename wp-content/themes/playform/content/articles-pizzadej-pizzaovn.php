@@ -53,7 +53,7 @@ return [
 <li><strong>Bunden er bleg, toppen brændt:</strong> Stenen er ikke varm nok. Giv ovnen længere tid, og mål stenen, ikke luften.</li>
 <li><strong>Bunden er brændt:</strong> Stenen er for varm. Vent et par minutter, eller skru ned mellem pizzaerne.</li>
 <li><strong>Kanten bliver ikke luftig:</strong> Dejen er presset helt ud til kanten, er for kold eller har ikke hævet nok.</li>
-<li><strong>Dejen river:</strong> Den er for kold eller for stram. Lad kuglerne ligge lidt længere ved stuetemperatur.</li>
+<li><strong>Dejen får huller, når du trækker den ud:</strong> Den er for kold, eller glutenet er for stramt. Lad kuglerne ligge lidt længere ved stuetemperatur, så bliver dejen mere smidig.</li>
 </ul>
 
 <h2>Udstyr til pizza i pizzaovn</h2>

@@ -1365,3 +1365,25 @@ add_action(
 	},
 	44
 );
+
+// Pizzadej til pizzaovn: tydeligere formulering (ejeren 14. dec. 2026).
+add_action(
+	'init',
+	static function (): void {
+		if ( get_option( 'playform_pizzaovn_river_v1' ) ) {
+			return;
+		}
+		global $wpdb;
+		$p = get_page_by_path( 'pizzadej-til-pizzaovn', OBJECT, 'post' );
+		if ( $p ) {
+			$r = json_decode( '["<li><strong>Dejen river:</strong> Den er for kold eller for stram. Lad kuglerne ligge lidt længere ved stuetemperatur.</li>", "<li><strong>Dejen får huller, når du trækker den ud:</strong> Den er for kold, eller glutenet er for stramt. Lad kuglerne ligge lidt længere ved stuetemperatur, så bliver dejen mere smidig.</li>"]', true );
+			$wpdb->update( $wpdb->posts, [ 'post_content' => str_replace( $r[0], $r[1], $p->post_content ) ], [ 'ID' => $p->ID ] );
+			clean_post_cache( $p->ID );
+			if ( function_exists( 'sg_cachepress_purge_cache' ) ) {
+				sg_cachepress_purge_cache( get_permalink( $p ) );
+			}
+		}
+		update_option( 'playform_pizzaovn_river_v1', 1, false );
+	},
+	45
+);
