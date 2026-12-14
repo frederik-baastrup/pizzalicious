@@ -31,18 +31,18 @@ HTML,
 			'less'    => [ 'Familiepizzaer, der skal være ekstra store' ],
 		],
 		[
-			'ean'     => '5707582031433',
-			'eans'    => [ '5707582031433', '5707582031426' ],
-			'price'   => 2299,
-			'name'    => 'Witt Piccolo Rotante 13"',
+			'ean'     => '5707582040992',
+			'eans'    => [ '5707582040992', '5707582040978' ],
+			'price'   => 3090,
+			'name'    => 'Witt Piccolo Rotante 13" inkl. toolbox',
 			'role'    => 'Bedst til nem bagning',
 			'reviews' => [],
-			'verdict' => 'Gasovn i skandinavisk design med roterende sten og en makstemperatur på 500 °C.',
+			'verdict' => 'Kompakt gasovn med roterende sten, der leveres sammen med et værktøjssæt.',
 			'why'     => <<<'HTML'
 <p>Den roterende sten er løsningen på pizzabagningens mest irriterende øjeblik: at vende pizzaen, så den ikke brænder på den side, der vender mod flammen. Piccolo Rotante drejer stenen for dig, så du kan koncentrere dig om at servere.</p>
-<p>Med en makstemperatur på 500 °C er der masser af kræfter til klassisk napolitansk pizza og andre retter. Designet er skandinavisk og roligt, så ovnen ser fornuftig ud, selv når den står fremme på terrassen hele sæsonen.</p>
+<p>Denne udgave følger med en toolbox, så du har værktøjet ved hånden fra første pizza. Ovnen er kompakt og lavet til napolitansk pizza, og designet er roligt nok til, at den kan stå fremme på terrassen hele sæsonen.</p>
 HTML,
-			'good'    => [ 'Dig, der ikke vil stå og vende pizzaer', 'Nybegyndere', 'Terrassen og haven' ],
+			'good'    => [ 'Dig, der ikke vil stå og vende pizzaer', 'Nybegyndere', 'Værktøj med i købet' ],
 			'less'    => [ 'Meget store pizzaer' ],
 		],
 		[

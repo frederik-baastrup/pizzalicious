@@ -77,19 +77,19 @@ HTML,
 			'less'    => [ 'Små ovne og lille plads' ],
 		],
 		[
-			'ean'     => '5413821055862',
-			'price'   => 279,
-			'name'    => 'BergHoff RON Keramisk Pizzasten Ø 36 cm',
+			'ean'     => '7350101114773',
+			'price'   => 149,
+			'name'    => 'Essentials Rund Pizzasten Ø 36 cm',
 			'role'    => 'Til ovn og grill',
 			'reviews' => [],
-			'verdict' => 'Rund keramisk pizzasten på Ø 36 cm og 1,2 cm tykkelse til både grill og ovn.',
+			'verdict' => 'Rund kordieritsten på Ø 36 cm, der kan bruges i ovnen og på grillen og tåler op til 800 grader.',
 			'why'     => <<<'HTML'
-<p>BergHoffs RON-sten er lavet til både grill og ovn. Den er keramisk og måler Ø 36 cm i diameter og 1,2 cm i tykkelse, så den er relativt tynd. Den runde bageflade fordeler varmen ensartet over hele fladen.</p>
-<p>Den tynde sten bliver hurtigt varm, hvilket er rart, hvis du ikke gider vente længe. Til en skorpe med god afbagning er det en alsidig mellemstørrelse, der passer til de fleste hjem.</p>
-<p>Stenen skal behandles forsigtigt, som alle sten: Varm den op langsomt, og undgå vand på en varm sten.</p>
+<p>Vil du kunne skifte mellem køkkenovnen om vinteren og grillen om sommeren, er Essentials-stenen et enkelt bud. Den er rund, måler 36 cm i diameter og er lavet af kordierit, som kan klare temperaturer helt op til 800 grader. Målet er en sprød bund, uanset hvor du bager.</p>
+<p>36 cm er en mellemstørrelse, der som regel finder plads på risten i en almindelig ovn og i mange kuglegrills. Prisen er lav, så den er også et fornuftigt valg som ekstra sten, hvis du vil have én fast i ovnen og én til grillen.</p>
+<p>Som med alle sten gælder det om at varme den op sammen med ovnen eller grillen og lade den køle helt af, før den bliver gjort ren.</p>
 HTML,
-			'good'    => [ 'Ovn og grill', 'Hurtig opvarmning', 'Almindelige ovne' ],
-			'less'    => [ 'Mange pizzaer i træk' ],
+			'good'    => [ 'Både ovn og grill', 'Almindelige ovne', 'Ekstra sten til grillen' ],
+			'less'    => [ 'Meget store pizzaer' ],
 		],
 	],
 	'guide'    => <<<'HTML'

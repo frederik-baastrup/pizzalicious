@@ -17,6 +17,21 @@ return [
 HTML,
 	'picks'    => [
 		[
+			'ean'     => '5707582040992',
+			'eans'    => [ '5707582040992', '5707582040978' ],
+			'price'   => 3090,
+			'name'    => 'Witt Piccolo Rotante 13" inkl. toolbox',
+			'role'    => 'Bedst samlet',
+			'reviews' => [],
+			'verdict' => 'Den kompakte gasovn med roterende sten – her som pakke med værktøjssæt, så du kan gå i gang med det samme.',
+			'why'     => <<<'HTML'
+<p>Piccolo Rotante samler det, der gør Witt-serien interessant: en kompakt gasovn, hvor stenen drejer rundt, mens pizzaen bager. Du skal ikke vende pizzaen med spaden undervejs, så bunden bliver bagt ens hele vejen rundt. Ovnen er udviklet til napolitansk pizza.</p>
+<p>I denne udgave følger en toolbox med, så værktøjet er på plads fra start. 13" er nok til en klassisk pizza ad gangen, og ovnen fylder ikke mere, end at den kan stå på en altan eller en mindre terrasse. Derfor er den vores bud på den Witt, der passer til flest.</p>
+HTML,
+			'good'    => [ 'Nybegyndere', 'Dig, der ikke vil vende pizzaen', 'Værktøj med fra start' ],
+			'less'    => [ 'Meget store pizzaer' ],
+		],
+		[
 			'ean'     => '5707582369475',
 			'price'   => 1699,
 			'name'    => 'Witt Fermo 14"',
@@ -31,25 +46,11 @@ HTML,
 			'less'    => [ 'Dig, der vil have, at ovnen drejer pizzaen' ],
 		],
 		[
-			'ean'     => '5707582031433',
-			'price'   => 2299,
-			'name'    => 'Witt Piccolo Rotante 13"',
-			'role'    => 'Bedst samlet',
-			'reviews' => [],
-			'verdict' => 'Gasovn med roterende sten, der kan nå 500 °C og bage sprøde bunde på få minutter.',
-			'why'     => <<<'HTML'
-<p>Piccolo Rotante er serien, hvor den roterende sten gør forskellen. Du slipper for at vende pizzaen midt i bagningen, og varmen fordeler sig jævnt, så bunden bliver sprød hele vejen rundt. Ovnen kan nå 500 °C, og det er nok til napolitansk pizza, men også til fladbrød og andre retter.</p>
-<p>Den er lille nok til altanen og stor nok til almindelig familiebrug. Alt i alt den mest afbalancerede Witt for de fleste, der vil have en gasovn med nem bagning.</p>
-HTML,
-			'good'    => [ 'Nybegyndere', 'Dig, der ikke vil vende pizzaen', 'Altan og terrasse' ],
-			'less'    => [ 'Meget store pizzaer' ],
-		],
-		[
 			'ean'     => '5707582362766',
 			'eans'    => [ '5707582362766', '5707582362742' ],
 			'price'   => 4949,
 			'name'    => 'Witt Piccolo Rotante 16" inkl. toolbox',
-			'role'    => 'Bedst som komplet pakke',
+			'role'    => 'Bedst til familien',
 			'reviews' => [],
 			'verdict' => 'Gasdrevet 16"-ovn med roterende sten, leveret sammen med et værktøjssæt.',
 			'why'     => <<<'HTML'
@@ -104,9 +105,9 @@ HTML,
 <p>Mange Witt-modeller fås i flere farver, fx grøn og sort. Farven påvirker ikke bagningen, så vælg den, der passer til din terrasse.</p>
 HTML,
 	'faq'      => [
-		[ 'Hvad er den bedste Witt pizzaovn?', 'Piccolo Rotante 13" er den mest afbalancerede Witt for de fleste, fordi den roterende sten gør bagningen nem. Fermo er det billigste valg, og Etna er bedst til store pizzaer.' ],
+		[ 'Hvad er den bedste Witt pizzaovn?', 'Vi peger på Piccolo Rotante 13" inkl. toolbox, fordi den roterende sten gør bagningen nem, og værktøjet følger med. Fermo er det billigste valg, og Etna er bedst til store pizzaer.' ],
 		[ 'Hvad er forskellen på Witt Fermo og Rotante?', 'Fermo har fast sten, så du selv vender pizzaen. Rotante har en roterende sten, som drejer pizzaen for dig, så den bages jævnt uden at du skal røre ved den.' ],
-		[ 'Hvor varm bliver en Witt pizzaovn?', 'Piccolo Rotante 13" kan nå op på 500 °C. Det er nok til napolitansk pizza, som bages på få minutter.' ],
+		[ 'Hvor varm bliver en Witt pizzaovn?', 'Witts gasovne er lavet til napolitansk pizza, som kræver meget høj varme. Den præcise maksimale temperatur står i produktbeskrivelsen for hver model, så tjek den, før du vælger.' ],
 		[ 'Kan man bruge en Witt pizzaovn på altanen?', 'Mange mindre modeller kan, men tjek husordenen og reglerne for gas, før du tænder. Brug aldrig ovnen under tag eller indendørs.' ],
 		[ 'Findes der en elektrisk Witt pizzaovn?', 'Ja, Witt eGNITE Control er en elektrisk pizzaovn i 13". Den kræver strøm og ikke gas, så den er nem at bruge for dem, der ikke vil have en gasflaske.' ],
 		[ 'Hvor stor en pizza kan man bage i en Witt?', 'Fermo er på 14", Piccolo Rotante findes i 13" og 16", og Etna kan bage en pizza på 40,5 cm. Vælg efter hvor stor en pizza du vil lave.' ],
