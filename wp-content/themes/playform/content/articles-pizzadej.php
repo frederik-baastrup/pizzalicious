@@ -29,18 +29,18 @@ return [
 </ul>
 <p>Vandmængden svarer til 65 % af melets vægt. Det giver en dej, der er nem at arbejde med, men stadig blød nok til en luftig kant. Er du vant til at bage pizza, kan du gå op til 68–70 % vand for en endnu lettere bund.</p>
 
-<h2>Tip: Sådan måler du 2 g gær uden en præcis vægt</h2>
-<p>De fleste køkkenvægte viser kun hele gram og er upræcise under 5 g. Så det er svært at ramme 2 g gær. Det letteste er at opløse en større mængde i vand og så tage en del af det med en ske:</p>
-<ul>
-<li><strong>Tørgær:</strong> Opløs 6 g tørgær i 90 ml lunkent vand. Hver spiseskefuld (15 ml) indeholder nu 1 g gær. Brug 2 spiseskefulde (30 ml) til dejen, og træk de 30 ml fra vandet i opskriften, så du kun bruger 360 g vand ud over gærvandet.</li>
-<li><strong>Frisk gær:</strong> Opløs 15 g frisk gær i 90 ml vand. Hver spiseskefuld indeholder nu 2,5 g gær. Brug 2 spiseskefulde (5 g gær), og træk igen de 30 ml fra vandet.</li>
-<li><strong>Uden vægt overhovedet:</strong> En jævn teskefuld tørgær vejer omkring 3 g. En god halv teskefuld er derfor tæt på de 2 g. Det er ikke helt præcist, men dejen tilgiver lidt – den hæver bare en anelse hurtigere eller langsommere.</li>
-</ul>
-<p>Resten af gærvandet kan du hælde ud – eller bruge til en ekstra portion dej.</p>
 
 <h2>Sådan gør du – trin for trin</h2>
 <h3>1. Rør mel og vand sammen</h3>
 <p>Opløs gæren i vandet i en stor skål. Tilsæt melet lidt ad gangen, og rør med en grydeske, til der ikke er mere tørt mel tilbage. Dejen ser klumpet ud – det er helt fint. Lad den hvile under et viskestykke i 20 minutter. Imens optager melet vandet, og dejen bliver meget lettere at ælte bagefter.</p>
+<details class="tipbox"><summary>Tip: Sådan måler du 2 g gær uden en præcis vægt</summary>
+<p>De fleste køkkenvægte viser kun hele gram og er upræcise under 5 g. Det letteste er at opløse en større mængde gær i vand og så tage en del af det med en ske:</p>
+<ul>
+<li><strong>Tørgær:</strong> Opløs 6 g tørgær i 90 ml lunkent vand. Hver spiseskefuld (15 ml) indeholder nu 1 g gær. Brug 2 spiseskefulde, og træk de 30 ml fra vandet i opskriften (så du bruger 360 g vand ud over gærvandet).</li>
+<li><strong>Frisk gær:</strong> Opløs 15 g frisk gær i 90 ml vand. Hver spiseskefuld indeholder nu 2,5 g gær. Brug 2 spiseskefulde, og træk igen de 30 ml fra vandet.</li>
+<li><strong>Uden vægt:</strong> En jævn teskefuld tørgær vejer omkring 3 g, så en god halv teskefuld er tæt på 2 g. Dejen tilgiver lidt – den hæver bare en anelse hurtigere eller langsommere.</li>
+</ul>
+</details>
 ' . $img( 'pizzadej-2-roer-sammen.jpg', 'Mel og vand røres sammen til en klumpet pizzadej i en hvid skål' ) . '
 <h3>2. Tilsæt salt og ælt</h3>
 <p>Drys saltet over dejen, og ælt den på bordet i 8–10 minutter – eller 5–6 minutter i en røremaskine med dejkrog på lav hastighed. Dejen klistrer i starten, men bliver glat og elastisk, jo længere du ælter. Undgå at drysse for meget mel på, for så bliver dejen tør og bunden hård.</p>

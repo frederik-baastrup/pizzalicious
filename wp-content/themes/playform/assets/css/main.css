@@ -1865,3 +1865,12 @@ html { scroll-behavior: smooth; }
 
 /* Billeder i artikler: bevar formatet (width/height-attributter strakte billedet) */
 .prose img{height:auto;max-width:100%}
+
+/* Tip-boks i artikler (fold ud) */
+.prose details.tipbox{background:#F6F0E6;border-radius:12px;padding:14px 18px;margin:18px 0 24px;font-size:.95em}
+.prose details.tipbox summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.prose details.tipbox summary::-webkit-details-marker{display:none}
+.prose details.tipbox summary::after{content:"+";font-weight:400;font-size:1.2em;line-height:1}
+.prose details.tipbox[open] summary::after{content:"–"}
+.prose details.tipbox[open] summary{margin-bottom:8px}
+.prose details.tipbox ul{margin-bottom:0}

@@ -1201,3 +1201,37 @@ add_action(
 	},
 	50
 );
+
+/**
+ * Pizzadej-opskriften (14. dec. 2026, ejerens ønske): gær-tippet flyttes ned til trin 1, hvor gæren opløses, og vises
+ * som en lille beige boks, man kan folde ud (<details class="tipbox">). Retter det udgivne indlæg én gang.
+ */
+add_action(
+	'init',
+	static function (): void {
+		if ( get_option( 'playform_pizzadej_tip_v1' ) ) {
+			return;
+		}
+		$p = get_page_by_path( 'italiensk-pizzadej', OBJECT, 'post' );
+		if ( ! $p ) {
+			return;
+		}
+		$c = (string) $p->post_content;
+		if ( ! str_contains( $c, 'class="tipbox"' ) ) {
+			$c      = (string) preg_replace( '~<h2>Tip: Sådan måler du 2 g gær.*?ekstra portion dej\.</p>\s*~s', '', $c );
+			$a      = require get_template_directory() . '/content/articles-pizzadej.php';
+			$anchor = 'dejen bliver meget lettere at ælte bagefter.</p>';
+			if ( preg_match( '~<details class="tipbox">.*?</details>~s', (string) $a[0]['html'], $m ) && str_contains( $c, $anchor ) ) {
+				$c = str_replace( $anchor, $anchor . "\n" . $m[0], $c );
+				global $wpdb;
+				$wpdb->update( $wpdb->posts, [ 'post_content' => $c ], [ 'ID' => $p->ID ] ); // uden kses: <details> skal blive
+				clean_post_cache( $p->ID );
+				if ( function_exists( 'sg_cachepress_purge_cache' ) ) {
+					sg_cachepress_purge_cache( get_permalink( $p->ID ) );
+				}
+			}
+		}
+		update_option( 'playform_pizzadej_tip_v1', 1, false );
+	},
+	40
+);
