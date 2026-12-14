@@ -1882,3 +1882,6 @@ html { scroll-behavior: smooth; }
 /* "Flere guides" under artikler: kun én streg (listens egen), ikke også stregen ved overskriften (14. dec. 2026). */
 .guide-more .section__line { background: none; }
 
+
+/* Laveste pris i N dage (14. dec. 2026): faktuel prisinfo, ikke et tilbud. */
+.badge--low { background: #E6F4EA; color: #1E6B34; }

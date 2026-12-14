@@ -119,6 +119,12 @@ final class ProductSync {
 			delete_post_meta( $product_id, self::META_DROP );
 			delete_post_meta( $product_id, self::META_REF_PRICE );
 		}
+		$low = (int) $best['in_stock'] ? PriceHistory::low_since( $product_id, $price ) : '';
+		if ( $low ) {
+			update_post_meta( $product_id, '_pf_low_since', $low );
+		} else {
+			delete_post_meta( $product_id, '_pf_low_since' );
+		}
 	}
 
 	/**

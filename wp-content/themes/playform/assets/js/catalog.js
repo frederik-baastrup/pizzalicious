@@ -9,7 +9,7 @@
 	if (!C || !C.src || !cat) return;
 	var T = C.t, I = C.icons, data = null, loading = null;
 	// Item-felter (samme rækkefølge som playform_catalog_json_data)
-	var ID = 0, HREF = 1, NAME = 2, BRAND = 3, IMG = 4, PRICE = 5, KR = 6, WAS = 7, WSRC = 8, SALE = 9, FOLD = 10, STOCK = 11, SHOP = 12, SHOPS = 13, PCT = 14, SAVE = 15, MULTI = 16, F = 17, CPCT = 18;
+	var ID = 0, HREF = 1, NAME = 2, BRAND = 3, IMG = 4, PRICE = 5, KR = 6, WAS = 7, WSRC = 8, SALE = 9, FOLD = 10, STOCK = 11, SHOP = 12, SHOPS = 13, PCT = 14, SAVE = 15, MULTI = 16, F = 17, CPCT = 18, LOW = 19;
 	var chev = (cat.querySelector('.fsec summary svg') || {}).outerHTML || '';
 	[].forEach.call(cat.querySelectorAll('.empty'), function (n) { n.classList.add('empty--server'); });
 
@@ -89,6 +89,7 @@
 		var was = it[WAS], badges = '';
 		var pct = it[CPCT];
 		if (it[SALE]) badges += '<span class="badge badge--sale">' + (pct > 0 ? '−' + pct + ' %' : esc(T.sale)) + '</span>';
+		if (it[LOW]) badges += '<span class="badge badge--low">' + esc(fmt(T.low, it[LOW])) + '</span>';
 		if (it[FOLD]) badges += '<span class="badge">' + esc(T.fold) + '</span>';
 		if (!it[STOCK]) badges += '<span class="badge badge--muted">' + esc(T.out) + '</span>';
 		var img = it[IMG] ? '<img src="' + esc(/^https?:/.test(it[IMG]) ? it[IMG] : C.home + it[IMG]) + '" alt="' + esc(it[NAME]) + '"' + (n > 2 ? ' loading="lazy"' : '') + ' decoding="async">' : '<span class="pcard__ph">' + I.ph + '</span>';

@@ -68,6 +68,15 @@ function playform_shop_names(): array {
 	return class_exists( '\Playform\Feeds\Config' ) ? array_column( \Playform\Feeds\Config::shops(), 'name' ) : [];
 }
 
+/** Antal dage, prisen har været den laveste, vi har målt (højst 90, mindst 30), ud fra _pf_low_since – ellers 0. */
+function playform_low_days( string $since ): int {
+	if ( ! $since ) {
+		return 0;
+	}
+	$days = (int) floor( ( strtotime( current_time( 'Y-m-d' ) ) - strtotime( $since ) ) / DAY_IN_SECONDS );
+	return $days >= 30 ? min( 90, $days ) : 0;
+}
+
 /** Data til et produktkort, så kortet ser ens ud overalt. */
 function playform_card_data( WC_Product $p ): array {
 	$id       = $p->get_id();
@@ -105,6 +114,7 @@ function playform_card_data( WC_Product $p ): array {
 		'foldable' => ! empty( $attrs['foldable'] ),
 		'shop'     => $shop,
 		'shops'    => $shops,
+		'low'      => $in_stock && ! get_post_meta( $id, '_pf_shop_sale', true ) ? playform_low_days( (string) get_post_meta( $id, '_pf_low_since', true ) ) : 0,
 	];
 }
 
@@ -124,6 +134,7 @@ function playform_product_card( WC_Product $p, string $class = 'pcard' ): void {
 			<span class="pcard__badges">
 				<?php $pct = playform_save_pct( (float) $d['price'], (float) $d['was'] ); ?>
 				<?php if ( $d['sale'] ) : ?><span class="badge badge--sale"><?php echo $pct ? esc_html( '−' . $pct . ' %' ) : 'Tilbud'; ?></span><?php endif; ?>
+				<?php if ( $d['low'] ) : ?><span class="badge badge--low"><?php echo esc_html( 'Laveste pris i ' . $d['low'] . ' dage' ); ?></span><?php endif; ?>
 				<?php if ( $d['foldable'] ) : ?><span class="badge">Foldbar</span><?php endif; ?>
 				<?php if ( ! $d['in_stock'] ) : ?><span class="badge badge--muted">Ikke på lager</span><?php endif; ?>
 			</span>

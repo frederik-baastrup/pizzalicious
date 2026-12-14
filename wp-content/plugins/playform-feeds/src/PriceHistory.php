@@ -119,7 +119,8 @@ final class PriceHistory {
 		if ( $current <= 0 ) {
 			return null;
 		}
-		$series = self::daily( $product_id, 120 );
+		$series      = self::daily( $product_id, 120 );
+		self::$last  = [ $product_id, $series ];
 		if ( count( $series ) < 2 ) {
 			return null;
 		}
@@ -151,5 +152,34 @@ final class PriceHistory {
 		}
 		$percent = (int) round( ( $ref - $current ) / $ref * 100 );
 		return $percent >= 5 ? [ 'reference' => $ref, 'percent' => $percent, 'since' => $start ] : null;
+	}
+
+	/** Seneste serie fra drop(), så low_since() ikke spørger databasen igen for samme produkt. */
+	private static array $last = [];
+
+	/**
+	 * "Laveste pris i N dage" (ejerens ønske 14. dec. 2026): dagens pris er den laveste, vi har målt i hele vinduet
+	 * (højst 90 dage, mindst 30 dages historik), og prisen har været mindst 5 % højere undervejs. Ikke et tilbud –
+	 * kun faktuel prisinfo. Returnerer vinduets første dag (Y-m-d) eller ''.
+	 */
+	public static function low_since( int $product_id, float $current ): string {
+		if ( $current <= 0 ) {
+			return '';
+		}
+		$series = ( self::$last && self::$last[0] === $product_id ) ? self::$last[1] : self::daily( $product_id, 120 );
+		$today  = current_time( 'Y-m-d' );
+		$from   = gmdate( 'Y-m-d', strtotime( $today . ' -90 days' ) );
+		$series = array_values( array_filter( $series, static fn( $p ) => $p['day'] >= $from ) );
+		if ( count( $series ) < 2 || $series[0]['day'] > gmdate( 'Y-m-d', strtotime( $today . ' -30 days' ) ) ) {
+			return '';
+		}
+		$max = 0.0;
+		foreach ( $series as $p ) {
+			if ( $p['price'] < $current - 0.001 ) {
+				return '';
+			}
+			$max = max( $max, (float) $p['price'] );
+		}
+		return $max >= $current * 1.05 ? $series[0]['day'] : '';
 	}
 }

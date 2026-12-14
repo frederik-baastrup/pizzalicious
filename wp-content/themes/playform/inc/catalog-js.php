@@ -54,7 +54,7 @@ function playform_catalog_json_data( array $raw ): array {
 		foreach ( $wpdb->get_results( "SELECT ID, post_title, post_name FROM {$wpdb->posts} WHERE ID IN ($in)" ) as $r ) { // phpcs:ignore
 			$posts[ (int) $r->ID ] = $r;
 		}
-		foreach ( $wpdb->get_results( "SELECT post_id, meta_key, meta_value FROM {$wpdb->postmeta} WHERE post_id IN ($in) AND meta_key IN ('_pf_best_shop','_pf_shop_count','_pf_attributes','_pf_image')" ) as $r ) { // phpcs:ignore
+		foreach ( $wpdb->get_results( "SELECT post_id, meta_key, meta_value FROM {$wpdb->postmeta} WHERE post_id IN ($in) AND meta_key IN ('_pf_best_shop','_pf_shop_count','_pf_attributes','_pf_image','_pf_low_since')" ) as $r ) { // phpcs:ignore
 			$pm[ (int) $r->post_id ][ $r->meta_key ] = $r->meta_value;
 		}
 	}
@@ -124,6 +124,7 @@ function playform_catalog_json_data( array $raw ): array {
 			max( 0, substr_count( (string) ( $m['_pf_shop_list'] ?? '' ), '|' ) - 2 ),
 			$f,
 			$was > $price ? playform_save_pct( $price, $was ) : 0,
+			$stock && ! $sale ? playform_low_days( (string) ( $x['_pf_low_since'] ?? '' ) ) : 0,
 		];
 	}
 	$g_out = [];
@@ -162,13 +163,13 @@ function playform_catalog_js_config(): string {
 	$sv = str_starts_with( (string) ( playform_site()['locale'] ?? get_locale() ), 'sv' );
 	$t  = $sv ? [
 		'sale' => 'Erbjudande', 'saleAt' => 'Erbjudande hos %s', 'cheapest' => 'Billigast hos %s · %d butiker', 'at' => 'Hos %s',
-		'out' => 'Ej i lager', 'fold' => 'Hopfällbar', 'shopWas' => 'Butikens tidigare pris', 'refWas' => 'Lägsta pris 30 dagar före erbjudandet',
+		'low' => 'Lägsta pris på %d dagar', 'out' => 'Ej i lager', 'fold' => 'Hopfällbar', 'shopWas' => 'Butikens tidigare pris', 'refWas' => 'Lägsta pris 30 dagar före erbjudandet',
 		'more' => 'Visa fler (%d)', 'less' => 'Visa färre', 'products' => 'produkter', 'page' => 'Sida %d av %d · %d produkter per sida',
 		'none' => 'Inga produkter matchar dina filter', 'noneSub' => 'Stäng av några filter och försök igen.', 'reset' => 'Nollställ filter', 'resetShort' => 'Nollställ',
 		'remove' => 'Ta bort filter %s', 'prev' => 'Föregående sida', 'next' => 'Nästa sida', 'allPrices' => 'Alla priser',
 	] : [
 		'sale' => 'Tilbud', 'saleAt' => 'Tilbud hos %s', 'cheapest' => 'Billigst hos %s · %d butikker', 'at' => 'Hos %s',
-		'out' => 'Ikke på lager', 'fold' => 'Foldbar', 'shopWas' => 'Butikkens førpris', 'refWas' => 'Laveste pris de 30 dage før tilbuddet',
+		'low' => 'Laveste pris i %d dage', 'out' => 'Ikke på lager', 'fold' => 'Foldbar', 'shopWas' => 'Butikkens førpris', 'refWas' => 'Laveste pris de 30 dage før tilbuddet',
 		'more' => 'Vis flere (%d)', 'less' => 'Vis færre', 'products' => 'produkter', 'page' => 'Side %d af %d · %d produkter pr. side',
 		'none' => 'Ingen produkter matcher dine filtre', 'noneSub' => 'Slå et par filtre fra, og prøv igen.', 'reset' => 'Nulstil filtre', 'resetShort' => 'Nulstil',
 		'remove' => 'Fjern filter %s', 'prev' => 'Forrige side', 'next' => 'Næste side', 'allPrices' => 'Alle priser',
