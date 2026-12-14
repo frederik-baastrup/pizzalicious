@@ -264,10 +264,10 @@ function playform_deals_bar_text( ?DateTimeImmutable $day = null ): array {
 	$d     = (int) $day->format( 'j' );
 	$niche = playform_site( 'niche' );
 	if ( str_starts_with( (string) playform_site( 'locale' ), 'sv' ) ) {
-		$lead = $m === 12 && $d <= 24 ? 'Julens erbjudanden 🎄' : ( $m >= 3 && $m <= 5 ? 'Vårens erbjudanden' : ( $m >= 6 && $m <= 8 ? 'Sommarens erbjudanden' : 'Bra erbjudanden just nu' ) );
+		$lead = $m === 12 && $d <= 24 ? '🎄 Julens erbjudanden 🎄' : ( $m >= 3 && $m <= 5 ? 'Vårens erbjudanden' : ( $m >= 6 && $m <= 8 ? 'Sommarens erbjudanden' : 'Bra erbjudanden just nu' ) );
 		return [ $lead, [ "Se alla erbjudanden på $niche – samlade på ett ställe", 'Fynda hos butikerna vi samarbetar med', 'Bara färska erbjudanden – aldrig äldre än 14 dagar' ] ];
 	}
-	$lead = $m === 12 && $d <= 24 ? 'Julens tilbud 🎄' : ( $m >= 3 && $m <= 5 ? 'Forårets tilbud' : ( $m >= 6 && $m <= 8 ? 'Sommerens tilbud' : 'Gode tilbud lige nu' ) );
+	$lead = $m === 12 && $d <= 24 ? '🎄 Julens tilbud 🎄' : ( $m >= 3 && $m <= 5 ? 'Forårets tilbud' : ( $m >= 6 && $m <= 8 ? 'Sommerens tilbud' : 'Gode tilbud lige nu' ) );
 	$rest = $m === 12 && $d <= 24
 		? [ "Se de mange tilbud på $niche – og find julegaven til en god pris", 'Gode tilbud fra de butikker, vi samarbejder med', 'Kun friske tilbud – aldrig ældre end 14 dage' ]
 		: [ "Se de mange tilbud på $niche – samlet ét sted", 'Gode tilbud fra de butikker, vi samarbejder med', 'Kun friske tilbud – aldrig ældre end 14 dage' ];
