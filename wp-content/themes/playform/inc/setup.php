@@ -1255,3 +1255,27 @@ add_action(
 	},
 	41
 );
+
+// Titler med HTML fra de gamle sites (fx <strong class="brandfarve">…</strong>) vises som kode i lister – fjern taggene
+// én gang. Selve teksten ændres ikke (14. dec. 2026).
+add_action(
+	'init',
+	static function (): void {
+		if ( get_option( 'playform_title_tags_v1' ) ) {
+			return;
+		}
+		global $wpdb;
+		foreach ( $wpdb->get_results( "SELECT ID, post_title FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_title LIKE '%<%>%'" ) as $r ) { // phpcs:ignore
+			$t = trim( preg_replace( '~\s+~', ' ', wp_strip_all_tags( html_entity_decode( $r->post_title, ENT_QUOTES ) ) ) );
+			if ( '' !== $t ) {
+				$wpdb->update( $wpdb->posts, [ 'post_title' => $t ], [ 'ID' => (int) $r->ID ] );
+				clean_post_cache( (int) $r->ID );
+			}
+		}
+		update_option( 'playform_title_tags_v1', 1, false );
+		if ( function_exists( 'sg_cachepress_purge_cache' ) ) {
+			sg_cachepress_purge_cache();
+		}
+	},
+	42
+);
