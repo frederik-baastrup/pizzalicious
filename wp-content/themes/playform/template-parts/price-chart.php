@@ -87,8 +87,8 @@ $area = round( $x( 0 ), 1 ) . ',' . $bottom . ' ' . implode( ' ', $pts ) . ' ' .
 		<text x="<?php echo (int) ( $w - 30 ); ?>" y="196" class="chart__label">I dag</text>
 	</svg>
 	<div class="chart__stats">
-		<div class="chart__stat chart__stat--now"><span class="muted">Nu</span><b><?php echo esc_html( playform_kr( $now ) ); ?></b></div>
-		<div class="chart__stat chart__stat--low"><span class="muted">Laveste</span><b><?php echo esc_html( playform_kr( $min ) ); ?></b></div>
 		<div class="chart__stat chart__stat--high"><span class="muted">Højeste</span><b><?php echo esc_html( playform_kr( $max ) ); ?></b></div>
+		<div class="chart__stat chart__stat--low"><span class="muted">Laveste</span><b><?php echo esc_html( playform_kr( $min ) ); ?></b></div>
+		<div class="chart__stat chart__stat--now"><span class="muted">Nu</span><b><?php echo esc_html( playform_kr( $now ) ); ?></b></div>
 	</div>
 </div>
