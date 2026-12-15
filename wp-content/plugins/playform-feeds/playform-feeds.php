@@ -3,7 +3,7 @@
  * Plugin Name: Playform Feeds
  * Description: Importerer produktfeeds fra Partner-ads, sorterer dem i sitets kategorier (Config.php) og holder priser, lager og prishistorik opdateret.
  * Version: 0.1.0
- * Requires PHP: 8.1
+ * Requires PHP:      8.0
  * Requires Plugins: woocommerce
  * Text Domain: playform-feeds
  */
