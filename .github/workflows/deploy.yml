@@ -1,4 +1,4 @@
-name: Udrul til SiteGround
+name: Udrul til egen server
 
 on:
   push:
@@ -6,141 +6,96 @@ on:
     # Ændringer, der ikke påvirker sitet, udrulles ikke (sparer Actions-minutter).
     paths-ignore: ['CLAUDE.md', '**.md', 'dev/**']
   workflow_dispatch:
+    inputs:
+      full:
+        description: 'Send alle filer (ikke kun ændringer)'
+        type: boolean
+        default: false
 
-# Mange push i træk: kun én udrulning ad gangen, og ventende udrulninger erstattes af den nyeste (sparer minutter).
+# Kun én udrulning ad gangen.
 concurrency:
   group: deploy-${{ github.ref }}
   cancel-in-progress: false
 
-# Mappen på FTP-kontoen og sitets adresse sættes som repository-variabler (Settings → Secrets and variables →
-# Actions → Variables): SITE_DIR (fx pizzalicious.dk/public_html) og SITE_URL (fx https://pizzalicious.dk).
-# FTP-adgangen ligger i secrets: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD.
-# Mangler noget af det, springes udrulningen over (sitet er ikke sat op på SiteGround endnu).
-# Indtil pizzalicious.dk peger på SiteGround, ligger sitet på det midlertidige domæne (fundet med ftp-list.yml 4. nov. 2026).
-# Når hoveddomænet skiftes, omdøber SiteGround mappen – ret så standardværdierne her (eller sæt variablerne).
+# Sitet ligger på egen server (SSD Nodes, flyttet fra SiteGround 15. dec. 2026) bag Cloudflare.
+# Ingen FTP og ingen hemmeligheder: Actions henter et OIDC-token fra GitHub, og sitet tjekker det
+# (wp-content/plugins/playform-feeds/src/Deploy.php: udsteder, audience, repository og main-grenen).
+# Kun ændrede filer sendes (diff mod den commit, sitet sidst fik), i zip-pakker på højst ca. 1,5 MB.
+# Forespørgslerne går direkte til serveren (--resolve), uden om Cloudflare.
+permissions:
+  id-token: write
+  contents: read
+
 env:
-  SITE_DIR: ${{ vars.SITE_DIR || 'frederikb11.sg-host.com/public_html' }}
-  SITE_URL: ${{ vars.SITE_URL || 'https://frederikb11.sg-host.com' }}
+  SITE_HOST: pizzalicious.dk
+  ORIGIN_IP: 89.233.108.169
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Tjek at udrulningen er sat op
-        id: setup
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-        run: |
-          FTP_USER="$FTP_USERNAME"
-          echo "FTP_USER=$FTP_USER" >> "$GITHUB_ENV"
-          # Det midlertidige domæne (fx frederikb11.sg-host.com) forsvinder, når hoveddomænet skiftes til pizzalicious.dk.
-          # Kan FTP-værten fra secret'en ikke slås op, bruges pizzalicious.dk (samme SiteGround-server).
-          FTP_HOST="$FTP_SERVER"
-          if [ -n "$FTP_SERVER" ] && ! getent hosts "$FTP_SERVER" >/dev/null; then
-            echo "FTP-værten fra secret'en findes ikke længere – bruger pizzalicious.dk."
-            FTP_HOST="pizzalicious.dk"
-          fi
-          echo "FTP_HOST=$FTP_HOST" >> "$GITHUB_ENV"
-          if [ -z "$FTP_SERVER" ] || [ -z "$SITE_DIR" ] || [ -z "$SITE_URL" ]; then
-            echo "::notice::Udrulning springes over: FTP_SERVER (secret), SITE_DIR og SITE_URL (variabler) er ikke sat endnu."
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - uses: actions/checkout@v4
-        if: steps.setup.outputs.ready == 'true'
-
-      # Stop, hvis mappen ikke er en WordPress-installation – ellers ville vi uploade til en tom mappe.
-      - name: Tjek at mappen findes på serveren
-        if: steps.setup.outputs.ready == 'true'
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          VAR_SITE_DIR: ${{ vars.SITE_DIR }}
-        run: |
-          # SiteGround omdøber FTP-kontoen (navn@xxx.sg-host.com → navn@pizzalicious.dk), når domænet skiftes.
-          # Virker brugernavnet fra secret'en ikke, prøves den omdøbte konto.
-          if ! curl -sS -k --ssl-reqd --user "$FTP_USER:$FTP_PASSWORD" --list-only "ftp://$FTP_HOST:21/" >/dev/null 2>&1; then
-            case "$FTP_USERNAME" in
-              *@*.sg-host.com)
-                ALT="${FTP_USERNAME%@*}@pizzalicious.dk"
-                if curl -sS -k --ssl-reqd --user "$ALT:$FTP_PASSWORD" --list-only "ftp://$FTP_HOST:21/" >/dev/null 2>&1; then
-                  echo "::add-mask::$ALT"
-                  echo "FTP-kontoen er omdøbt – bruger @pizzalicious.dk."
-                  FTP_USER="$ALT"
-                  echo "FTP_USER=$ALT" >> "$GITHUB_ENV"
-                fi ;;
-            esac
-          fi
-          # Når hoveddomænet i SiteGround skiftes til pizzalicious.dk, omdøbes mappen. Findes den nye mappe, bruges den automatisk.
-          if [ -z "$VAR_SITE_DIR" ] && curl -sS -k --ssl-reqd --user "$FTP_USER:$FTP_PASSWORD" --list-only \
-               "ftp://$FTP_HOST:21/pizzalicious.dk/public_html/" 2>/dev/null | grep -qx "wp-config.php"; then
-            echo "Hoveddomænet er pizzalicious.dk – udruller dertil."
-            SITE_DIR="pizzalicious.dk/public_html"
-            echo "SITE_DIR=pizzalicious.dk/public_html" >> "$GITHUB_ENV"
-            echo "SITE_URL=https://pizzalicious.dk" >> "$GITHUB_ENV"
-          fi
-          if ! curl -sS -k --ssl-reqd --user "$FTP_USER:$FTP_PASSWORD" --list-only \
-               "ftp://$FTP_HOST:21/$SITE_DIR/" | grep -qx "wp-config.php"; then
-            echo "::error::Fandt ikke $SITE_DIR/wp-config.php på FTP-serveren. Mapper i roden:"
-            curl -sS -k --ssl-reqd --user "$FTP_USER:$FTP_PASSWORD" --list-only "ftp://$FTP_HOST:21/" || true
-            exit 1
-          fi
-
-      - name: Udrul pluginnet
-        if: steps.setup.outputs.ready == 'true'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ env.FTP_HOST }}
-          username: ${{ env.FTP_USER }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: 21
-          protocol: ftps
-          security: loose
-          local-dir: ./wp-content/plugins/playform-feeds/
-          server-dir: ${{ env.SITE_DIR }}/wp-content/plugins/playform-feeds/
-          dangerous-clean-slate: false
+          fetch-depth: 0
 
-      - name: Udrul temaet
-        if: steps.setup.outputs.ready == 'true'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ env.FTP_HOST }}
-          username: ${{ env.FTP_USER }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: 21
-          protocol: ftps
-          security: loose
-          local-dir: ./wp-content/themes/playform/
-          server-dir: ${{ env.SITE_DIR }}/wp-content/themes/playform/
-          dangerous-clean-slate: false
-
-      # Til sidst: nyt udrulnings-id. Først når det skifter, kører siden sine opdateringer
-      # (se themes/playform/inc/setup.php), så de aldrig kører med halvt uploadede filer.
-      - name: Marker udrulningen som færdig
-        if: steps.setup.outputs.ready == 'true'
+      - name: Udrul plugin og tema
         env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FULL: ${{ inputs.full }}
         run: |
-          echo "${GITHUB_SHA}-${GITHUB_RUN_ID}" > playform-deploy.txt
-          curl -sS -k --ssl-reqd --user "$FTP_USER:$FTP_PASSWORD" -T playform-deploy.txt \
-            "ftp://$FTP_HOST:21/$SITE_DIR/wp-content/playform-deploy.txt"
+          set -euo pipefail
+          token() {
+            curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+              "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=playform-deploy" | jq -r .value
+          }
+          api() {
+            curl -sS --fail-with-body --max-time 300 --resolve "$SITE_HOST:443:$ORIGIN_IP" \
+              -A "playform-deploy" -H "Authorization: Bearer $(token)" "$@"
+          }
+          DIRS="wp-content/plugins/playform-feeds wp-content/themes/playform"
+          PREV=$(api "https://$SITE_HOST/wp-json/playform/v1/deploy" | jq -r '.sha // empty' || true)
+          if [ "${FULL:-false}" != "true" ] && [ -n "$PREV" ] && git cat-file -e "$PREV^{commit}" 2>/dev/null; then
+            echo "Sitet har $PREV – sender ændringer siden da."
+            git diff --name-only --diff-filter=ACMRT "$PREV" HEAD -- $DIRS > changed.txt
+            git diff --name-only --diff-filter=D "$PREV" HEAD -- $DIRS > deleted.txt
+          else
+            echo "Sender alle filer."
+            git ls-files -- $DIRS > changed.txt
+            : > deleted.txt
+          fi
+          echo "Ændrede filer: $(wc -l < changed.txt), slettede: $(wc -l < deleted.txt)"
+          python3 - <<'PY'
+          import os, zipfile
+          files = [f for f in open('changed.txt').read().split('\n') if f and os.path.isfile(f)]
+          os.makedirs('parts', exist_ok=True)
+          n, size, z = 0, 0, None
+          for f in files:
+              s = os.path.getsize(f)
+              if z is None or size + s > 1_500_000:
+                  if z: z.close()
+                  n += 1; size = 0
+                  z = zipfile.ZipFile(f'parts/{n:04d}.zip', 'w', zipfile.ZIP_DEFLATED)
+              z.write(f, f[len('wp-content/'):])
+              size += s
+          if z: z.close()
+          print(f'{n} pakker')
+          PY
+          for p in parts/*.zip; do
+            [ -e "$p" ] || continue
+            echo "$p: $(api -X POST -H 'Content-Type: application/zip' --data-binary "@$p" "https://$SITE_HOST/wp-json/playform/v1/deploy")"
+          done
+          jq -n --arg sha "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" \
+            --rawfile del deleted.txt '{sha:$sha, run:$run, delete:($del|split("\n")|map(select(length>0)|sub("^wp-content/";"")))}' > finish.json
+          api -X POST -H 'Content-Type: application/json' --data-binary @finish.json "https://$SITE_HOST/wp-json/playform/v1/deploy/finish"
+          echo
 
-      # Besøg siden uden om cachen (REST-API'et caches ikke). Det kører opdateringerne med det samme,
-      # og de tømmer SiteGrounds sidecache (playform_purge_cache), så ændringer ses straks.
-      - name: Kør opdateringer og tøm cachen
-        if: steps.setup.outputs.ready == 'true'
+      # Besøg siden uden om cachen (REST-API'et caches ikke). Det kører sitets opdateringer med det samme.
+      - name: Kør opdateringer
         run: |
           sleep 3
           for i in 1 2 3; do
-            code=$(curl -s -D hdr.txt -o /dev/null -w "%{http_code}" --max-time 240 "$SITE_URL/wp-json/?pf_deploy=${GITHUB_RUN_ID}-$i" -H "Cache-Control: no-cache")
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 240 --resolve "$SITE_HOST:443:$ORIGIN_IP" \
+              "https://$SITE_HOST/wp-json/?pf_deploy=${GITHUB_RUN_ID}-$i" -H "Cache-Control: no-cache")
             echo "Svar: $code"
-            grep -i "x-pf-" hdr.txt || echo "(ingen x-pf-headere)"
-            css=$(grep -i "^x-pf-css:" hdr.txt | tr -d '\r' | awk '{print $2}')
             [ "$code" = "200" ] && break
             sleep 10
           done

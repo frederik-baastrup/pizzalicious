@@ -4,6 +4,7 @@ namespace Playform\Feeds;
 final class Plugin {
 
 	public static function boot(): void {
+		Deploy::register(); // udrulning fra GitHub Actions (15. dec. 2026)
 		if ( ! class_exists( 'WooCommerce' ) ) {
 			return;
 		}
