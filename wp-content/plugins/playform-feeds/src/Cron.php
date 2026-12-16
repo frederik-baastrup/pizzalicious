@@ -17,6 +17,10 @@ final class Cron {
 		add_action( self::STEP, [ self::class, 'step' ] );
 		add_action( self::AFTER, [ self::class, 'after' ] );
 		ImageCache::register();
+		if ( get_option( 'playform_cron_v' ) !== '2' ) { // nulstil den første baggrundsimport, hvor alle feeds fejlede
+			delete_option( self::STATE_OPTION );
+			update_option( 'playform_cron_v', '2', false );
+		}
 	}
 
 	public static function schedule(): void {
@@ -56,6 +60,9 @@ final class Cron {
 	/** Én eller flere bidder af importen (højst ca. 3 min.), derefter planlægges næste bid. */
 	public static function step(): void {
 		update_option( 'playform_cron_seen', time(), false );
+		if ( ! function_exists( 'download_url' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php'; // ikke indlæst i WP-cron – uden den fejlede alle feeds
+		}
 		$state = get_option( self::STATE_OPTION );
 		if ( ! is_array( $state ) || get_transient( 'playform_feeds_running' ) ) {
 			return;
@@ -80,7 +87,10 @@ final class Cron {
 			delete_transient( 'playform_feeds_running' );
 		}
 		if ( $done ) {
-			update_option( 'playform_last_full_import', time(), false );
+			// Kun en import, der rent faktisk læste varer, spærrer de næste 20 timer.
+			if ( array_sum( array_column( (array) ( $state['shops_stats'] ?? [] ), 'read' ) ) > 0 ) {
+				update_option( 'playform_last_full_import', time(), false );
+			}
 			wp_schedule_single_event( time() + 30, self::AFTER );
 		} else {
 			wp_schedule_single_event( time() + 30, self::STEP );
