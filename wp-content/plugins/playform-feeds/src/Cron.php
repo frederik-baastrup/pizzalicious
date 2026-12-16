@@ -64,11 +64,22 @@ final class Cron {
 			require_once ABSPATH . 'wp-admin/includes/file.php'; // ikke indlæst i WP-cron – uden den fejlede alle feeds
 		}
 		$state = get_option( self::STATE_OPTION );
-		if ( ! is_array( $state ) || get_transient( 'playform_feeds_running' ) ) {
+		if ( ! is_array( $state ) ) {
 			return;
 		}
-		set_transient( 'playform_feeds_running', 1, 10 * MINUTE_IN_SECONDS );
+		if ( get_transient( 'playform_feeds_running' ) ) {
+			// En anden bid kører (eller døde). Prøv igen senere, så importen aldrig går i stå.
+			if ( ! wp_next_scheduled( self::STEP ) ) {
+				wp_schedule_single_event( time() + 5 * MINUTE_IN_SECONDS, self::STEP );
+			}
+			return;
+		}
+		set_transient( 'playform_feeds_running', 1, 6 * MINUTE_IN_SECONDS );
+		@ignore_user_abort( true ); // phpcs:ignore
 		@set_time_limit( 300 ); // phpcs:ignore
+		// Vagthund: dør processen midt i en bid (tidsgrænse, afbrudt forbindelse), fortsætter importen alligevel.
+		wp_clear_scheduled_hook( self::STEP );
+		wp_schedule_single_event( time() + 7 * MINUTE_IN_SECONDS, self::STEP );
 		$t0   = time();
 		$done = false;
 		try {
@@ -86,6 +97,7 @@ final class Cron {
 		} finally {
 			delete_transient( 'playform_feeds_running' );
 		}
+		wp_clear_scheduled_hook( self::STEP );
 		if ( $done ) {
 			// Kun en import, der rent faktisk læste varer, spærrer de næste 20 timer.
 			if ( array_sum( array_column( (array) ( $state['shops_stats'] ?? [] ), 'read' ) ) > 0 ) {
