@@ -8,9 +8,14 @@ namespace Playform\Feeds;
 final class Cron {
 
 	public const HOOK = 'playform_feeds_import';
+	public const STEP = 'playform_feeds_import_step';
+	public const AFTER = 'playform_feeds_after_step';
+	public const STATE_OPTION = 'playform_cron_import_state';
 
 	public static function register(): void {
 		add_action( self::HOOK, [ self::class, 'run' ] );
+		add_action( self::STEP, [ self::class, 'step' ] );
+		add_action( self::AFTER, [ self::class, 'after' ] );
 		ImageCache::register();
 	}
 
@@ -31,18 +36,61 @@ final class Cron {
 		wp_clear_scheduled_hook( self::HOOK );
 	}
 
+	/**
+	 * WP-cron kl. 05:30/17:30 starter importen (16. dec. 2026, efter flytningen til egen server).
+	 * WP-cron kaldes over HTTP, hvor en hel import ville blive afbrudt af tidsgrænsen. Derfor kører den
+	 * i bidder som "Kør import nu": højst ca. 3 min. pr. kald, tilstanden gemmes efter hver bid, og
+	 * næste bid planlægges, til importen er færdig. Kun én fuld import pr. 20 timer (kl. 17:30 springes over).
+	 */
 	public static function run(): void {
-		if ( get_transient( 'playform_feeds_running' ) ) {
+		if ( (int) get_option( 'playform_last_full_import', 0 ) > time() - 20 * HOUR_IN_SECONDS ) {
 			return;
 		}
-		set_transient( 'playform_feeds_running', 1, 2 * HOUR_IN_SECONDS );
+		$state = get_option( self::STATE_OPTION );
+		if ( ! is_array( $state ) || strtotime( ( $state['started'] ?? '' ) . ' UTC' ) < time() - 12 * HOUR_IN_SECONDS ) {
+			update_option( self::STATE_OPTION, Admin::fresh_state(), false );
+		}
+		self::step();
+	}
+
+	/** Én eller flere bidder af importen (højst ca. 3 min.), derefter planlægges næste bid. */
+	public static function step(): void {
+		update_option( 'playform_cron_seen', time(), false );
+		$state = get_option( self::STATE_OPTION );
+		if ( ! is_array( $state ) || get_transient( 'playform_feeds_running' ) ) {
+			return;
+		}
+		set_transient( 'playform_feeds_running', 1, 10 * MINUTE_IN_SECONDS );
+		@set_time_limit( 300 ); // phpcs:ignore
+		$t0   = time();
+		$done = false;
 		try {
-			( new Importer() )->run();
-			ImageCache::run( 1500 );
-			self::after_import();
+			while ( time() - $t0 < 180 ) {
+				$res = Admin::run_one_unit( $state, self::STATE_OPTION );
+				if ( ! empty( $res['done'] ) ) {
+					$done = true;
+					break;
+				}
+				update_option( self::STATE_OPTION, $state, false );
+			}
+		} catch ( \Throwable $e ) {
+			error_log( 'Baggrundsimport: ' . $e->getMessage() ); // phpcs:ignore
+			update_option( self::STATE_OPTION, $state, false );
 		} finally {
 			delete_transient( 'playform_feeds_running' );
 		}
+		if ( $done ) {
+			update_option( 'playform_last_full_import', time(), false );
+			wp_schedule_single_event( time() + 30, self::AFTER );
+		} else {
+			wp_schedule_single_event( time() + 30, self::STEP );
+		}
+	}
+
+	/** AI, linktjek og oprydning efter en færdig baggrundsimport. */
+	public static function after(): void {
+		@set_time_limit( 600 ); // phpcs:ignore
+		self::after_import();
 	}
 
 	/** AI-sortering og nye produkttekster. Kører efter hver fuld import (både WP-cron og `wp playform import`). */

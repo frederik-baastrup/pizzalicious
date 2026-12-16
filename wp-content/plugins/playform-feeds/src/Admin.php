@@ -89,8 +89,23 @@ final class Admin {
 		wp_send_json_success( $result );
 	}
 
+	/** Ny import-tilstand (bruges også af baggrundsimporten i Cron). */
+	public static function fresh_state(): array {
+		return [
+			'started'     => current_time( 'mysql', true ),
+			'today'       => current_time( 'Y-m-d' ),
+			'shop_keys'   => array_keys( array_filter( Config::shops(), static fn( $s ) => ! empty( $s['url'] ) ) ),
+			'shop_index'  => 0,
+			'offset'      => 0,
+			'file'        => null,
+			'shops_stats' => [],
+			'phase'       => 'shops',
+			'images'      => [ 'fetched' => 0, 'failed' => 0 ],
+		];
+	}
+
 	/** Udfører én bid af importen og opdaterer $state (sendes som reference). */
-	private static function run_one_unit( array &$state ): array {
+	public static function run_one_unit( array &$state, string $opt = self::STATE_OPTION ): array {
 		$shops = Config::shops();
 
 		if ( $state['phase'] === 'shops' ) {
@@ -165,7 +180,7 @@ final class Admin {
 			'shops'    => $state['shops_stats'],
 		];
 		update_option( 'playform_feeds_last_run', $summary, false );
-		delete_option( self::STATE_OPTION );
+		delete_option( $opt );
 		self::clear_front_cache();
 		$total_new = array_sum( wp_list_pluck( $state['shops_stats'], 'new' ) );
 		$total_upd = array_sum( wp_list_pluck( $state['shops_stats'], 'updated' ) );
@@ -231,6 +246,12 @@ final class Admin {
 		wp_nonce_field( 'playform_clear_cache' );
 		echo '<input type="hidden" name="action" value="playform_clear_cache"><button class="button">Ryd forside-cache</button></form> ';
 		echo '<span id="playform-import-status" style="margin-left:8px"></span></p>';
+		$cs = get_option( Cron::STATE_OPTION );
+		$nx = wp_next_scheduled( Cron::HOOK );
+		echo '<p class="description">Baggrundsimport (WP-cron, i bidder): WP-cron sidst kørt ' . esc_html( ( $seen = (int) get_option( 'playform_cron_seen', 0 ) ) ? wp_date( 'j. M H:i', $seen ) : 'aldrig' ) . ' · næste import ' . esc_html( $nx ? wp_date( 'j. M H:i', $nx ) : 'ikke planlagt' ) . ( is_array( $cs ) ? ' · i gang: ' . esc_html( ( $cs['phase'] ?? '' ) . ' ' . ( (int) ( $cs['shop_index'] ?? 0 ) + 1 ) . '/' . count( (array) ( $cs['shop_keys'] ?? [] ) ) ) : '' ) . '</p>';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="margin:-6px 0 10px">';
+		wp_nonce_field( 'playform_run_import' );
+		echo '<input type="hidden" name="action" value="playform_run_import"><button class="button">Start baggrundsimport nu</button></form>';
 		echo '<p class="description">Forsidens "Populære produkter" m.fl. caches 6 timer. Hvis de står tomme efter en import, så tryk "Ryd forside-cache".</p>';
 		echo '<div id="playform-import-log" style="font-family:monospace;font-size:12px;max-height:260px;overflow:auto;background:#f6f7f7;border:1px solid #dcdcde;padding:8px;display:none;white-space:pre-wrap"></div>';
 		?>
