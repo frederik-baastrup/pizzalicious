@@ -74,16 +74,17 @@ final class Cron {
 			}
 			return;
 		}
-		set_transient( 'playform_feeds_running', 1, 6 * MINUTE_IN_SECONDS );
+		$limit = PHP_SAPI === 'cli' ? 540 : 180; // systemets cronjob (php-cli) har ingen tidsgrænse
+		set_transient( 'playform_feeds_running', 1, $limit + 120 );
 		@ignore_user_abort( true ); // phpcs:ignore
-		@set_time_limit( 300 ); // phpcs:ignore
+		@set_time_limit( $limit + 120 ); // phpcs:ignore
 		// Vagthund: dør processen midt i en bid (tidsgrænse, afbrudt forbindelse), fortsætter importen alligevel.
 		wp_clear_scheduled_hook( self::STEP );
-		wp_schedule_single_event( time() + 7 * MINUTE_IN_SECONDS, self::STEP );
+		wp_schedule_single_event( time() + $limit + 180, self::STEP );
 		$t0   = time();
 		$done = false;
 		try {
-			while ( time() - $t0 < 180 ) {
+			while ( time() - $t0 < $limit ) {
 				$res = Admin::run_one_unit( $state, self::STATE_OPTION );
 				if ( ! empty( $res['done'] ) ) {
 					$done = true;
