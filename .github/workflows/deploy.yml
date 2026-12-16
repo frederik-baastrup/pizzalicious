@@ -81,7 +81,9 @@ jobs:
           PY
           for p in parts/*.zip; do
             [ -e "$p" ] || continue
-            echo "$p: $(api -X POST -H 'Content-Type: application/zip' --data-binary "@$p" "https://$SITE_HOST/wp-json/playform/v1/deploy")"
+            out=$(api -X POST -H 'Content-Type: application/zip' --data-binary "@$p" "https://$SITE_HOST/wp-json/playform/v1/deploy") || { echo "$p FEJL:"; echo "$out" | tail -c 1500; exit 1; }
+            echo "$out" | grep -q '"written"' || { echo "$p FEJL (uventet svar):"; echo "$out" | tail -c 1500; exit 1; }
+            echo "$p: $out"
           done
           jq -n --arg sha "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" \
             --rawfile del deleted.txt '{sha:$sha, run:$run, delete:($del|split("\n")|map(select(length>0)|sub("^wp-content/";"")))}' > finish.json

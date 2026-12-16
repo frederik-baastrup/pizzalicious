@@ -56,37 +56,59 @@ final class Deploy {
 		if ( strlen( $body ) < 22 ) {
 			return new \WP_Error( 'pf_empty', 'Tom pakke', [ 'status' => 400 ] );
 		}
-		$tmp = wp_tempnam( 'pf-deploy' );
+		$tmp = tempnam( get_temp_dir(), 'pf-deploy' ); // wp_tempnam() findes ikke i REST-kald (wp-admin/includes/file.php er ikke indlæst)
 		file_put_contents( $tmp, $body ); // phpcs:ignore
-		$zip = new \ZipArchive();
-		if ( $zip->open( $tmp ) !== true ) {
-			@unlink( $tmp );
+		$files = self::unzip( $tmp );
+		@unlink( $tmp );
+		if ( $files === null ) {
 			return new \WP_Error( 'pf_zip', 'Ugyldig zip', [ 'status' => 400 ] );
 		}
 		$written = 0;
-		for ( $i = 0; $i < $zip->numFiles; $i++ ) {
-			$name = (string) $zip->getNameIndex( $i );
-			if ( str_ends_with( $name, '/' ) ) {
-				continue;
-			}
+		foreach ( $files as $name => $data ) {
 			$path = self::safe_path( $name );
 			if ( ! $path ) {
-				$zip->close();
-				@unlink( $tmp );
 				return new \WP_Error( 'pf_path', 'Ulovlig sti: ' . $name, [ 'status' => 400 ] );
 			}
 			wp_mkdir_p( dirname( $path ) );
-			$data = $zip->getFromIndex( $i );
-			if ( $data === false || false === file_put_contents( "$path.pf-tmp", $data ) || ! rename( "$path.pf-tmp", $path ) ) { // phpcs:ignore
-				$zip->close();
-				@unlink( $tmp );
+			if ( false === file_put_contents( "$path.pf-tmp", $data ) || ! rename( "$path.pf-tmp", $path ) ) { // phpcs:ignore
 				return new \WP_Error( 'pf_write', 'Kunne ikke skrive ' . $name, [ 'status' => 500 ] );
+			}
+			if ( function_exists( 'opcache_invalidate' ) && str_ends_with( $path, '.php' ) ) {
+				opcache_invalidate( $path, true );
 			}
 			++$written;
 		}
-		$zip->close();
-		@unlink( $tmp );
 		return [ 'written' => $written ];
+	}
+
+	/** Filnavn → indhold. ZipArchive, ellers WordPress' egen PclZip (hvis zip-udvidelsen mangler på serveren). */
+	private static function unzip( string $file ): ?array {
+		$out = [];
+		if ( class_exists( 'ZipArchive' ) ) {
+			$zip = new \ZipArchive();
+			if ( $zip->open( $file ) !== true ) {
+				return null;
+			}
+			for ( $i = 0; $i < $zip->numFiles; $i++ ) {
+				$name = (string) $zip->getNameIndex( $i );
+				if ( ! str_ends_with( $name, '/' ) ) {
+					$out[ $name ] = (string) $zip->getFromIndex( $i );
+				}
+			}
+			$zip->close();
+			return $out;
+		}
+		require_once ABSPATH . 'wp-admin/includes/class-pclzip.php';
+		$list = ( new \PclZip( $file ) )->extract( PCLZIP_OPT_EXTRACT_AS_STRING );
+		if ( ! is_array( $list ) ) {
+			return null;
+		}
+		foreach ( $list as $f ) {
+			if ( empty( $f['folder'] ) ) {
+				$out[ $f['filename'] ] = (string) $f['content'];
+			}
+		}
+		return $out;
 	}
 
 	/** Slet fjernede filer, gem commit og marker udrulningen som færdig. */
