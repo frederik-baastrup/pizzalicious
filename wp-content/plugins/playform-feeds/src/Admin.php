@@ -49,6 +49,8 @@ final class Admin {
 			wp_die( 'Ingen adgang' );
 		}
 		check_admin_referer( 'playform_run_import' );
+		delete_option( 'playform_last_full_import' ); // knappen tvinger en ny import
+		delete_option( Cron::STATE_OPTION );
 		wp_schedule_single_event( time(), Cron::HOOK );
 		wp_safe_redirect( admin_url( 'tools.php?page=playform-feeds&queued=1' ) );
 		exit;
