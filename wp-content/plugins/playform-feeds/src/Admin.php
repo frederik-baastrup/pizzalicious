@@ -250,7 +250,7 @@ final class Admin {
 		echo '<span id="playform-import-status" style="margin-left:8px"></span></p>';
 		$cs = get_option( Cron::STATE_OPTION );
 		$nx = wp_next_scheduled( Cron::HOOK );
-		echo '<p class="description">Baggrundsimport (WP-cron, i bidder): WP-cron sidst kørt ' . esc_html( ( $seen = (int) get_option( 'playform_cron_seen', 0 ) ) ? wp_date( 'j. M H:i', $seen ) : 'aldrig' ) . ' · næste import ' . esc_html( $nx ? wp_date( 'j. M H:i', $nx ) : 'ikke planlagt' ) . ( is_array( $cs ) ? ' · i gang: ' . esc_html( ( $cs['phase'] ?? '' ) . ' ' . ( (int) ( $cs['shop_index'] ?? 0 ) + 1 ) . '/' . count( (array) ( $cs['shop_keys'] ?? [] ) ) ) : '' ) . '</p>';
+		echo '<p class="description">Baggrundsimport (WP-cron, i bidder): WP-cron sidst kørt ' . esc_html( ( $seen = (int) get_option( 'playform_cron_seen', 0 ) ) ? wp_date( 'j. M H:i', $seen ) : 'aldrig' ) . ' · næste import ' . esc_html( $nx ? wp_date( 'j. M H:i', $nx ) : 'ikke planlagt' ) . ( is_array( $cs ) ? ' · i gang: ' . esc_html( ( $cs['phase'] ?? '' ) . ' ' . ( (int) ( $cs['shop_index'] ?? 0 ) + 1 ) . '/' . count( (array) ( $cs['shop_keys'] ?? [] ) ) . ' (' . ( $cs['shop_keys'][ (int) ( $cs['shop_index'] ?? 0 ) ] ?? '' ) . ', række ' . (int) ( $cs['offset'] ?? 0 ) . ')' ) : '' ) . '</p>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="margin:-6px 0 10px">';
 		wp_nonce_field( 'playform_run_import' );
 		echo '<input type="hidden" name="action" value="playform_run_import"><button class="button">Start baggrundsimport nu</button></form>';
