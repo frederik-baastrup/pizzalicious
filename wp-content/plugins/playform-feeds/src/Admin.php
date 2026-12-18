@@ -321,24 +321,11 @@ final class Admin {
 			}
 			echo '</tbody></table>';
 		}
-		$st = (array) get_option( 'playform_ai_status', [] );
-		echo '<h2>AI</h2>';
-		echo '<p><strong>Produkttekster:</strong> ' . ( $st ? esc_html( sprintf( 'Seneste kørsel %s: %d skrevet', $st['time'] ?? '', (int) ( $st['done'] ?? 0 ) ) ) . ( ! empty( $st['error'] ) ? ' – <span style="color:#b32d2e">fejl: ' . esc_html( $st['error'] ) . '</span>' : '' ) : 'har ikke kørt endnu (kører efter hver fuld import).' ) . '</p>';
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="margin-bottom:12px">';
-		wp_nonce_field( 'playform_ai_test' );
-		echo '<input type="hidden" name="action" value="playform_ai_test"><button class="button">Skriv 3 tekster nu</button> <span class="description">Test af nøgle og kredit – tager ca. et minut.</span></form>';
+		delete_option( 'playform_anthropic_api_key' );
+		echo '<h2>Produkttekster</h2><p>Skrives af Claude ud fra feed-data i temaets content/product-texts.php og lægges på automatisk efter udrulning. Der bruges ingen API-nøgle.</p>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		wp_nonce_field( 'playform_save_ai' );
-		echo '<input type="hidden" name="action" value="playform_save_ai"><table class="form-table"><tr><th><label for="api_key">Claude API-nøgle</label></th><td>';
-		if ( defined( 'PLAYFORM_ANTHROPIC_API_KEY' ) ) {
-			echo 'Sat i wp-config.php';
-		} else {
-			echo '<input type="password" id="api_key" name="api_key" class="regular-text" autocomplete="off" placeholder="' . ( Ai::enabled() ? 'Gemt – skriv en ny for at skifte' : 'sk-ant-…' ) . '">';
-			if ( Ai::enabled() ) {
-				echo ' <label><input type="checkbox" name="remove_key" value="1"> Fjern nøglen</label>';
-			}
-		}
-		echo '</td></tr><tr><th><label for="texts_per_run">Nye tekster pr. import</label></th><td><input type="number" min="0" max="1000" id="texts_per_run" name="texts_per_run" value="' . (int) get_option( 'playform_ai_texts_per_run', 100 ) . '"> <span class="description">0 = kun når du selv beder om det. Tekster, der består faktatjekket, udgives automatisk; resten venter under Produkter → Tekster til godkendelse.</span></td></tr></table>';
+		echo '<input type="hidden" name="action" value="playform_save_ai">';
 		$prov = (string) get_option( 'playform_nl_provider', '' );
 		echo '<h2>Nyhedsbrev</h2><table class="form-table">';
 		echo '<tr><th><label for="nl_provider">Tjeneste</label></th><td><select id="nl_provider" name="nl_provider"><option value="">Ikke sat op</option><option value="brevo"' . selected( $prov, 'brevo', false ) . '>Brevo</option><option value="mailerlite"' . selected( $prov, 'mailerlite', false ) . '>MailerLite</option></select></td></tr>';

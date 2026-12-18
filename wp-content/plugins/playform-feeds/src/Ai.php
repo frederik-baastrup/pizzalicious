@@ -19,7 +19,9 @@ final class Ai {
 	}
 
 	public static function enabled(): bool {
-		return self::key() !== '';
+		// 18. dec. 2026 (ejerens valg): ingen Claude API-nøgle. Produkttekster skrives af Claude i
+		// themes/playform/content/product-texts.php og lægges på via inc/product-texts.php.
+		return false;
 	}
 
 	/**
