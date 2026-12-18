@@ -22,7 +22,9 @@ add_filter(
 			return $endpoints;
 		}
 		foreach ( array_keys( $endpoints ) as $route ) {
-			if ( str_starts_with( $route, '/wp/v2/users' ) ) {
+			// /wc/store: WooCommerce' åbne produkt-API viste butikkernes Partner-ads-links direkte (uden /go/),
+			// så robotter klikkede uden om vores filter (18. dec. 2026). Sitet bruger ikke API'et.
+			if ( str_starts_with( $route, '/wp/v2/users' ) || str_starts_with( $route, '/wc/store' ) ) {
 				unset( $endpoints[ $route ] );
 			}
 		}
