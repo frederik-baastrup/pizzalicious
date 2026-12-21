@@ -60,17 +60,17 @@ HTML,
 			'less'    => [ 'Dig, der leder efter en enkel og billig maskine' ],
 		],
 		[
-			'ean'     => '5011423009582',
-			'price'   => 3919,
-			'name'    => 'Kenwood kMix KMX751',
+			'ean'     => '5011423203164',
+			'price'   => 4499,
+			'name'    => 'Kenwood kMix KMX760CH',
 			'role'    => 'Bedst til designet',
 			'reviews' => [],
-			'verdict' => 'Designorienteret kMix med 5 liters skål – i flere sofistikerede farver.',
+			'verdict' => 'Køkkenassistent fra kMix Special Editions, der bager, pisker og ælter – til køkkenet, hvor maskinen skal stå fremme.',
 			'why'     => <<<'HTML'
-<p>kMix er Kenwoods designlinje. KMX751 har en skål på 5 liter og findes i flere sofistikerede farver. Den er til dig, der gerne vil have en maskine, som også ser godt ud på køkkenbordet, men ikke vil give køb på funktion.</p>
-<p>Den leverer en blanding af stil og ydeevne, der forenkler madlavning og bagning. Kig på farverne først, hvis du går efter en bestemt stil.</p>
+<p>KMX760CH hører til kMix Special Editions inden for Kenwoods designlinje. Det er maskinen til dig, der vil have en køkkenassistent, som er pæn nok til at få en fast plads på bordet, og som samtidig kan tage sig af de daglige opgaver med at bage, piske og ælte.</p>
+<p>Står valget mellem den og Chef-modellerne, handler det om, hvad du lægger vægt på. Chef-serien er kendt for kraft, mens kMix er til dig, der går op i, hvordan maskinen ser ud. Se butikkens beskrivelse for skålstørrelse og tilbehør, før du bestiller.</p>
 HTML,
-			'good'    => [ 'Design og farver', 'Hverdagsbagning', 'Dig, der vil have en maskine til at stå fremme' ],
+			'good'    => [ 'Design til køkkenbordet', 'Bagning, piskning og æltning i hverdagen' ],
 			'less'    => [ 'Dig, der går mest efter kræfter pr. krone' ],
 		],
 		[
@@ -107,7 +107,7 @@ HTML,
 		[ 'Hvilken Kenwood er bedst til pizzadej?', 'Kenwood Chef XL med motor på 1200 W er et stærkt valg til pizzadej og brøddej. Titanium Chef Baker har samme motorstyrke og to store skåle.' ],
 		[ 'Hvad er forskellen på Kenwood Chef og kMix?', 'Chef er den klassiske serie med fokus på kraft, mens kMix er designlinjen med farver og elegant udseende. Begge kan ælte, piske og røre.' ],
 		[ 'Kan en Kenwood varme?', 'Ja, nogle modeller kan. Chef Patissier XL kan bruge varme, så du for eksempel kan smelte smør i maskinen.' ],
-		[ 'Hvor stor er skålen i en Kenwood Chef XL?', 'Størrelsen afhænger af modellen. Titanium Chef Baker har to skåle på 7 og 5 liter, og kMix KMX751 har en skål på 5 liter.' ],
+		[ 'Hvor stor er skålen i en Kenwood Chef XL?', 'Størrelsen afhænger af modellen, så tjek skålen på den maskine, du kigger på. Titanium Chef Baker har to skåle på 7 og 5 liter.' ],
 		[ 'Er Kenwood bedre end KitchenAid?', 'De er forskellige. Kenwood giver ofte mere motorkraft og udstyr for pengene, mens KitchenAid er kendt for sit design og tilbehørsudvalg. Det rigtige valg afhænger af, hvad du skal bruge maskinen til.' ],
 		[ 'Har Kenwood køkkenmaskine indbygget vægt?', 'Nogle modeller har. Titanium Chef Baker har en indbygget vægt, så du kan veje direkte i skålen.' ],
 		[ 'Kan Kenwood ælte surdej?', 'Ja, de kraftigere modeller kan ælte surdej. Chef XL og Titanium Chef Baker har kræfter til tung dej, og Chef Patissier XL er også lavet til surdej.' ],

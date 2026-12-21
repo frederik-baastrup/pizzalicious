@@ -6,12 +6,12 @@ defined( 'ABSPATH' ) || exit;
 
 return [
 	'slug'     => 'bedste-pizzastaal',
-	'title'    => 'Pizzastål: Vores bud på de 5 bedste til pizza i almindelig ovn',
-	'excerpt'  => 'Et pizzastål giver en sprød bund i den almindelige ovn – og knækker ikke som en pizzasten. Her er vores bud på de 5 bedste pizzastål fra de butikker, vi samarbejder med.',
+	'title'    => 'Pizzastål: Vores bud på de 4 bedste til pizza i almindelig ovn',
+	'excerpt'  => 'Et pizzastål giver en sprød bund i den almindelige ovn – og knækker ikke som en pizzasten. Her er vores bud på de 4 bedste pizzastål fra de butikker, vi samarbejder med.',
 	'more_cat' => 'bagestaal',
 	'intro'    => <<<'HTML'
 <p>Et pizzastål er en tyk stålplade, du lægger i ovnen og varmer op, før pizzaen kommer på. Stål leder varmen hurtigere end sten, så bunden får et kraftigt skub af varme med det samme. Det er den nemmeste måde at få en sprød pizza ud af en almindelig ovn, der ikke kan blive lige så varm som en pizzaovn.</p>
-<p>Et pizzastål kan heller ikke knække, hvis det bliver for hurtigt varmt eller koldt, som en pizzasten kan. Herunder er vores bud på de 5 bedste pizzastål hos de butikker, vi samarbejder med, lige nu.</p>
+<p>Et pizzastål kan heller ikke knække, hvis det bliver for hurtigt varmt eller koldt, som en pizzasten kan. Herunder er vores bud på de 4 bedste pizzastål hos de butikker, vi samarbejder med, lige nu.</p>
 HTML,
 	'picks'    => [
 		[
@@ -27,20 +27,6 @@ HTML,
 HTML,
 			'good'    => [ 'Ovn og grill', 'Store runde pizzaer' ],
 			'less'    => [ 'Brød på hele pladen' ],
-		],
-		[
-			'ean'     => '7350101311721',
-			'price'   => 439,
-			'name'    => 'Kockums Jernverk bage/pizzastål 35 cm',
-			'role'    => 'Bedst til pizza og brød',
-			'reviews' => [],
-			'verdict' => 'Svensk pizzastål i 6 mm kulstofstål, der holder godt på varmen.',
-			'why'     => <<<'HTML'
-<p>Kockums Jernverk laver pizzastålet i Sverige af 6 mm kulstofstål fra SSAB. Stålet holder godt på varmen, og det er det, der giver brød og pizza en god skorpe og krumme.</p>
-<p>Det er et alsidigt stål til dig, der både vil bage pizza og brød på det.</p>
-HTML,
-			'good'    => [ 'Pizza og brød', 'Dig, der vil have svensk kvalitet' ],
-			'less'    => [ 'Meget store pizzaer' ],
 		],
 		[
 			'ean'     => '7350100570174',

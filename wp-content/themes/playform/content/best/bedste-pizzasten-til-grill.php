@@ -13,22 +13,21 @@ return [
 	'more_cat' => 'pizzasten-til-grill',
 	'intro'    => <<<'HTML'
 <p>Grillen er allerede varm det meste af sommeren, så hvorfor ikke lade den bage pizza? Med en pizzasten på risten får du en bund, der er sprød og gylden, og en pizza, der minder meget mere om den fra et pizzeria end den, der kommer ud af en bageplade. Det kræver ikke andet end en sten, der passer til din grill.</p>
-<p>Det er netop dér, de fleste går galt. Grillerne er forskellige, og en sten, der er for stor, kommer slet ikke ind. Her er vores bud på de 5 bedste pizzasten til grill fra de butikker, vi samarbejder med: en alsidig rund sten, en billig begynder, en til Big Green Egg, en til Weber Q og en rektangulær til Broil King. Længere nede gennemgår vi, hvordan du vælger størrelse, og hvordan du undgår en brændt bund.</p>
+<p>Det er netop dér, de fleste går galt. Grillerne er forskellige, og en sten, der er for stor, kommer slet ikke ind. Her er vores bud på de 5 bedste pizzasten til grill fra de butikker, vi samarbejder med: en tyk, rund sten, en billig begynder, en til Big Green Egg, en til Weber Q og en rektangulær til Broil King. Længere nede gennemgår vi, hvordan du vælger størrelse, og hvordan du undgår en brændt bund.</p>
 HTML,
 	'picks'    => [
 		[
-			'ean'     => '0077924189081',
-			'price'   => 349,
-			'name'    => 'Weber Pizzasten Glaseret 36 cm',
+			'ean'     => '0060162698149',
+			'price'   => 399,
+			'name'    => 'Broil King Pizzasten 38 cm',
 			'role'    => 'Bedst samlet',
 			'reviews' => [],
-			'verdict' => 'Rund pizzasten i glaseret kordierit, der holder godt på varmen og fordeler den jævnt.',
+			'verdict' => 'Rund, ekstra tyk sten på 1,9 cm i keramisk komposit, der tåler høj varme og skærmer bunden mod flammerne.',
 			'why'     => <<<'HTML'
-<p>Weber har lavet sin pizzasten af glaseret kordierit, og den er udviklet til at holde effektivt på varmen og fordele den jævnt over maden. Det er netop det, en sten på grillen skal: samle varmen og give den videre til bunden af pizzaen.</p>
-<p>Diameteren på 36 cm giver plads til en ordentlig pizza, og den runde form passer til en kuglegrill og til de fleste almindelige pizzaer. Fordi den er glaseret, kan den også bruges til at servere pizzaen på og til andre ovnretter, der skal holdes varme.</p>
-<p>Vil du sammenligne med sten til ovnen, så se vores guide til den <a href="/bedste-pizzasten/">bedste pizzasten</a>.</p>
+<p>Den største udfordring ved pizza på grillen er, at varmen kommer kraftigt nedefra. Broil Kings runde sten er 1,9 cm tyk og lavet af keramisk komposit, der kan klare meget høje temperaturer. Tykkelsen spreder varmen ud over hele fladen og lægger et lag mellem pizzaen og flammerne, så bunden får tid til at blive sprød uden at brænde.</p>
+<p>Med en diameter på 38 cm er der plads til en ordentlig pizza, og den runde form passer både til kuglegrillen og til risten på en gasgrill. Er du i tvivl om, hvad en sten til ovnen kan, så se vores guide til den <a href="/bedste-pizzasten/">bedste pizzasten</a>.</p>
 HTML,
-			'good'    => [ 'Kuglegrill', 'Jævn varme', 'Servering på stenen' ],
+			'good'    => [ 'Kuglegrill og gasgrill', 'Høj varme', 'Bund, der ikke brænder så let' ],
 			'less'    => [ 'Meget små grills' ],
 		],
 		[

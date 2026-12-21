@@ -13,7 +13,7 @@ return [
 	'more_cat' => 'pizzasten-sten',
 	'intro'    => <<<'HTML'
 <p>En pizzasten er en af de billigste måder at løfte pizzaen derhjemme på. Stenen suger varme til sig, mens ovnen varmer op, og trækker fugt ud af bunden, så den bliver sprød i stedet for blød. Og du behøver ikke investere i en dyr model: Flere gode sten koster under 300 kr.</p>
-<p>Her er vores bud på de 5 bedste pizzasten under 300 kr fra de butikker, vi samarbejder med. Du får en stor, alsidig sten, en med spade i prisen, en rigtig billig begynder, en til både ovn og grill og en, der også egner sig til brød. Længere nede forklarer vi, hvad den lavere pris reelt betyder, og hvornår det kan betale sig at lægge lidt flere penge.</p>
+<p>Her er vores bud på de 5 bedste pizzasten under 300 kr fra de butikker, vi samarbejder med. Du får en stor, alsidig sten, en med spade i prisen, en rigtig billig begynder, en tyk sten til ovn og pizzaovn og en, der også egner sig til brød. Længere nede forklarer vi, hvad den lavere pris reelt betyder, og hvornår det kan betale sig at lægge lidt flere penge.</p>
 HTML,
 	'picks'    => [
 		[
@@ -62,19 +62,18 @@ HTML,
 			'less'    => [ 'Dem, der vil have en tyk, kraftig sten' ],
 		],
 		[
-			'ean'     => '6412456869225',
-			'price'   => 299,
-			'name'    => 'Muurikka Pizzasten',
-			'role'    => 'Bedst til ovn og grill',
+			'ean'     => '5060967391349',
+			'price'   => 249,
+			'name'    => 'Ooni Pizzasten 15 mm',
+			'role'    => 'Til ovn og pizzaovn',
 			'reviews' => [],
-			'verdict' => 'Cordieritsten med keramisk belægning, der er velegnet til både en normal køkkenovn og grill.',
+			'verdict' => 'Pizzasten på 15 mm fra Ooni, der giver en sprødere og mere gennembagt bund i både pizzaovnen og den almindelige ovn.',
 			'why'     => <<<'HTML'
-<p>Muurikkas pizzasten er beskrevet som velegnet til både en normal køkkenovn og grill. Den er fremstillet af cordierit og har en keramisk belægning.</p>
-<p>Det gør den til et fleksibelt valg: Du kan bage pizza i ovnen om vinteren og flytte stenen ud på grillen, når det bliver sommer. Så får du mere ud af de penge, du bruger.</p>
-<p>Står du og skal vælge mellem flere, så se vores guide til <a href="/bedste-pizzasten-til-grill/">pizzasten til grill</a>, hvor vi gennemgår, hvad du skal tænke på med rist og størrelse.</p>
+<p>Ooni er mest kendt for sine pizzaovne, men laver også løse sten, og denne er 15 mm tyk. Den kan bruges i en pizzaovn, og den kan lige så godt ligge på risten i køkkenets almindelige ovn. Så kan du bage pizza indenfor, også selvom der ikke er en pizzaovn i huset endnu.</p>
+<p>En sten på 15 mm har lidt masse at gemme varmen i, og jo mere masse, jo bedre holder stenen som regel på varmen mellem hver pizza, så den er et godt valg, hvis du vil bage flere pizzaer efter hinanden. Tjek målene, før du køber, så du ved, at den passer til din ovn.</p>
 HTML,
-			'good'    => [ 'Både ovn og grill', 'Alsidig brug', 'Lavt budget' ],
-			'less'    => [ 'Dem, der vil have en sten til kamado' ],
+			'good'    => [ 'Almindelig ovn og pizzaovn', 'Flere pizzaer i træk' ],
+			'less'    => [ 'Dig, der også mangler en spade' ],
 		],
 		[
 			'ean'     => '5706631070782',
@@ -110,7 +109,7 @@ HTML,
 		[ 'Kan man få en god pizzasten under 300 kr?', 'Ja. Der findes flere pizzasten af cordierit under 300 kr, der giver en sprødere bund end en almindelig bageplade. Forskellen på dem og de dyre ligger især i tykkelse og finish.' ],
 		[ 'Hvad er den største forskel på en billig og en dyr pizzasten?', 'Typisk tykkelse, materiale og mærke. Dyrere sten kan være tykkere og holde varmen længere, mens billige sten bliver hurtigt varme, men kan afkøle hurtigere.' ],
 		[ 'Hvilken størrelse pizzasten skal jeg vælge?', 'En rund sten på 35 til 40 cm passer til de fleste ovne. Mål din rist, og lad der være et par centimeter luft rundt om stenen.' ],
-		[ 'Kan en billig pizzasten bruges på grill?', 'Mange kan, men tjek producentens oplysninger. Essentials og Muurikka er nævnt som velegnede til både ovn og grill. Varm stenen langsomt op sammen med grillen.' ],
+		[ 'Kan en billig pizzasten bruges på grill?', 'Mange kan, men tjek producentens oplysninger. Essentials er lavet til både ovn og grill. Varm stenen langsomt op sammen med grillen.' ],
 		[ 'Hvad er en cordieritsten?', 'En cordieritsten er lavet af et keramisk materiale, der tåler høj varme og temperaturskift. Det er det mest almindelige materiale til pizzasten.' ],
 		[ 'Skal jeg købe en pizzaspade til min pizzasten?', 'Ja, det gør det meget lettere at få pizzaen ind på den varme sten. Nogle sten kommer med en spade, så tjek, hvad der er med i pakken.' ],
 		[ 'Hvor længe skal en pizzasten varme op?', 'Mindst en halv time i ovnen, så stenen er varm hele vejen igennem. Læg den i den kolde ovn, så den ikke bliver udsat for et temperaturchok.' ],

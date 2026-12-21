@@ -47,19 +47,18 @@ HTML,
 			'less'    => [ 'Dem, der kun vil have en sten til ovnen' ],
 		],
 		[
-			'ean'     => '0077924189111',
-			'price'   => 479,
-			'name'    => 'Weber Pizzasten Glaseret 30 x 44 cm',
-			'role'    => 'Bedst til servering',
+			'ean'     => '0062703698427',
+			'price'   => 499,
+			'name'    => 'Broil King Rektangulær Pizzasten',
+			'role'    => 'Bedst til Broil King',
 			'reviews' => [],
-			'verdict' => 'Glaseret rektangulær sten på 30 x 44 cm, der holder på varmen og fordeler den jævnt.',
+			'verdict' => 'Rektangulær sten til alle Broil King-gasgrills i fuld størrelse – på Baron og Crown kan den erstatte to grillriste.',
 			'why'     => <<<'HTML'
-<p>Webers rektangulære pizzasten måler 30 x 44 cm og er glaseret. Den er udviklet til at holde effektivt på varmen og fordele den jævnt over maden, hvilket gør den velegnet til både pizza og andre retter, der skal serveres varme.</p>
-<p>Den glaserede overflade gør den til et godt valg, hvis stenen også skal stå på bordet. Pizzaen holder sig varm længere, og du kan servere direkte fra stenen.</p>
-<p>Den passer især godt, hvis du griller meget, og vil have en sten, der kan følge med fra grillen til bordet. Se også vores guide til <a href="/bedste-pizzasten-til-grill/">pizzasten til grill</a>.</p>
+<p>Står der en Broil King på terrassen, er det nemt at vælge en sten fra samme mærke. Den firkantede form følger grillens rist, og stenen kan ligge oven på risten på alle Broil Kings gasgrills i fuld størrelse. Har du en Baron eller en Crown, kan du i stedet tage to af grillristene ud og lægge stenen i deres sted.</p>
+<p>Den er lavet til napolitansk pizza på grillen og giver mere bageflade end en rund sten. Har du et andet mærke, så kig på de lange sten fra Fredstone længere nede, eller læs vores guide til <a href="/bedste-pizzasten-til-grill/">pizzasten til grill</a>.</p>
 HTML,
-			'good'    => [ 'Servering på stenen', 'Retter, der skal holdes varme', 'Weber-brugere' ],
-			'less'    => [ 'Det stramme budget' ],
+			'good'    => [ 'Broil King gasgrills', 'Napolitansk pizza på grillen' ],
+			'less'    => [ 'Andre grillmærker', 'Den almindelige ovn' ],
 		],
 		[
 			'ean'     => '5745000869060',
@@ -115,7 +114,7 @@ HTML,
 		[ 'Kan en rektangulær pizzasten bruges på gasgrill?', 'Ja, flere er lavet til det. Fredstone-stenen på 60 x 30,5 cm passer til en række gasgrills, men tjek altid målene på din rist.' ],
 		[ 'Hvor tyk skal en rektangulær pizzasten være?', 'En sten på 1,6 cm varmer hurtigere op, mens en på 2,0 cm holder varmen længere og kan bage flere pizzaer i træk.' ],
 		[ 'Er rund eller rektangulær pizzasten bedst?', 'Det afhænger af ovnen. Rund passer til runde pizzaer og kuglegrill, mens rektangulær udnytter risten i en almindelig ovn bedre.' ],
-		[ 'Hvad betyder det, at en pizzasten er glaseret?', 'En glaseret overflade er lukket og lettere at holde ren, og stenen kan bruges til servering. Webers glaserede sten er lavet til at holde på varmen og fordele den jævnt.' ],
+		[ 'Hvad betyder det, at en pizzasten er glaseret?', 'En glaseret overflade er lukket og lettere at holde ren, og den slags sten kan som regel også bruges til servering. Tjek producentens oplysninger for den sten, du kigger på.' ],
 		[ 'Skal en pizzasten varmes op i ovnen?', 'Ja. Læg den i den kolde ovn, og varm den op sammen med ovnen i mindst en halv time, så den bliver varm hele vejen igennem.' ],
 		[ 'Kan jeg bage to pizzaer på en rektangulær sten?', 'Ja, hvis stenen er stor nok. Tjek, at der er plads til begge pizzaer og til at flytte dem med spaden.' ],
 		[ 'Skal jeg bruge pizzasten eller bagestål?', 'Sten er billigere og skånsom ved høj varme, mens et bagestål leder varmen hurtigere og ikke kan knække. Se vores guide til <a href="/bedste-bagestaal/">bagestål</a>.' ],

@@ -6,33 +6,19 @@ defined( 'ABSPATH' ) || exit;
 
 return [
 	'slug'     => 'bedste-bagestaal',
-	'title'    => 'Bagestål: Vores bud på de 4 bedste til sprød pizza og brød',
-	'excerpt'  => 'Et bagestål fylder hele ovnristen og bager både pizza, brød og focaccia med en sprød bund. Her er vores bud på de 4 bedste bagestål fra de butikker, vi samarbejder med.',
+	'title'    => 'Bagestål: Vores bud på de 3 bedste til sprød pizza og brød',
+	'excerpt'  => 'Et bagestål fylder hele ovnristen og bager både pizza, brød og focaccia med en sprød bund. Her er vores bud på de 3 bedste bagestål fra de butikker, vi samarbejder med.',
 	'more_cat' => 'bagestaal',
 	'intro'    => <<<'HTML'
 <p>Et bagestål er en stor stålplade, typisk firkantet, der ligger i ovnen som en ekstra bund. Det fungerer som en pizzasten, men leder varmen hurtigere og kan ikke knække. Fordi det fylder det meste af ovnristen, er det lige så godt til brød, focaccia og pizza på plade som til runde pizzaer.</p>
-<p>Herunder er vores bud på de 4 bedste bagestål hos de butikker, vi samarbejder med, lige nu. Er du mest til runde pizzaer, så se også vores guide til <a href="/bedste-pizzastaal/">pizzastål</a>.</p>
+<p>Herunder er vores bud på de 3 bedste bagestål hos de butikker, vi samarbejder med, lige nu. Er du mest til runde pizzaer, så se også vores guide til <a href="/bedste-pizzastaal/">pizzastål</a>.</p>
 HTML,
 	'picks'    => [
-		[
-			'ean'     => '7350101311721',
-			'price'   => 439,
-			'name'    => 'Kockums Jernverk bage/pizzastål 35 cm',
-			'role'    => 'Bedst samlet',
-			'reviews' => [],
-			'verdict' => 'Svensk bagestål i 6 mm kulstofstål fra SSAB, der gemmer varmen til både brød og pizza.',
-			'why'     => <<<'HTML'
-<p>Kockums Jernverk fremstiller stålet i Sverige, og pladen er 6 mm kulstofstål fra SSAB. Et stål i den tykkelse lagrer meget varme, og det er netop den varme, der giver brødet skorpe og en god krumme og pizzaen en sprød bund.</p>
-<p>Det er et alsidigt valg til den almindelige ovn, hvis du skifter mellem pizza fredag og brød i weekenden. Kulstofstål skal plejes med et tyndt lag olie efter brug, så det ikke ruster.</p>
-HTML,
-			'good'    => [ 'Brød og pizza i samme ovn', 'Dig, der vil have et tykt stål' ],
-			'less'    => [ 'Dig, der vil undgå at pleje stålet' ],
-		],
 		[
 			'ean'     => '5700437334246',
 			'price'   => 579,
 			'name'    => 'Bagestålet',
-			'role'    => 'Bedst dansk',
+			'role'    => 'Bedst samlet',
 			'reviews' => [],
 			'verdict' => 'Dansk bagestål i 6 mm SSAB-stål med 10 års brudgaranti – fås i tre størrelser, så det passer til din ovn.',
 			'why'     => <<<'HTML'
