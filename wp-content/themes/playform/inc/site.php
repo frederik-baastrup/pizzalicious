@@ -44,3 +44,18 @@ function playform_price_bands(): array {
 		'10000-'     => [ 'Over 10.000 kr', 10000, PHP_INT_MAX ],
 	];
 }
+
+// Cloudflare skjuler mailadresser bag /cdn-cgi/l/email-protection, som svarer 404 for robotter – det gav et dødt link
+// på hver eneste side (Ahrefs, 27. dec. 2026). Kommentaren slår det fra for hele siden.
+add_action( 'wp_body_open', static function (): void { echo "<!--email_off-->\n"; }, 0 );
+add_action( 'wp_footer', static function (): void { echo "<!--/email_off-->\n"; }, 9999 );
+
+// Én gang: tøm sidecachen, og hent manglende produktbilleder igen (27. dec. 2026).
+add_action( 'init', static function (): void {
+	if ( '1' !== get_option( 'playform_fix_1227' ) ) {
+		update_option( 'playform_fix_1227', '1' );
+		delete_option( 'playform_img_done' );
+		delete_option( 'playform_img_failed' );
+		do_action( 'litespeed_purge_all' );
+	}
+}, 99 );

@@ -45,6 +45,9 @@ final class ImageCache {
 		if ( ! str_starts_with( $type, 'image/' ) ) {
 			return false;
 		}
+		if ( ! function_exists( 'wp_tempnam' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php'; // ikke indlæst i WP-cron
+		}
 		$tmp = wp_tempnam( 'pf-img' );
 		file_put_contents( $tmp, wp_remote_retrieve_body( $res ) );
 		$editor = wp_get_image_editor( $tmp );
@@ -163,6 +166,11 @@ final class ImageCache {
 			if ( ! isset( $keep[ basename( $file ) ] ) && filemtime( $file ) < $old && @unlink( $file ) ) { // phpcs:ignore
 				++$n;
 			}
+		}
+		if ( $n ) {
+			// Cachede sider må ikke pege på billeder, der lige er slettet.
+			Admin::clear_front_cache();
+			do_action( 'litespeed_purge_all' );
 		}
 		return $n;
 	}
