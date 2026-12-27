@@ -2,7 +2,7 @@
 /**
  * Håndskrevne produkttekster (content/product-texts.php): skrevet ud fra feed-data efter de samme regler som
  * AiWriter (kun fakta fra dataene, kort og unik tekst). Lægges på produkterne efter udrulning i portioner via cron.
- * Produktet findes via EAN i tilbudstabellen. En tekst, der allerede er godkendt (fra AI-jobbet eller redaktøren),
+ * Produktet findes via EAN – eller butik og produktnummer ('ids') – i tilbudstabellen. En tekst, der allerede er godkendt (fra AI-jobbet eller redaktøren),
  * røres ikke; AI-jobbet springer produkter med tekst over (_pf_ai_status = approved).
  */
 
@@ -45,17 +45,34 @@ add_action(
 		}
 		$list  = (array) require $file;
 		$pos   = (int) get_option( 'playform_product_texts_pos', 0 );
-		$batch = array_slice( $list, $pos, 150 );
 		global $wpdb;
 		$table = \Playform\Feeds\Offers::table();
 		$done  = (int) get_option( 'playform_product_texts_applied', 0 );
+		$t0    = microtime( true );
+		// Portioner, der kun består af tekster, som allerede er lagt på, springes over i samme kørsel (højst ca. 20 sek.),
+		// så nye tekster sidst i filen ikke venter på én cron-kørsel pr. portion.
+		do {
+		$before = $done;
+		$batch  = array_slice( $list, $pos, 150 );
 		foreach ( $batch as $t ) {
 			$eans = array_values( array_filter( array_map( 'strval', (array) ( $t['eans'] ?? [] ) ) ) );
-			if ( ! $eans || empty( $t['html'] ) ) {
+			$ids  = array_values( array_filter( array_map( 'strval', (array) ( $t['ids'] ?? [] ) ) ) );
+			if ( ( ! $eans && ! $ids ) || empty( $t['html'] ) ) {
 				continue;
 			}
-			$in  = implode( ',', array_fill( 0, count( $eans ), '%s' ) );
-			$pid = (int) $wpdb->get_var( $wpdb->prepare( "SELECT product_id FROM $table WHERE ean IN ($in) AND product_id > 0 ORDER BY id LIMIT 1", ...$eans ) ); // phpcs:ignore
+			$pid = 0;
+			if ( $eans ) {
+				$in  = implode( ',', array_fill( 0, count( $eans ), '%s' ) );
+				$pid = (int) $wpdb->get_var( $wpdb->prepare( "SELECT product_id FROM $table WHERE ean IN ($in) AND product_id > 0 ORDER BY id LIMIT 1", ...$eans ) ); // phpcs:ignore
+			}
+			// Varer uden EAN findes via butik og butikkens produktnummer ('butik:nummer').
+			foreach ( $pid ? [] : $ids as $key ) {
+				[ $shop, $shop_id ] = array_pad( explode( ':', $key, 2 ), 2, '' );
+				$pid = (int) $wpdb->get_var( $wpdb->prepare( "SELECT product_id FROM $table WHERE shop = %s AND shop_product_id = %s AND product_id > 0", $shop, $shop_id ) ); // phpcs:ignore
+				if ( $pid ) {
+					break;
+				}
+			}
 			if ( ! $pid || get_post_meta( $pid, '_pf_ai_status', true ) === 'approved' ) {
 				continue;
 			}
@@ -73,6 +90,7 @@ add_action(
 		update_option( 'playform_product_texts_applied', $done, false );
 		$pos += count( $batch );
 		update_option( 'playform_product_texts_pos', $pos, false );
+		} while ( $pos < count( $list ) && $done === $before && ( microtime( true ) - $t0 ) < 20 );
 		if ( $pos < count( $list ) ) {
 			wp_schedule_single_event( time() + 30, PLAYFORM_PRODUCT_TEXTS_HOOK );
 		}
