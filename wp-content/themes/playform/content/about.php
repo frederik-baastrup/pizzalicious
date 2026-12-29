@@ -8,23 +8,24 @@ return [
 	'excerpt' => 'Pizzalicious er siden om pizza derhjemme: ovne, sten, spader, dej og opskrifter. Læs, hvem der står bag, og hvordan vi finder frem til vores anbefalinger.',
 	'labels'  => [ 'more' => 'Se profil og artikler', 'owner' => 'Ejer', 'editor' => 'Ansvarlig redaktør', 'shops' => 'Butikker, vi samarbejder med', 'shops_url' => '/vores-butikker/', 'contact' => 'Kontakt' ],
 	'html'    => <<<'HTML'
-<p class="lead">Pizzalicious handler om én ting: at din hjemmelavede pizza bliver bedre. Resten er detaljer om ovne, sten, mel og hævetid.</p>
+<p class="lead">Pizzalicious er en side for alle, der elsker hjemmelavet pizza. Her finder du ovne, udstyr, ingredienser og gode råd til at lave pizza, du er stolt af at sætte på bordet.</p>
 
-<h2>Udstyr og viden samme sted</h2>
-<p>Du kan sammenligne pizzaovne til gas, træ og el, pizzasten, bagestål, spader og ingredienser fra <a href="/vores-butikker/">de butikker, vi samarbejder med</a>. Vi er en lille side med et smalt emne, og sådan vil vi gerne have det. Så er der plads til at gå i dybden med fx, hvor varm en ovn skal blive, og hvad det gør ved bunden.</p>
-<p>Ved siden af udvalget ligger <a href="/koebsguide/">guiderne</a> til dig, der står over for et køb, og artikler om dej og bagning til dig, der allerede har udstyret.</p>
+<h2>Hvad er Pizzalicious?</h2>
+<p>Pizza er noget af det hyggeligste, man kan lave sammen. Alle kan være med, og der er altid noget at blive bedre til. På Pizzalicious samler vi det, du skal bruge undervejs, uanset om du bager i den almindelige ovn eller har planer om en pizzaovn på terrassen.</p>
+<p>Du kan sammenligne pizzaovne til gas, træpiller og el, pizzasten, bagestål, spader, æltemaskiner og mel fra <a href="/vores-butikker/">de butikker, vi samarbejder med</a>. Priserne opdateres hver dag.</p>
 
-<h2>Hvem er vi?</h2>
+<h2>Guider og artikler om pizza</h2>
+<p>I <a href="/koebsguide/">købsguiderne</a> gennemgår vi de vigtigste forskelle på udstyret og kommer med vores bud på de bedste modeller. I artiklerne handler det om selve bagningen: dej, hævetid, temperatur og de små greb, der giver en sprød bund og en luftig kant.</p>
+
+<h2>Hvem står bag?</h2>
 {WHO}
-<p>"Vi" er først og fremmest Frederik Jensen, der er redaktør på Pizzalicious. Siden ligger under hans firma, Mondae. Vi sælger ikke selv ovne og er ikke ejet af nogen, der gør.</p>
+<p>Frederik Jensen er redaktør på Pizzalicious, som drives af hans virksomhed, Mondae. Siden er bevidst smal, for når alt handler om pizza, er der plads til at komme helt ned i detaljen.</p>
 
-<h2>Kan du stole på vores anbefalinger?</h2>
-<p>Det synes vi, men du skal kende præmissen. Vi har ikke bagt i ovnene. Vores bud er en vurdering af temperatur, størrelse, brændsel, pris og garanti ud fra de oplysninger, der findes. <a href="/saadan-vaelger-vi-produkter/">Her er metoden bag</a>.</p>
-<p>AI hjælper med at skrive guider og produkttekster, og vi tjekker tallene mod butikkernes data. Artikler, som nogen har betalt for, er mærket "Annonce".</p>
-<p>Vi tjener penge, når et klik herfra ender med et køb. Pizzaovnen bliver ikke dyrere af den grund. <a href="/saadan-tjener-vi-penge/">Læs mere om provision</a>.</p>
+<h2>Sådan hænger det sammen</h2>
+<p>Selve købet foregår i butikken, som du kommer til via vores links. Vi får provision af salget, og det er sådan, Pizzalicious bliver finansieret. Se, <a href="/saadan-vaelger-vi-produkter/">hvordan vi vælger produkterne i guiderne</a>, og <a href="/saadan-tjener-vi-penge/">hvordan vi tjener penge</a>.</p>
 
-<h2>Skriv endelig</h2>
-<p>Gik noget galt med en opskrift, eller er der en ovn, vi bør se på? Send en mail til {MAIL}. Har du allerede købt og mangler hjælp til varen, er det butikken, du skal have fat i.</p>
+<h2>Del din pizza med os</h2>
+<p>Har du et spørgsmål om udstyr, et godt tip til dejen eller et emne, vi skal tage op? Skriv til {MAIL}.</p>
 {FACTS}
 HTML,
 ];
