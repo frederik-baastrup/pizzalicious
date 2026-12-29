@@ -444,7 +444,6 @@ function playform_legacy_redirects(): array {
 		'bedste-pizzaspade-test' => '/bedste-pizzaspade/',
 		'pizzahjul'              => '/bedste-pizzaskaerer/',
 		// Sider og kategorier fra det gamle site
-		'om-os'       => '/viden/forfatter/frederik-jensen/',
 		'inspiration' => '/viden/',
 		'guides'      => '/viden/',
 		'artikler'    => '/viden/',

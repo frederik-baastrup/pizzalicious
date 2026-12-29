@@ -1885,3 +1885,11 @@ html { scroll-behavior: smooth; }
 
 /* Laveste pris i N dage (14. dec. 2026): faktuel prisinfo, ikke et tilbud. */
 .badge--low { background: #E6F4EA; color: #1E6B34; }
+
+/* Om-siden (inc/about.php) */
+.about__who { display: flex; align-items: center; gap: 20px; margin: 16px 0 20px; }
+.about__who > div { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.about__who b { font-size: 18px; font-weight: 600; color: var(--ink); }
+.about__who span:not(.avatar-pf) { font-size: 14px; color: var(--muted-2, var(--muted)); }
+.about__who a { margin-top: 6px; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.about .specs { margin-top: 24px; }
