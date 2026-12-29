@@ -123,6 +123,11 @@ function playform_purge_cache( string $group = 'terms' ): string {
 
 /** Forside + kategorier tømmes straks; resten (tilbudssider, guides, artikler) lægges i cron og tømmes inden for 15 minutter. */
 function playform_purge_everything(): void {
+	// Egen server (LiteSpeed): uden dette blev gamle sider liggende i cachen efter udrulning (29. dec. 2026).
+	do_action( 'litespeed_purge_all' );
+	if ( ! headers_sent() ) {
+		header( 'X-LiteSpeed-Purge: *' );
+	}
 	// SiteGrounds samlede tømning først: /tilbud/ og kampagnesiderne blev ikke tømt side for side (10. nov. 2026).
 	if ( function_exists( 'sg_cachepress_purge_cache' ) ) {
 		sg_cachepress_purge_cache();

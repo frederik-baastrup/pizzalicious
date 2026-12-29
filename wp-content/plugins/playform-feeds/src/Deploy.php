@@ -130,6 +130,11 @@ final class Deploy {
 		if ( function_exists( 'opcache_reset' ) ) {
 			opcache_reset();
 		}
+		// Egen server: tøm LiteSpeeds sidecache ved hver udrulning (opdateringerne i temaet kan være sprunget over af deres spærre).
+		do_action( 'litespeed_purge_all' );
+		if ( ! headers_sent() ) {
+			header( 'X-LiteSpeed-Purge: *' );
+		}
 		return [ 'deleted' => $deleted, 'sha' => $sha ];
 	}
 
